@@ -398,21 +398,6 @@ footer a{color:var(--gold)}
   </main>
 </div>
 
-<button class="wa-float" type="button" data-brief aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.8.83-3-.2-.32A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.45-.72-1.68-.8-.22-.08-.4-.12-.56.13-.17.24-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.03-.38-1.96-1.2-.72-.65-1.2-1.44-1.35-1.69-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31s-.87.85-.87 2.08.89 2.41 1.02 2.58c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.17.2-.57.2-1.06.14-1.17-.06-.1-.23-.17-.48-.29Z"/></svg>
-</button>
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Iniciar projeto">
-  <div class="sheet-box">
-    <div class="sheet-head">
-      <span class="av">CA.RO</span>
-      <span><b>CA.RO · Atendimento</b><small>Responde no WhatsApp</small></span>
-      <button class="sheet-close" type="button" id="sheet-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="chat" id="chat"></div>
-  </div>
-</div>
-
 <script>
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -553,121 +538,15 @@ footer a{color:var(--gold)}
     if(navigator.clipboard){ navigator.clipboard.writeText('CAROTF').then(ok, ok); } else { ok(); }
   });
 
-  /* ---------- smart brief: who you are -> what you need -> when -> contact -> WhatsApp ---------- */
-  var sheet = $('sheet'), chat = $('chat');
-  var STEPS = [
-    {key:'perfil', q:'Olá! ✦ Sou do time CA.RO. Pra começar: qual é o seu segmento?', opts:['Comércio e varejo', 'Serviços', 'Saúde e estética', 'Indústria', 'Educação', 'Imobiliário', 'Alimentação', 'Tecnologia', 'Marca pessoal', 'Esporte', 'Outro segmento']},
-    {key:'necessidade', q:'O que você precisa construir?', opts:['Site ou landing page', 'Bio inteligente', 'Sistema / CRM', 'Automação com IA no WhatsApp', 'Identidade e posicionamento', 'Ainda não sei']},
-    {key:'prazo', q:'E para quando?', opts:['Urgente', 'Próximos 30 dias', 'Em 2 a 3 meses', 'Só pesquisando']}
-  ];
-  var answers = {}, busy = false;
-
-  function scroll(){ chat.scrollTop = chat.scrollHeight; }
-  function bubble(text, who){ var b = document.createElement('div'); b.className = 'bubble ' + who; b.textContent = text; chat.appendChild(b); scroll(); }
-  function bot(text, then){
-    if(reduced){ bubble(text, 'bot'); then && then(); return; }
-    var t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(t); scroll();
-    setTimeout(function(){ t.remove(); bubble(text, 'bot'); then && then(); }, 650);
-  }
-  function ask(i){
-    var st = STEPS[i];
-    if(!st){ return askContact(); }
-    if(answers[st.key]){ return ask(i + 1); }
-    bot(st.q, function(){
-      var wrap = document.createElement('div'); wrap.className = 'opts';
-      st.opts.forEach(function(o){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o;
-        b.addEventListener('click', function(){
-          wrap.remove();
-          if(o === 'Outro segmento'){ return askOther(st.key, i); }
-          answers[st.key] = o; bubble(o, 'me'); ask(i + 1);
-        });
-        wrap.appendChild(b);
-      });
-      chat.appendChild(wrap); scroll();
-    });
-  }
-  /* free-text answer when none of the options fits */
-  function askOther(key, i){
-    bot('Qual é o seu segmento?', function(){
-      var f = document.createElement('form'); f.className = 'brief-form'; f.noValidate = true;
-      f.innerHTML = '<input name="v" type="text" placeholder="Ex.: advocacia, moda, logística…" maxlength="60"><button class="btn btn-gold" type="submit">Continuar</button>';
-      f.addEventListener('submit', function(e){
-        e.preventDefault();
-        var v = f.v.value.trim(); if(!v){ f.v.focus(); return; }
-        f.remove(); answers[key] = v; bubble(v, 'me'); ask(i + 1);
-      });
-      chat.appendChild(f); scroll(); f.v.focus({preventScroll:true});
-    });
-  }
-  function askContact(){
-    bot('Perfeito. Deixa seu contato que já seguimos pelo WhatsApp:', function(){
-      var f = document.createElement('form'); f.className = 'brief-form'; f.noValidate = true;
-      f.innerHTML =
-        '<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
-        '<input name="nome" type="text" placeholder="Seu nome *" autocomplete="name" maxlength="120">' +
-        '<input name="empresa" type="text" placeholder="Empresa ou @ do Instagram" autocomplete="organization" maxlength="120">' +
-        '<input name="wa" type="tel" placeholder="WhatsApp com DDD *" autocomplete="tel" inputmode="tel" maxlength="30">' +
-        '<input name="email" type="email" placeholder="E-mail (opcional)" autocomplete="email" maxlength="160">' +
-        '<input name="cupom" type="text" placeholder="Cupom (opcional)" maxlength="20" value="' + esc(couponFromUrl) + '">' +
-        '<div class="err" hidden></div>' +
-        '<button class="btn btn-wa" type="submit">Enviar e abrir WhatsApp</button>';
-      var err = f.querySelector('.err');
-      f.addEventListener('submit', function(e){
-        e.preventDefault();
-        var nome = f.nome.value.trim(), emp = f.empresa.value.trim(), wa = f.wa.value.trim(), mail = f.email.value.trim(), cup = f.cupom.value.trim().toUpperCase();
-        var digits = wa.replace(/\D/g, '');
-        var msg = !nome ? 'Informe seu nome.'
-          : /@/.test(nome) ? 'Aqui vai só o seu nome. O e-mail pode ir no campo abaixo.'
-          : /^[\d\s().+-]+$/.test(nome) ? 'Aqui vai o seu nome, não o número.'
-          : (digits.length < 10 || digits.length > 13) ? 'Informe um WhatsApp válido, com DDD.'
-          : (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) ? 'Esse e-mail parece incompleto. Confira ou deixe em branco.'
-          : '';
-        if(msg){ err.textContent = msg; err.hidden = false; return; }
-        var lines = ['Olá, CA.RO! Vim pela bio e quero iniciar um projeto.', 'Nome: ' + nome];
-        if(emp) lines.push('Empresa: ' + emp);
-        lines.push('WhatsApp: ' + wa);
-        if(mail) lines.push('E-mail: ' + mail);
-        lines.push('Segmento: ' + (answers.perfil || 'não informado'));
-        lines.push('Preciso de: ' + (answers.necessidade || 'não informado'));
-        lines.push('Prazo: ' + (answers.prazo || 'não informado'));
-        if(cup) lines.push('Cupom: ' + cup);
-        /* o lead é gravado no painel ANTES de abrir o WhatsApp, então nunca se perde mesmo que a pessoa não envie a mensagem */
-        beacon('/api/leads', {origin:'Chat Bio', name:nome, company:emp, contact:wa, email:mail, message:lines.join('\n'),
-          quiz:{profile:answers.perfil || '', goal:answers.necessidade || '', timeframe:answers.prazo || ''}, website:f.website.value});
-        track('click', 'Chat dados enviados');
-        var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-        f.remove();
-        bubble([nome, emp, wa, mail].filter(Boolean).join('\n'), 'me');
-        bubble('Tudo certo. Abrindo o WhatsApp…', 'bot');
-        track('click', 'Chat concluído');
-        var win = window.open(url, '_blank');
-        if(win){ win.opener = null; } else { window.location.href = url; }
-      });
-      chat.appendChild(f); scroll();
-      f.nome.focus({preventScroll:true});
-    });
-  }
-  function open(need){
-    answers = {};
-    if(need){
-      answers.necessidade = need;
-      if(/Clinic/.test(need)) answers.perfil = 'Saúde e estética';
-    }
-    chat.innerHTML = '';
-    track('click', 'Chat aberto');
-    sheet.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    if(need){ bubble('Tenho interesse em: ' + need, 'me'); }
-    ask(0);
-  }
-  function close(){ sheet.classList.remove('open'); document.body.style.overflow = ''; }
+  /* ---------- agente CA.RO: os botões de interesse abrem o robô ---------- */
+  window.caroTrack = track;
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-brief]');
-    if(t){ e.preventDefault(); open(t.getAttribute('data-need')); }
+    if(!t) return;
+    e.preventDefault();
+    if(window.CaroAgente){ window.CaroAgente.abrir(t.getAttribute('data-need')); }
+    else { window.location.href = 'https://wa.me/' + WA_NUMBER; }
   });
-  $('sheet-close').addEventListener('click', close);
-  sheet.addEventListener('click', function(e){ if(e.target === sheet) close(); });
-  addEventListener('keydown', function(e){ if(e.key === 'Escape' && sheet.classList.contains('open')) close(); });
 })();
 </script>
+<script src="/agente/agente-caro.js?v=1" data-origem="Chat Bio" defer></script>
