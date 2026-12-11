@@ -9,7 +9,9 @@ self.addEventListener('fetch',e=>{
   e.respondWith(caches.open(C).then(async c=>{
     const salvo=await c.match(r,{ignoreSearch:nossa,ignoreVary:true});
     const rede=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res});
-    if(salvo){e.waitUntil(rede.catch(()=>{}));return salvo}
-    return rede;
+    if(!salvo)return rede;
+    e.waitUntil(rede.catch(()=>{}));
+    if(!nossa)return salvo;
+    return Promise.race([rede.then(res=>res.ok?res:salvo).catch(()=>salvo),new Promise(ok=>setTimeout(()=>ok(salvo),3000))]);
   }));
 });
