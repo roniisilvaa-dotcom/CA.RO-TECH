@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Página não encontrada · CA.RO</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:#060a14;color:#f4efe4;font:16px/1.5 system-ui,sans-serif}a{color:#e2c88e}</style></head>
+<body><h1>Página não encontrada</h1><p><a href="/">Ir para caroimage.com</a></p>
+<script>
+// Os links dos painéis têm letras maiúsculas; quem digitar tudo minúsculo chega do mesmo jeito.
+var paginas=['painelDrbrunoGD','painelTodaVidaFutsal','painelmayana','painelDualtDiadora','painelEMST150'];
+var pedido=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase();
+paginas.forEach(function(p){if(p.toLowerCase()===pedido)location.replace('/'+p+'/'+location.search)});
+</script></body></html>
