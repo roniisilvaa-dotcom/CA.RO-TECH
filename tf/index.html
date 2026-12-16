@@ -7,5 +7,5 @@
 <script>
 // Sempre em https: sem isso o navegador não leva o login do painel para dentro da página.
 if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https:'+location.href.slice(5));
-else document.getElementById('painel').src='https://painel.caroimage.com/?portal=tf';
+else document.getElementById('painel').src='https://painel.caroimage.com/?portal=tf'+(/^#c=[\w-]+$/.test(location.hash)?location.hash:'');
 </script></body></html>
