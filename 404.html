@@ -7,5 +7,5 @@
 // Os links dos painéis têm letras maiúsculas; quem digitar tudo minúsculo chega do mesmo jeito.
 var paginas=['painelDrbrunoGD','painelTodaVidaFutsal','painelmayana','painelDualtDiadora','painelEMST150','painelMundi'];
 var pedido=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase();
-paginas.forEach(function(p){if(p.toLowerCase()===pedido)location.replace('/'+p+'/'+location.search)});
+paginas.forEach(function(p){if(p.toLowerCase()===pedido)location.replace('/'+p+'/'+location.search+location.hash)});
 </script></body></html>

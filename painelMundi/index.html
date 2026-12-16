@@ -8,5 +8,6 @@
 // Sempre em https: sem isso o navegador não leva o login do painel para dentro da página.
 if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https:'+location.href.slice(5));
 else{var p=(new URLSearchParams(location.search).get('projeto')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
-document.getElementById('painel').src='https://painel.caroimage.com/?mundi='+p;}
+var c=/^#c=[\w-]+$/.test(location.hash)?location.hash:'';
+document.getElementById('painel').src='https://painel.caroimage.com/?mundi='+p+c;}
 </script></body></html>
