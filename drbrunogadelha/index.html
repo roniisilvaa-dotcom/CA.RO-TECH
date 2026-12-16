@@ -472,7 +472,7 @@ footer a{color:var(--ice-2)}
     $('st-cta').setAttribute('data-treat', CAT_TREAT[c.cat]);
     document.querySelectorAll('#thumbs button').forEach(function(t){ var on = t.getAttribute('data-id') === c.id; t.classList.toggle('on', on); if(on && animate !== false) t.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); });
   }
-  $('thumbs').innerHTML = PAIRS.map(function(c){ return '<button type="button" data-id="' + c.id + '" data-cat="' + esc(c.cat) + '" aria-label="' + esc(c.t) + '"><img src="assets/ba/' + c.id + '-depois.jpg" alt="" loading="lazy"></button>'; }).join('');
+  $('thumbs').innerHTML = PAIRS.map(function(c){ return '<button type="button" data-id="' + c.id + '" data-track="' + esc(c.t) + ' · foto ba/' + c.id + '" data-cat="' + esc(c.cat) + '" aria-label="' + esc(c.t) + '"><img src="assets/ba/' + c.id + '-depois.jpg" alt="" loading="lazy"></button>'; }).join('');
   $('thumbs').addEventListener('click', function(e){ var t = e.target.closest('button'); if(!t) return; userTouch(); var id = t.getAttribute('data-id'); list.forEach(function(c, k){ if(c.id === id) show(k); }); });
   $('st-prev').addEventListener('click', function(){ userTouch(); show(idx - 1); });
   $('st-next').addEventListener('click', function(){ userTouch(); show(idx + 1); });
@@ -497,7 +497,7 @@ footer a{color:var(--ice-2)}
     var ks = GAL.map(function(c, k){ return k; }).filter(function(k){ return curCat === 'Todos' || GAL[k].cat === curCat; });
     var rows = ks.length > 7 ? [ks.filter(function(k, i){ return i % 2 === 0; }), ks.filter(function(k, i){ return i % 2 === 1; })] : [ks];
     $('gal').innerHTML = rows.map(function(r, ri){
-      var items = r.map(function(k){ var c = GAL[k]; return '<button type="button" data-k="' + k + '" style="--ar:' + (c.ar || .8) + '"><img src="assets/casos/' + c.id + '.jpg" alt="Antes e depois · ' + esc(c.t) + '" decoding="async"><span>' + esc(c.t) + '</span></button>'; }).join('');
+      var items = r.map(function(k){ var c = GAL[k]; return '<button type="button" data-k="' + k + '" data-track="' + esc(c.t) + ' · foto casos/' + c.id + '" style="--ar:' + (c.ar || .8) + '"><img src="assets/casos/' + c.id + '.jpg" alt="Antes e depois · ' + esc(c.t) + '" decoding="async"><span>' + esc(c.t) + '</span></button>'; }).join('');
       while(r.length && r.length < 6){ items += items; r = r.concat(r); }
       return '<div class="track' + (ri ? ' rev' : '') + '" style="--dur:' + Math.max(28, r.length * 5) + 's">' + items + items + '</div>';
     }).join('');
