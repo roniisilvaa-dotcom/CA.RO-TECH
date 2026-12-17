@@ -133,6 +133,69 @@ addEventListener('pointerdown', (e) => seguir(e.clientX, e.clientY), { passive: 
 addEventListener('touchmove', (e) => seguir(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
 
 /* ============================ a tela ============================ */
+
+const TEMA = eu && eu.dataset.tema;
+
+const COMPACTO = `
+.nome small{display:none}
+.nome{top:16px}.nome b{font-size:11.5px;letter-spacing:.24em}
+.chamar{right:max(12px,env(safe-area-inset-right))}
+.chamar .rosto{width:50px;height:50px;animation:none}
+.chamar .rosto svg{left:-3px;top:-4px;width:56px;height:56px}
+.janela{height:78vh;height:78dvh;border-radius:22px 22px 0 0}
+.palco{height:min(24vh,190px);height:min(24dvh,190px)}
+.x{width:34px;height:34px;top:10px;right:10px;font-size:20px}
+.conversa{gap:8px;padding:4px 14px 8px}
+.fala{font-size:13.5px;padding:9px 13px;box-shadow:none}
+.opcoes{gap:6px}.opcoes button,.opcoes a{min-height:36px;padding:6px 13px;font-size:12.5px;font-weight:500}
+.escrever{padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.escrever button{width:42px;height:42px;border-radius:12px}
+.formulario input,.escrever input{padding:10px 13px;font-size:16px}
+@media(min-width:760px){
+  .chamar{right:20px;bottom:20px}
+  .chamar .rosto{width:58px;height:58px}
+  .chamar .rosto svg{left:-3px;top:-5px;width:64px;height:64px}
+  .janela{width:360px;height:min(560px,calc(100vh - 40px));height:min(560px,calc(100dvh - 40px));border-radius:20px;right:20px;bottom:20px}
+  .palco{height:min(24vh,170px)}
+}
+
+@media(min-height:541px),(orientation:portrait){
+  .palco,.compacto .palco{height:84px!important}
+  .palco::after{display:none}
+  .robo,.compacto .robo{inset:auto!important;left:16px!important;top:10px!important;width:62px!important;height:62px!important;border-radius:50%;overflow:hidden;-webkit-mask:none!important;mask:none!important;background:radial-gradient(circle at 50% 40%,#2b272d,#0d0b0f);border:1.5px solid rgba(232,200,116,.6);box-shadow:0 8px 18px -10px #000}
+  .nome,.compacto .nome{left:92px!important;top:30px!important}
+}
+`;
+
+const CLARO = `
+:focus-visible{outline-color:#b58d3d}
+.fundo{background:rgba(11,31,53,.28)}
+.chamar .rosto{background:radial-gradient(circle at 50% 35%,#ffffff,#e8eef6 78%);border:1.5px solid rgba(181,141,61,.55);box-shadow:0 14px 30px -12px rgba(11,31,53,.4),0 0 0 0 rgba(181,141,61,.4);animation:pulsoc 2.8s ease-out infinite}
+@keyframes pulsoc{0%{box-shadow:0 14px 30px -12px rgba(11,31,53,.4),0 0 0 0 rgba(181,141,61,.4)}70%,100%{box-shadow:0 14px 30px -12px rgba(11,31,53,.4),0 0 0 16px rgba(181,141,61,0)}}
+.balao{background:#fff;color:#0b1f35;box-shadow:0 14px 30px -14px rgba(11,31,53,.35);border:1px solid #e3e8ee}
+.janela{background:#f6f8fb;color:#0b1f35;border:1px solid #e3e8ee;border-bottom:0;box-shadow:0 -24px 70px -24px rgba(11,31,53,.35)}
+.palco{background:radial-gradient(75% 90% at 50% 45%,#ffffff 0%,#eef2f7 60%,#f6f8fb 100%)}
+.palco::after{background:linear-gradient(transparent,#f6f8fb)}
+.nome b{color:#b58d3d}.nome small{color:#6f849c}
+.x{background:rgba(255,255,255,.85);border:1px solid #e3e8ee;color:#0b1f35}
+.fala{background:#fff;border:1px solid #e3e8ee;color:#0b1f35;box-shadow:0 8px 20px -14px rgba(11,31,53,.25)}
+.fala.eu{background:#0b1f35;color:#fff;border:0}
+.digitando i{background:#b58d3d}
+.opcoes button,.opcoes a{background:#fff;border:1px solid #d5dde8;color:#0b1f35}
+.opcoes button:hover,.opcoes a:hover{background:#eef2f7}
+.opcoes .forte{background:#0b1f35;color:#fff;border-color:#0b1f35}
+.opcoes .zap{background:#1faa59;border-color:#1faa59;color:#fff}
+.formulario input,.escrever input{background:#fff;border:1px solid #d5dde8;color:#0b1f35}
+.formulario .erro{color:#c0392b}.formulario small{color:#6f849c}
+.escrever{border-top:1px solid #e3e8ee}
+.escrever button{background:#0b1f35;color:#fff}
+
+${COMPACTO}
+.chamar .rosto{box-shadow:0 10px 24px -12px rgba(11,31,53,.45)}
+.robo,.compacto .robo{border-color:rgba(181,141,61,.6)!important;box-shadow:0 8px 18px -10px rgba(11,31,53,.5)!important}
+@media(min-width:760px){.janela{border-bottom:1px solid #e3e8ee}}
+`;
+
 const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Montserrat,Inter,system-ui,-apple-system,sans-serif}
@@ -211,7 +274,7 @@ a{color:inherit;text-decoration:none}
 const host = document.createElement('div');
 host.id = 'caro-agente';
 const sombra = host.attachShadow({ mode: 'open' });
-sombra.innerHTML = `<style>${CSS}</style>
+sombra.innerHTML = `<style>${CSS}${TEMA === 'claro' ? CLARO : TEMA === 'compacto' ? COMPACTO : ''}</style>
 <div class="raiz">
   <div class="fundo"></div>
   <div class="chamar"><button type="button" class="balao" hidden></button><button type="button" class="rosto" aria-label="Abrir o agente CA.RO"></button></div>
@@ -230,7 +293,9 @@ sombra.innerHTML = `<style>${CSS}</style>
 const $ = (s) => sombra.querySelector(s);
 const raiz = $('.raiz'), janela = $('.janela'), conversa = $('.conversa'), entrada = $('.escrever input'), balao = $('.balao');
 
-const INTEIRO = [70, -95, 1190, 1050], BUSTO = [120, 40, 780, 600];
+const CLARA = TEMA === 'claro' || TEMA === 'compacto';
+const BUSTO = CLARA ? [170, 0, 680, 680] : [120, 40, 780, 600];
+const INTEIRO = CLARA ? BUSTO.slice() : [70, -95, 1190, 1050];
 let roboPalco, roboChamar;
 const aberta = () => raiz.classList.contains('aberta');
 function compacto(sim) {

@@ -1,426 +1,312 @@
 <!doctype html>
 <html lang="pt-BR">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CA.RO · Tecnologia Estratégica</title>
 <link rel="canonical" href="https://caroimage.com/bio/">
 <meta name="description" content="Estúdio de tecnologia, posicionamento e inteligência digital.">
-<meta name="theme-color" content="#040a14">
+<meta name="theme-color" content="#f6f8fb">
+<meta property="og:title" content="CA.RO · Tecnologia Estratégica">
+<meta property="og:description" content="Estúdio de tecnologia, posicionamento e inteligência digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap">
 <style>
-:root{
-  --bg:#040a14;--panel:#0b1829;--panel-2:#10233e;
-  --gold:#c9a84c;--gold-2:#f3dfa4;--gold-dk:#8a6f2e;
-  --line:#c9a84c33;--line-soft:#ffffff14;
-  --text:#fff;--text-2:#ffffffbd;--text-3:#ffffff80;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --ease:cubic-bezier(.16,.84,.24,1);
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:root{--ink:#0b1f35;--mid:#6f849c;--soft:#9aa9bb;--gold:#b58d3d;--line:#e3e8ee;--card:rgba(255,255,255,.72);--shadow:0 18px 50px -22px rgba(20,45,80,.22);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;font-weight:300;color:var(--ink);background:#f6f8fb;min-height:100vh;overflow-x:hidden;line-height:1.5}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(38% 34% at 8% 6%,rgba(243,226,188,.55),transparent 70%),radial-gradient(34% 44% at 94% 28%,rgba(190,218,247,.65),transparent 70%),radial-gradient(40% 36% at 50% 92%,rgba(203,215,246,.45),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(2%,-2%,0) scale(1.04)}}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-img{max-width:100%}
-h1,h2,h3,p{margin:0}
-em{font-style:italic;color:var(--gold)}
-:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
-.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
-section{position:relative}
-
-/* aurora de fundo */
-.aurora{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(38vmax 30vmax at 22% 24%,#1b3a6e55,transparent 70%),
-    radial-gradient(34vmax 28vmax at 82% 42%,#c9a84c24,transparent 70%),
-    radial-gradient(40vmax 34vmax at 40% 84%,#3a1f5e3d,transparent 70%)}
-@media (prefers-reduced-motion:no-preference){.aurora{animation:aurora 26s ease-in-out infinite alternate}}
-@keyframes aurora{to{transform:translate3d(6vmax,-4vmax,0) rotate(8deg) scale(1.08)}}
-
-.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold-dk),var(--gold-2))}
-
-/* ===== revelar ao rolar (só com JS ligado) ===== */
-.js .rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none;filter:none}
-
-/* ===== abertura ===== */
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 20px 172px;overflow:hidden}
-#galaxy{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.hero>:not(#galaxy){position:relative;z-index:1}
-.slot{width:min(92vw,660px);height:clamp(112px,23vh,210px);display:flex;align-items:center;justify-content:center;pointer-events:none}
-.slot span{font-family:var(--serif);font-weight:500;font-size:clamp(4.4rem,22vw,10rem);letter-spacing:.1em;color:var(--gold);line-height:1;transition:opacity .6s}
-.has-galaxy .slot span{opacity:0}
-.mark-sub{font-size:.58rem;letter-spacing:.42em;color:var(--text-3);font-weight:600;padding-left:.42em}
-.headline{margin-top:26px;font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,11.4vw,5rem);line-height:1.02}
-.headline .l{display:block;overflow:hidden;padding-bottom:.08em}
-.headline .l>span{display:block}
-@media (prefers-reduced-motion:no-preference){
-  .headline .l>span{animation:rise 1.2s var(--ease) both;animation-delay:.9s}
-  .headline .l+.l>span{animation-delay:1.08s}
-  .hero .fade{animation:fade 1.1s var(--ease) both;animation-delay:var(--d,1.3s)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(996px,100% - 32px);margin:0 auto}
+header{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;padding-top:2px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 12px 0 22px;border-radius:40px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.logo{font-size:17px;font-weight:400;letter-spacing:.14em;white-space:nowrap}.logo i{font-style:normal;color:var(--gold)}
+.links{display:flex;gap:30px;font-size:14px;color:var(--mid);font-weight:400}.links button:hover{color:var(--ink)}
+.seg{display:flex;background:#eef2f6;border-radius:30px;padding:3px;font-size:13px;font-weight:400}
+.seg button{padding:8px 18px;border-radius:30px;color:var(--mid);transition:background .4s var(--ease),color .4s,box-shadow .4s}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 4px 14px -6px rgba(20,45,80,.3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 23px;border-radius:30px;font-size:14px;font-weight:400;background:rgba(255,255,255,.85);box-shadow:var(--shadow);transition:transform .4s var(--ease),box-shadow .4s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff}
+.row{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);font-weight:400}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(42px,7.4vw,88px);line-height:1.04;max-width:760px;margin:26px auto 0}
+h1 span{color:var(--mid)}
+h2{font-size:clamp(34px,4.6vw,52px);line-height:1.08}
+.hero{text-align:center;padding:96px 0 0}
+.hero p{max-width:540px;margin:26px auto 30px;font-size:clamp(16px,1.6vw,18px);color:#4d6078}
+.hero small{display:block;margin-top:20px;font-size:12px;color:var(--soft)}
+.card{background:var(--card);border-radius:30px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
+.lift{transition:transform .5s var(--ease),box-shadow .5s}.lift:hover{transform:translateY(-4px);box-shadow:0 28px 60px -26px rgba(20,45,80,.3)}
+.live{max-width:818px;margin:66px auto 0;padding:14px}
+.live .bar{display:flex;gap:7px;align-items:center;padding:4px 10px 14px;font-size:12px;color:var(--soft)}
+.live .bar i{width:10px;height:10px;border-radius:50%;background:#dde2e8}.live .bar span{margin-left:8px}
+.live .body{display:grid;grid-template-columns:221px 1fr;gap:12px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tabs button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;min-height:72px;transition:background .45s var(--ease),color .45s,box-shadow .45s}
+.tabs b{font-weight:300;font-size:22px;min-width:20px}.tabs span{display:block;font-size:14px;font-weight:400}.tabs small{display:block;font-size:11px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+.chat{background:rgba(255,255,255,.9);border-radius:24px;padding:20px 22px;min-height:340px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.chat header{position:static;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:6px}
+.chat header span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.chat header em{font-style:normal;font-size:11px;color:var(--soft)}
+.chat header em::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3fae6a;margin-right:6px;vertical-align:middle;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;animation:in .7s var(--ease) both}
+.msg.c{align-self:flex-start;background:#eef2f7;border-bottom-left-radius:5px}
+.msg.a{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+.note{align-self:center;font-size:11px;color:var(--soft);animation:in .7s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:818px;margin:64px auto 0}
+.stats .card{padding:24px 22px 28px;border-radius:24px}.stats b{display:block;font-weight:300;font-size:50px;line-height:1.1;letter-spacing:-.04em}.stats p{font-size:12.5px;color:var(--mid);margin-top:8px}
+section{padding-top:120px;scroll-margin-top:30px}
+.head .eyebrow{display:block;margin-bottom:22px}.head>p{max-width:540px;margin-top:22px;color:#4d6078;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:52px}
+.agent{padding:30px 28px}.agent .big{display:block;font-size:52px;line-height:1.3;letter-spacing:-.04em;margin-top:14px}
+.agent h3{font-size:22px;margin-bottom:12px}.agent p{font-size:13.5px;color:var(--mid)}
+.agent ul{list-style:none;margin-top:24px;font-size:12.5px;color:var(--mid)}.agent li{margin-top:8px}.agent li::before{content:"•";color:var(--gold);margin-right:9px}
+.step{padding:34px 28px 36px}.step i{font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--soft)}.step h3{font-size:21px;margin:42px 0 12px}.step p{font-size:13.5px;color:var(--mid)}
+.case{padding:34px 31px 32px;display:flex;flex-direction:column}.case h3{font-size:27px;margin:6px 0 10px}.case p{font-size:13.5px;color:var(--mid);max-width:370px}
+.case .go{margin-top:auto;padding-top:28px;font-size:13px;font-weight:400;overflow-wrap:anywhere}.case .go span{color:var(--soft);font-weight:300;margin:0 6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:74px;align-items:center}
+.panel{padding:14px}.panel>div{background:rgba(255,255,255,.92);border-radius:22px;padding:28px 26px}
+.panel .t{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:18px}
+.panel .t::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:18px 0 34px}.kpi p{background:#f1f5fa;border-radius:16px;padding:14px;font-size:11px;color:var(--soft)}.kpi b{display:block;font-weight:300;font-size:26px;color:var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;height:128px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--soft);gap:9px}
+.bars i{display:block;border-radius:9px;background:linear-gradient(#bcd6f0,#ddecfa);height:0;transition:height 1.2s var(--ease)}
+.seen .bars i{height:var(--h)}.bars .top i{background:linear-gradient(#0b1f35,#32506f)}
+.panel small{display:block;margin-top:18px;font-size:11px;color:var(--soft)}
+.smart{display:grid;grid-template-columns:1fr 240px;gap:60px;align-items:center;padding:56px 58px}
+.smart p{color:#4d6078;margin:20px 0 30px;max-width:500px}
+.phone{background:#fff;border-radius:36px;padding:12px;box-shadow:var(--shadow)}
+.phone>div{border-radius:26px;padding:24px 16px 20px;text-align:center;background:linear-gradient(170deg,#f5ead2,#fff 45%,#d3e6f9);display:flex;flex-direction:column;gap:8px;font-size:12px}
+.ball{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:400}
+.phone .ball{width:56px;height:56px;margin:0 auto 10px;font-size:11px;box-shadow:0 0 0 6px rgba(255,255,255,.8)}
+.phone h3{font-size:16px;letter-spacing:0}.phone em{font-style:normal;color:var(--mid);font-size:11px;margin-bottom:10px}
+.phone .btn{min-height:40px;font-size:11.5px;box-shadow:none}
+.cta{text-align:center;padding-top:140px}.cta::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 auto 36px}
+.cta h2{font-size:clamp(38px,5.6vw,66px);max-width:620px;margin:0 auto}.cta p{max-width:500px;margin:26px auto 34px;color:#4d6078}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:32px 0 calc(110px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* ---------- feed ---------- */
+[hidden]{display:none!important}
+.view{animation:sobe .8s var(--ease)}@keyframes sobe{from{transform:translateY(10px)}}
+.feed{width:min(534px,100% - 24px);margin:56px auto 0;padding:34px 32px}
+.profile{display:flex;align-items:center;gap:24px}
+.ring{width:112px;height:112px;flex:none;border-radius:50%;padding:3px;background:conic-gradient(#d8c28f,#f3ead6,#cfe2f7,#fff,#c9a75f,#d8c28f);display:grid;place-items:center}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff}
+.ring .ball{width:78px;height:78px;font-style:normal;font-size:14px}
+.nums{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12px;color:var(--mid)}.nums b{display:block;font-weight:400;font-size:17px;color:var(--ink)}
+.bio-t{margin:30px 0 22px;font-size:13.5px;color:#4d6078}.bio-t b{display:block;font-weight:400;font-size:15px;color:var(--ink);margin-bottom:4px}.bio-t a{display:inline-block;margin-top:12px;color:var(--ink);font-weight:400}
+.feed .row{flex-wrap:nowrap}.feed .row .btn{flex:1;padding:0 10px;text-align:center}
+.high{display:flex;justify-content:space-around;margin:22px 0;font-size:12px;color:var(--mid)}
+.high button{display:flex;flex-direction:column;align-items:center;gap:9px;transition:transform .4s var(--ease)}.high button:hover{transform:translateY(-3px)}
+.high i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:conic-gradient(#efe2c0,#fff,#d2e4f8,#fff,#efe2c0);box-shadow:inset 0 0 0 1px #e6ebf1}
+.high i span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff}
+.high svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.ftabs{display:flex;justify-content:center;gap:46px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.ftabs button{padding:14px 2px;border-top:2px solid transparent;margin-top:-1px;letter-spacing:inherit;text-transform:inherit}
+.ftabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:16px;overflow:hidden}
+.post{position:relative;aspect-ratio:4/5;text-align:left;padding:18px 16px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(165deg,#f3e8d0,#fdfdfd 40%,#d8e9fb);transition:filter .4s,transform .6s var(--ease)}
+.post:hover{filter:brightness(1.03);transform:scale(1.02);z-index:1}
+.post.framed::before{content:"";position:absolute;inset:8% 8% 8%;border-radius:8px;background:rgba(255,255,255,.62)}
+.post>*{position:relative}
+.post .k{font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin:12px 0 10px;flex:none}
+.post b{font-weight:300;font-size:clamp(28px,8vw,40px);letter-spacing:-.04em;line-height:1}
+.post p{font-size:clamp(9px,2.6vw,11.5px);color:#4d6078;margin-top:9px;line-height:1.45}
+.post .m{margin-top:auto;font-size:8px;letter-spacing:.5em;color:var(--soft)}
+.post .badge{position:absolute;top:9px;right:9px;width:15px;height:15px;fill:none;stroke:var(--mid);stroke-width:1.6;opacity:0;transition:opacity .4s}
+.posts.car .badge{opacity:1}
+.hint{text-align:center;font-size:12px;color:var(--soft);margin-top:22px}
+/* ---------- post aberto ---------- */
+.modal{position:fixed;inset:0;z-index:2147483001;display:grid;place-items:center;padding:16px;background:rgba(70,84,103,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .4s both}
+@keyframes fade{from{opacity:0}}
+.box{width:min(781px,100%);max-height:calc(100dvh - 32px);display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:#eef2f5;animation:in .6s var(--ease) both}
+.slides{position:relative;min-height:490px;background:linear-gradient(165deg,#f3e8d0,#fdfdfd 40%,#d8e9fb);overflow:hidden;touch-action:pan-y}
+.slide{position:absolute;inset:0;padding:64px 42px 60px;transition:transform .7s var(--ease),opacity .7s}
+.slide .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+.slide .dot{width:8px;height:8px;margin:24px 0 20px}
+.slide h3{font-size:clamp(34px,8vw,52px);line-height:1.08}.slide h3.num{font-size:clamp(70px,19vw,118px)}
+.slide p{font-size:17px;color:#33475f;margin-top:18px;max-width:290px}
+.slide .m{position:absolute;left:42px;bottom:56px;font-size:10px;letter-spacing:.5em;color:var(--soft)}
+.arrow{position:absolute;bottom:13px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--shadow);z-index:2}
+.arrow.prev{left:14px}.arrow.next{right:14px}.arrow:disabled{opacity:0;pointer-events:none}
+.dots{position:absolute;bottom:29px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:6px;height:6px;border-radius:50%;background:#c2cbd6;transition:background .4s}.dots i.on{background:var(--ink)}
+.side{display:flex;flex-direction:column;padding:28px 26px;min-height:0}
+.who{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:13px}.who .ball{width:32px;height:32px;font-size:7px}.who small{display:block;color:var(--soft);font-size:11px}
+.who button{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#e3e8ee;font-size:20px}
+.cap{flex:1;overflow:auto;white-space:pre-line;font-size:13px;color:#4d6078;padding:20px 0;min-height:0}.cap b{font-weight:500;color:var(--ink)}
+.count{border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:var(--soft)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rv.seen{opacity:1;transform:none}
+@media (max-width:860px){
+  .links{display:none}
+  .split,.smart,.grid3{grid-template-columns:1fr}.split{gap:40px}
+  .smart{padding:36px 24px;gap:36px}.phone{width:240px;margin:0 auto}
+  .stats{grid-template-columns:1fr 1fr}
+  .live .body{grid-template-columns:1fr}
+  .tabs{flex-direction:row;gap:6px}.tabs button{flex:1;flex-direction:column;gap:2px;text-align:center;justify-content:center;padding:10px 4px;min-height:66px;border-radius:16px}.tabs b{font-size:18px}.tabs small{display:none}.tabs span{font-size:12px}
+  .chat{min-height:330px;padding:16px 14px}
+  section{padding-top:86px}.cta{padding-top:96px}.hero{padding-top:60px}
 }
-@keyframes rise{from{transform:translateY(110%)}}
-@keyframes fade{from{opacity:0;transform:translateY(18px)}}
-.sub{margin-top:14px;max-width:34ch;font-size:.9rem;line-height:1.65;color:var(--text-2)}
-.cta{margin-top:28px;display:flex;flex-direction:column;gap:12px;width:min(100%,360px)}
-.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border:0;border-radius:100px;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s}
-.btn svg{width:15px;height:15px;flex:none}
-.btn:active{transform:scale(.97)}
-.btn-gold{background:linear-gradient(115deg,#b8943c,#f3dfa4 50%,#b8943c);background-size:220% 100%;color:#0a1120;box-shadow:0 14px 40px -8px #c9a84c80}
-@media (prefers-reduced-motion:no-preference){.btn-gold{animation:shine 4.6s ease-in-out infinite}}
-@keyframes shine{0%,55%{background-position:100% 0}90%,100%{background-position:-20% 0}}
-.btn-line{border:1px solid var(--line);background:#ffffff08;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.btn-line:hover{border-color:var(--gold)}
-.cue{position:absolute!important;bottom:92px;left:50%;width:1px;height:30px;background:linear-gradient(var(--gold),transparent);overflow:hidden}
-@media (prefers-reduced-motion:no-preference){.cue{animation:cue 2.2s ease-in-out infinite}}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-height:760px){.cue{display:none}.hero{padding-bottom:128px}.headline{margin-top:16px;font-size:clamp(2.2rem,10vw,4rem)}.cta{margin-top:20px}}
-
-/* ===== números ===== */
-.numbers{padding-block:36px 20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
-.stat{padding:26px 6px;text-align:center}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,10vw,4.2rem);line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--gold-2),var(--gold-dk));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{display:block;margin-top:8px;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);font-weight:600}
-.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.flags{margin-top:20px}
-.track{display:flex;width:max-content}
-.flags .track{gap:10px}
-@media (prefers-reduced-motion:no-preference){.flags .track{animation:slide 44s linear infinite}.logos .track{animation:slide 58s linear infinite}}
-@keyframes slide{to{transform:translateX(-50%)}}
-.flag{display:flex;align-items:center;gap:8px;flex:none;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:100px;background:#ffffff08}
-.flag img{width:26px;height:18px;border-radius:3px;object-fit:cover}
-.flag span{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;white-space:nowrap}
-
-/* ===== frase que acende ===== */
-.statement{padding-block:100px}
-.statement p{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,10vw,4.6rem);line-height:1.14;max-width:17em;margin-inline:auto;text-align:center}
-.js .statement .w{opacity:.13;transition:opacity .45s linear,color .45s linear}
-.js .statement .w.on{opacity:1}
-.js .statement .w.g.on{color:var(--gold)}
-
-/* ===== cabeçalhos ===== */
-.label{display:flex;align-items:center;gap:12px;font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px}
-.label::after{content:'';height:1px;width:60px;background:var(--line)}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,10vw,4rem);line-height:1.04}
-.lead{margin-top:14px;font-size:.9rem;line-height:1.7;color:var(--text-2);max-width:44ch}
-.block{padding-block:70px}
-
-/* ===== bio inteligente: demonstração ===== */
-.smart-grid{display:grid;gap:40px}
-@media (min-width:900px){.smart-grid{grid-template-columns:1fr 380px;align-items:center;gap:80px}}
-.steps{list-style:none;padding:0;margin:28px 0 30px;display:grid;gap:12px}
-.steps li{display:flex;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line-soft);border-radius:18px;background:#ffffff05;transition:border-color .5s,background .5s,transform .5s var(--ease)}
-.steps li.on{border-color:var(--gold);background:#c9a84c14;transform:translateX(6px)}
-.steps i{font-style:normal;font-family:var(--serif);font-size:1.6rem;color:var(--gold);width:28px;flex:none;text-align:center}
-.steps b{display:block;font-size:.86rem}
-.steps small{display:block;margin-top:3px;font-size:.74rem;color:var(--text-3);line-height:1.5}
-.smart .btn{display:inline-flex}
-.phone-box{perspective:1200px;justify-self:center;width:min(100%,320px)}
-.phone{position:relative;height:560px;border-radius:42px;padding:10px;background:linear-gradient(160deg,#d9c27e,#4a3b17 30%,#111 55%,#8a6f2e);box-shadow:0 50px 90px -30px #000,0 0 80px -20px #c9a84c55;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s var(--ease)}
-.screen{height:100%;border-radius:33px;background:linear-gradient(180deg,#0b1a30,#050b15);overflow:hidden;display:flex;flex-direction:column}
-.screen header{display:flex;align-items:center;gap:10px;padding:20px 16px 14px;border-bottom:1px solid var(--line)}
-.av{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:.64rem;color:var(--gold);flex:none}
-.screen header b{display:block;font-size:.78rem}
-.screen header small{display:block;font-size:.62rem;color:var(--text-3)}
-.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
-.m{max-width:84%;padding:10px 13px;font-size:.74rem;line-height:1.45;border-radius:16px}
-.m.bot{align-self:flex-start;background:var(--panel-2);border-bottom-left-radius:4px}
-.m.me{align-self:flex-end;background:var(--gold);color:#0a1120;font-weight:600;border-bottom-right-radius:4px}
-.m.lead-card{align-self:stretch;max-width:none;border:1px solid var(--gold);background:#c9a84c1a}
-.m.lead-card b{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-@media (prefers-reduced-motion:no-preference){.m{animation:pop .55s var(--ease) both}}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}}
-.note{margin-top:14px;text-align:center;font-size:.62rem;color:var(--text-3);letter-spacing:.08em}
-
-/* ===== serviços ===== */
-.rows{margin-top:30px;border-top:1px solid var(--line-soft)}
-.row-s{display:grid;grid-template-columns:34px 1fr 20px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:22px 0;cursor:pointer;position:relative}
-.row-s::after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
-.row-s .n{font-family:var(--serif);color:var(--gold);font-size:1rem}
-.row-s .t{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,7.4vw,3.2rem);line-height:1.08;color:#ffffff66;transition:color .5s,transform .6s var(--ease)}
-.row-s .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),opacity .5s;opacity:0}
-.row-s .d>span{overflow:hidden;font-size:.8rem;color:var(--text-2);line-height:1.6}
-.row-s svg{width:18px;height:18px;color:var(--gold);opacity:0;transform:translateX(-10px);transition:.5s var(--ease)}
-.row-s.on .t,.row-s:hover .t{color:#fff;transform:translateX(4px)}
-.row-s.on .d,.row-s:hover .d{grid-template-rows:1fr;opacity:1}
-.row-s.on::after,.row-s:hover::after{transform:scaleX(1)}
-.row-s.on svg,.row-s:hover svg{opacity:1;transform:none}
-
-/* ===== produtos ===== */
-.products{display:grid;gap:16px;margin-top:30px;perspective:1200px}
-@media (min-width:760px){.products{grid-template-columns:1fr 1fr}}
-.product{position:relative;overflow:hidden;border-radius:26px;padding:30px 24px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel-2),#071120);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),border-color .3s}
-.product::before{content:'';position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,85%) var(--my,0%),#c9a84c38,transparent 65%);pointer-events:none}
-.product>*{position:relative}
-.k{font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;color:var(--text-3);font-weight:600}
-.product h3{font-family:var(--serif);font-weight:600;font-size:2.4rem;margin-top:10px}
-.product p{margin-top:8px;font-size:.82rem;line-height:1.6;color:var(--text-2)}
-.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}
-.lk{display:inline-flex;align-items:center;gap:8px;min-height:32px;background:none;border:0;border-bottom:1px solid var(--gold);padding:0;color:var(--gold);font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.lk svg{width:12px;height:12px}
-
-/* ===== cases: viagem em tela cheia ===== */
-.journey{height:calc(var(--n) * 85vh + 100vh)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#02060d}
-#warp{position:absolute;inset:0;width:100%;height:100%}
-.world{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:54px 18px calc(80px + env(safe-area-inset-bottom,0px));visibility:hidden;pointer-events:none}
-.world.live{pointer-events:auto}
-.glow{position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 30%,var(--c1),transparent 70%),radial-gradient(70% 50% at 85% 85%,var(--c2),transparent 70%)}
-.giant{position:absolute;left:50%;top:34%;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(7rem,34vw,20rem);line-height:1;color:transparent;-webkit-text-stroke:1px #ffffff2e;pointer-events:none}
-.rig{position:relative;flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1100px}
-.device{position:relative;display:block;transform-style:preserve-3d;box-shadow:0 60px 90px -30px #000,0 0 90px -10px var(--c1);will-change:transform,opacity}
-.device.fone{height:100%;max-height:560px;aspect-ratio:9/18.2;max-width:78vw;border-radius:38px;padding:8px;background:linear-gradient(160deg,#f3dfa4,#5b471b 28%,#0c0c0e 55%,#a1853b)}
-.device.janela{width:min(100%,900px,calc(100svh - 410px));min-width:250px;box-shadow:none}
-.win{border-radius:15px;padding:1px;background:linear-gradient(160deg,#f3dfa4aa,#ffffff22 40%,#c9a84c66);box-shadow:0 44px 70px -26px #000,0 0 70px -16px var(--c1);will-change:transform}
-.janela .win{width:94%}
-.janela .win+.win{margin:-8px 0 0 6%}
-.chrome{display:flex;gap:6px;align-items:center;height:28px;padding:0 12px;background:#0d1522;border-radius:14px 14px 0 0}
-.chrome i{width:8px;height:8px;border-radius:50%;background:#ffffff35}
-.chrome span{margin-left:8px;font-size:.6rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view{position:relative;overflow:hidden;background:#0a1220}
-.fone .view{height:100%;border-radius:31px}
-.janela .view{border-radius:0 0 14px 14px}
-.view img{position:absolute;max-width:none}
-.fone .view img{left:0;top:0;width:100%}
-.janela .view img{position:static;display:block;width:100%;height:auto}
-.view::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff1f 50%,transparent 60%);transform:translateX(var(--shine,-100%));pointer-events:none}
-.chip{position:absolute;z-index:3;padding:9px 14px;border-radius:100px;font-size:.62rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border:1px solid #ffffff30;background:#0a1220cc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -10px #000;pointer-events:none}
-.info{position:relative;z-index:4;width:100%;max-width:560px;text-align:center;padding-top:16px}
-.k{display:block}
-.info h3{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,10vw,3.6rem);line-height:1;margin-top:6px}
-.info p{margin:8px auto 0;max-width:46ch;font-size:.76rem;line-height:1.55;color:var(--text-2)}
-.info .links{justify-content:center;margin-top:12px}
-.hud{position:absolute;z-index:6;left:18px;right:18px;top:14px;display:flex;align-items:center;gap:12px;font-size:.6rem;letter-spacing:.24em;font-weight:700;color:var(--text-3)}
-.hud b{color:var(--gold);font-variant-numeric:tabular-nums}
-.hud .bar{flex:1;height:1px;background:#ffffff1f;overflow:hidden}
-.hud .bar i{display:block;height:100%;background:var(--gold-2);transform-origin:0 50%;transform:scaleX(0)}
-.hud a{color:var(--text-2);padding:8px 0}
-@media (min-width:1000px){
-  .world{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:40px;padding:70px max(40px,6vw) 100px}
-  .rig{height:100%}.device.janela{width:min(100%,860px,calc(100vh * 1.15 - 150px))}.janela .win{width:80%}.janela .win+.win{width:72%;margin:-14% 0 0 28%}.janela .win:only-child{width:100%}.info{text-align:left;padding:0}.info p{margin-left:0}.info .links{justify-content:flex-start}.info h3{font-size:4rem}.info p{font-size:.9rem}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .nav{padding:0 8px 0 18px;height:56px}
+  .feed{margin-top:28px;padding:24px 14px}
+  .profile{gap:12px}.ring{width:88px;height:88px}.ring .ball{width:60px;height:60px;font-size:11px}
+  .high i{width:56px;height:56px}
+  .post{padding:11px 9px}.post .dot{margin:8px 0 6px}.post .m{display:none}.post .k{font-size:6.5px;letter-spacing:.18em}.post b{font-size:clamp(24px,8vw,34px)}
+  .box{grid-template-columns:1fr;overflow:auto}.slides{min-height:380px}.slide{padding:36px 28px 60px}.slide .m{left:28px}
+  .side{padding:20px}.cap{overflow:visible}.box{position:relative}.who #fechar{position:absolute;top:12px;right:12px;background:#fff;box-shadow:var(--shadow);z-index:3}
+  footer .wrap{flex-direction:column;align-items:center;text-align:center}
 }
-@media (max-height:640px){.info p{display:none}.world{padding-top:40px}}
-@media (min-width:900px) and (max-height:900px){.hero{padding:12px 20px 96px}.hero .slot{height:clamp(96px,17vh,150px)}.headline{margin-top:12px;font-size:clamp(2.4rem,7.4vh,4rem)}.headline .l{display:inline-block;margin:0 .14em}.sub{max-width:62ch;margin-top:8px}.cta{flex-direction:row;justify-content:center;width:auto;margin-top:22px}.cue{display:none}}
-/* sem movimento: os cases viram uma lista simples */
-.journey.flat{height:auto}
-.flat .stage{position:static;height:auto;overflow:visible;background:none}
-.flat .world{position:relative;visibility:visible;pointer-events:auto;padding:30px 18px}
-.flat .rig{flex:none;height:480px}
-.flat #warp,.flat .hud,.flat .chip,.flat .giant{display:none}
-.coupon-box{margin-top:22px;text-align:center}
-.coupon{padding:12px 16px;border:1px dashed var(--gold);border-radius:100px;background:#c9a84c12;font-size:.66rem;color:var(--text-2);cursor:pointer}
-.coupon b{color:var(--gold);letter-spacing:.2em;margin-left:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-/* ===== marcas ===== */
-.logos{margin-top:30px;padding-block:24px;border-block:1px solid var(--line-soft)}
-.logos .grupo{display:flex;flex:none;align-items:center;gap:48px;padding-right:48px}
-.logos .grupo>img{flex:none;width:auto;height:42px;max-width:none}
-.logos .grupo>img[src$="c02.png"],.logos .grupo>img[src$="c05.png"],.logos .grupo>img[src$="c09.png"],.logos .grupo>img[src$="c10.png"],.logos .grupo>img[src$="c12.png"]{height:54px}
-.logos .grupo>img[src$="c03.png"]{filter:brightness(1.3)}
-.logos .grupo>img[src$="c09.png"]{filter:brightness(1.7)}
-.logos .lg{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
-.logos .lg b{font-weight:600;font-size:.8rem;letter-spacing:.05em}
-.logos .lg-tf img{width:42px;height:42px;border-radius:11px}
-.logos .lg-mz .mz-mark{width:44px;height:30px;flex:none}
-.logos .lg-mz b{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#ead3a4}
-@media (prefers-reduced-motion:reduce){.logos .track{width:auto;flex-wrap:wrap}.logos .grupo{flex-wrap:wrap;justify-content:center;row-gap:20px;padding:0}.logos .grupo.dup,.flags{display:none}}
+/* ---------- conteúdo da bio CA.RO ---------- */
+.meta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.meta svg{width:24px;height:24px;color:#0866ff}.meta b{font-weight:500;color:var(--ink);letter-spacing:0;text-transform:none;font-size:15px}
+.tri{grid-template-columns:repeat(3,1fr)}.tri b{font-size:clamp(28px,5vw,50px)}
+.marq{overflow:hidden;margin-top:34px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;gap:14px;animation:roda 40s linear infinite}@keyframes roda{to{transform:translateX(-50%)}}
+.flag{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:30px;padding:8px 16px 8px 8px;font-size:12px;color:var(--mid)}.flag img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.logo-c{height:56px;display:grid;place-items:center;padding:0 38px;color:#4e5e73;font-size:14px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.logo-c img{max-width:150px;max-height:36px;width:auto;height:auto;opacity:.85}
+.frase{font-size:clamp(28px,4.4vw,48px);line-height:1.25;letter-spacing:-.03em;text-align:center;max-width:820px;margin:0 auto;color:var(--mid)}.frase em{font-style:normal;color:var(--ink)}
+.serv{padding:28px;text-align:left;width:100%}.serv i{font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--soft)}.serv h3{font-size:21px;margin:30px 0 8px}.serv p{font-size:13.5px;color:var(--mid)}
+.shot{display:block;height:230px;border-radius:20px;overflow:hidden;background:#e9eef4;margin-bottom:22px}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 4s var(--ease)}.case:hover .shot img{transform:scale(1.05)}
+.case{padding:14px 14px 26px}.case>:not(.shot){margin-left:14px;margin-right:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:22px}.acts .btn{min-height:38px;font-size:12.5px;padding:0 16px}
+.cupom{display:block;margin:34px auto 0;padding:16px 24px;border-radius:30px;border:1px dashed var(--gold);font-size:13.5px}.cupom b{font-weight:600;color:var(--gold)}
+.faces{display:flex;justify-content:center;margin:0 auto 26px}.faces img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow)}.faces img+img{margin-left:-18px}
+.quem{text-align:center}.quem p{color:#4d6078;max-width:420px;margin:18px auto 0}
+.post.img{padding:0;background:#e9eef4}.post.img img{width:100%;height:100%;object-fit:cover;object-position:top}.post.img span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:11px;font-weight:500;color:#fff;background:linear-gradient(transparent,rgba(11,31,53,.82))}
+.slide.foto{padding:0;background:#e9eef4}.slide.foto img{width:100%;height:100%;object-fit:contain}
+.cap a,.cap button{display:inline-block;margin:14px 8px 0 0;white-space:normal}
+@media (max-width:860px){.shot{height:190px}}
+@media (max-width:640px){.tri{gap:8px}.tri.stats .card{padding:16px 12px}.tri p{font-size:11px}}
 
-/* ===== quem faz ===== */
-.who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
-.faces{display:flex}
-.faces img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--gold);box-shadow:0 18px 40px -14px #000}
-.faces img+img{margin-left:-20px}
-.who .label{margin:0}
-.who .label::after{display:none}
-.who{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
-.who footer{margin-top:14px}
-#inicio>.hero-tp{margin-top:18px;padding:8px 14px}
-.meta-tp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:12px;padding:10px 18px;border:1px solid #ffffff1c;border-radius:100px;color:var(--text-2)}
-.meta-tp .tp-t{font-size:.55rem;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
-.meta-tp .tp-m{display:inline-flex;align-items:center;gap:6px;padding-left:12px;border-left:1px solid #ffffff26;font-size:.8rem;font-weight:600;color:#fff}
-.meta-tp svg{width:20px;height:20px;color:#2f8bff}
+.carousel{margin-top:44px;overflow:hidden;padding:14px 0 30px;margin-bottom:-14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.track{display:flex;gap:15px;width:max-content;animation:csl 95s linear infinite;will-change:transform}
+.track .case{width:380px;flex:none}
+.carousel:hover .track,.carousel:focus-within .track,.carousel.hold .track{animation-play-state:paused}
+@keyframes csl{to{transform:translate3d(calc(-50% - 7.5px),0,0)}}
+@media (max-width:640px){.track .case{width:80vw}.track{animation-duration:80s}}
+@media (prefers-reduced-motion:reduce){.carousel{overflow-x:auto}.track .clone{display:none}}
 
-/* ===== final ===== */
-.final{min-height:86vh;min-height:86svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 140px;overflow:hidden}
-.final::before{content:'';position:absolute;width:150vmin;height:150vmin;border-radius:50%;left:50%;top:50%;translate:-50% -50%;background:repeating-radial-gradient(circle,transparent 0 46px,#c9a84c1c 46px 47px);-webkit-mask:radial-gradient(circle,#000,transparent 68%);mask:radial-gradient(circle,#000,transparent 68%)}
-@media (prefers-reduced-motion:no-preference){.final::before{animation:rings 9s ease-in-out infinite alternate}}
-@keyframes rings{to{scale:1.14}}
-.final>*{position:relative}
-.final h2{font-size:clamp(2.8rem,13vw,6rem)}
-.icons{display:flex;gap:14px;margin-top:30px}
-.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);background:#ffffff06;cursor:pointer;transition:transform .35s var(--ease),border-color .3s}
-.ic:hover{transform:translateY(-4px);border-color:var(--gold)}
-.ic svg{width:21px;height:21px}
-footer{margin-top:50px;font-size:.62rem;letter-spacing:.14em;color:var(--text-3)}
+.hero{text-align:center;padding-top:76px}.hero h1{margin:22px auto 0;max-width:800px;font-weight:400;font-size:clamp(34px,5.2vw,62px);line-height:1.08}.hero p{margin:26px auto 30px;max-width:600px}.hero .row{justify-content:center}
+.head h2{font-weight:400;max-width:720px;font-size:clamp(28px,3.6vw,42px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chip{min-height:40px;padding:0 16px;border-radius:30px;font-size:13px;font-weight:400;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--mid);transition:background .3s,color .3s,border-color .3s}
+.chip small{opacity:.65;margin-left:7px;font-size:11px}.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sols{margin-top:26px}.sol{padding:28px 26px 26px;display:flex;flex-direction:column;border-radius:24px}.sol[hidden]{display:none!important}
+.sol h3{font-size:20px;font-weight:500;line-height:1.25;margin:16px 0 10px}.sol p{font-size:13.5px;color:var(--mid)}
+.sol .res{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;font-weight:400;color:var(--ink)}
+.sol .res span{display:block;margin-bottom:5px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.sol .acts{padding-top:20px}
 
-/* ===== barra de baixo ===== */
-.dock{position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:100px;border:1px solid var(--line);background:#081322cc;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -14px #000}
-.dock a,.dock button{min-height:44px;display:flex;align-items:center;padding:0 14px;border:0;background:none;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);cursor:pointer;white-space:nowrap;transition:background .35s,color .35s}
-.dock a.on{background:#ffffff12;color:#fff}
-.dock button{background:var(--gold);color:#0a1120}
-@media (max-width:380px){.dock a,.dock button{padding:0 10px;letter-spacing:.1em}}
-:root{--chamar-base:80px}
-@media (max-width:899px) and (max-height:700px){.hero{padding-top:18px;padding-bottom:150px}#inicio>.hero-tp{margin-top:12px;padding:6px 12px}.hero .slot{height:76px}.hero .mark-sub{margin-top:0}.headline{margin-top:10px;font-size:clamp(1.8rem,8.4vw,2.3rem)}.sub{margin-top:8px;font-size:.78rem;line-height:1.55}.cta{margin-top:14px;gap:8px}.cta .btn{padding-block:13px;min-height:0}}
-@media (max-width:899px) and (min-height:701px){.hero .slot{height:clamp(112px,17vh,160px)}}
-.hero{min-height:0;justify-content:flex-start;padding:calc(clamp(32px,7vh,72px) + env(safe-area-inset-top,0px)) 20px 8px}.hero .cue{display:none}
-.como{list-style:none;display:grid;gap:8px;width:min(100%,360px);margin:26px 0 0;padding:0;text-align:left}
-.como li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:16px}
-.como i{grid-row:span 2;font-family:var(--serif);font-style:normal;font-size:1.7rem;color:var(--gold);text-align:center}
-.como b{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
-.como span{font-size:.82rem;color:var(--text-2)}
-@media (min-width:760px){.como{grid-template-columns:repeat(3,1fr);width:min(100%,820px)}}
+.plat{background:var(--ink);color:#fff;border:0;border-radius:32px;padding:clamp(28px,5vw,60px);box-shadow:0 34px 80px -34px rgba(11,31,53,.6)}
+.plat .soon{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c9d6e6}.plat .soon i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(181,141,61,.22)}
+.plat h2{color:#fff;font-weight:400;font-size:clamp(26px,3.4vw,40px);max-width:760px;margin-top:22px}
+.plat .lead{color:#b9c8da;max-width:620px;margin-top:18px;font-size:16px}
+.pil{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
+.pil>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px 22px 26px}
+.pil b{font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--gold)}.pil h3{font-size:19px;font-weight:500;margin:26px 0 10px;color:#fff}.pil p{font-size:13.5px;color:#b9c8da}
+.plat .dif{margin:30px 0 26px;font-size:15px;color:#e3ebf5;max-width:680px}.plat .dif strong{font-weight:500;color:#fff}
+@media (max-width:760px){.pil{grid-template-columns:1fr}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <button class="logo" type="button" data-go="topo">CA<i>.</i>RO</button>
+  <nav class="links" id="links"><button type="button" data-go="solucoes">Soluções</button><button type="button" data-go="plataforma">CA.RO AI</button><button type="button" data-go="cases">Cases</button><button type="button" data-go="como">Como funciona</button><button type="button" data-brief>Falar com a CA.RO</button></nav>
+</div></header>
 
-<div class="aurora" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"></div>
-
-<main>
-<section class="hero" id="inicio">
-  <canvas id="galaxy" aria-hidden="true"></canvas>
-  <div class="slot" aria-label="CA.RO"><span>CA·RO</span></div>
-  <div class="mark-sub fade" style="--d:.7s">TECHNOLOGY, DESIGN &amp; POSITIONING</div>
-  <h1 class="headline"><span class="l"><span>Menos ruído.</span></span><span class="l"><span><em>Mais estrutura</em></span></span><span class="l"><span>e resultado.</span></span></h1>
-  <p class="sub fade">Estúdio de tecnologia, posicionamento e inteligência digital para empresas de todos os segmentos.</p>
-  <div class="cta fade" style="--d:1.5s">
-    <button class="btn btn-gold" type="button" data-brief>Iniciar meu projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <a class="btn btn-line" href="#cases">Ver o que já fizemos</a>
-  </div>
-  <p class="meta-tp hero-tp fade" style="--d:1.7s"><span class="tp-t">Provedores de Tecnologia</span><span class="tp-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>Meta</span></p>
-  <span class="cue" aria-hidden="true"></span>
-</section>
-
-<section class="numbers wrap">
-  <div class="stats rv">
-    <div class="stat"><b data-to="1200" data-prefix="+">+1.200</b><span>empresas atendidas</span></div>
-    <div class="stat"><b data-to="15" data-prefix="+">+15</b><span>países</span></div>
-    <div class="stat"><b data-to="100" data-suffix="%">100%</b><span>foco em resultado</span></div>
-  </div>
-  <div class="marquee flags rv" id="flags"><div class="track" id="flags-track"></div></div>
-</section>
-
-<section class="statement wrap">
-  <p id="statement">Não é só uma página bonita. É presença que <em>atende,</em> <em>organiza</em> e <em>vende</em> enquanto você trabalha.</p>
-</section>
-
-<section class="smart block wrap" id="bio">
-  <div class="smart-grid">
-    <div>
-      <div class="label rv">Bio inteligente</div>
-      <h2 class="rv">O seu link, trabalhando <em>por você</em>.</h2>
-      <p class="lead rv">Quem chega do Instagram é atendido na hora, e o contato fica organizado no seu painel.</p>
-      <ol class="steps rv" id="steps">
-        <li class="on"><i>1</i><span><b>A pessoa chega</b><small>Do Instagram, do anúncio ou do QR code.</small></span></li>
-        <li><i>2</i><span><b>O agente atende</b><small>Entende o que ela quer, a qualquer hora.</small></span></li>
-        <li><i>3</i><span><b>O contato cai no painel</b><small>Com o pedido pronto para você continuar no WhatsApp.</small></span></li>
-      </ol>
-      <button class="btn btn-gold rv" type="button" data-brief data-need="Bio inteligente">Quero uma bio assim <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<main id="site" class="view">
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Soluções em tecnologia e IA para empresas</div>
+      <h1>Sistemas e automações que <span>fazem a sua empresa vender e atender melhor.</span></h1>
+      <p>A CA.RO desenvolve soluções com tecnologia e inteligência artificial para captar contatos, atender clientes e dar visibilidade ao resultado do seu negócio.</p>
+      <div class="row"><button class="btn dark" type="button" data-brief>Conversar sobre a minha empresa</button><button class="btn" type="button" data-go="solucoes">Ver soluções</button></div>
+      <span class="meta">Provedores de Tecnologia <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg> <b>Meta</b></span>
     </div>
-    <div class="phone-box rv" id="phone-box">
-      <div class="phone"><div class="screen" aria-label="Exemplo de atendimento em uma bio inteligente">
-        <header><span class="av">SUA</span><span><b>Sua marca</b><small>agente online</small></span></header>
-        <div class="msgs" id="msgs"></div>
-      </div></div>
-      <p class="note">Exemplo ilustrativo</p>
-    </div>
+
+    <section>
+      <div class="stats tri"><div class="card lift rv"><b>+1.200</b><p>empresas atendidas</p></div><div class="card lift rv"><b>+15</b><p>países</p></div><div class="card lift rv"><b>100%</b><p>foco em resultado</p></div></div>
+      <div class="marq"><div class="track"><span class="flag"><img src="https://flagcdn.com/w80/br.png" alt="" loading="lazy">Brasil</span><span class="flag"><img src="https://flagcdn.com/w80/pt.png" alt="" loading="lazy">Portugal</span><span class="flag"><img src="https://flagcdn.com/w80/fr.png" alt="" loading="lazy">França</span><span class="flag"><img src="https://flagcdn.com/w80/ae.png" alt="" loading="lazy">Emirados Árabes</span><span class="flag"><img src="https://flagcdn.com/w80/it.png" alt="" loading="lazy">Itália</span><span class="flag"><img src="https://flagcdn.com/w80/us.png" alt="" loading="lazy">Estados Unidos</span><span class="flag"><img src="https://flagcdn.com/w80/es.png" alt="" loading="lazy">Espanha</span><span class="flag"><img src="https://flagcdn.com/w80/gb.png" alt="" loading="lazy">Reino Unido</span><span class="flag"><img src="https://flagcdn.com/w80/de.png" alt="" loading="lazy">Alemanha</span><span class="flag"><img src="https://flagcdn.com/w80/ch.png" alt="" loading="lazy">Suíça</span><span class="flag"><img src="https://flagcdn.com/w80/ca.png" alt="" loading="lazy">Canadá</span><span class="flag"><img src="https://flagcdn.com/w80/ar.png" alt="" loading="lazy">Argentina</span><span class="flag"><img src="https://flagcdn.com/w80/uy.png" alt="" loading="lazy">Uruguai</span><span class="flag"><img src="https://flagcdn.com/w80/py.png" alt="" loading="lazy">Paraguai</span><span class="flag"><img src="https://flagcdn.com/w80/cl.png" alt="" loading="lazy">Chile</span><span class="flag"><img src="https://flagcdn.com/w80/br.png" alt="" loading="lazy">Brasil</span><span class="flag"><img src="https://flagcdn.com/w80/pt.png" alt="" loading="lazy">Portugal</span><span class="flag"><img src="https://flagcdn.com/w80/fr.png" alt="" loading="lazy">França</span><span class="flag"><img src="https://flagcdn.com/w80/ae.png" alt="" loading="lazy">Emirados Árabes</span><span class="flag"><img src="https://flagcdn.com/w80/it.png" alt="" loading="lazy">Itália</span><span class="flag"><img src="https://flagcdn.com/w80/us.png" alt="" loading="lazy">Estados Unidos</span><span class="flag"><img src="https://flagcdn.com/w80/es.png" alt="" loading="lazy">Espanha</span><span class="flag"><img src="https://flagcdn.com/w80/gb.png" alt="" loading="lazy">Reino Unido</span><span class="flag"><img src="https://flagcdn.com/w80/de.png" alt="" loading="lazy">Alemanha</span><span class="flag"><img src="https://flagcdn.com/w80/ch.png" alt="" loading="lazy">Suíça</span><span class="flag"><img src="https://flagcdn.com/w80/ca.png" alt="" loading="lazy">Canadá</span><span class="flag"><img src="https://flagcdn.com/w80/ar.png" alt="" loading="lazy">Argentina</span><span class="flag"><img src="https://flagcdn.com/w80/uy.png" alt="" loading="lazy">Uruguai</span><span class="flag"><img src="https://flagcdn.com/w80/py.png" alt="" loading="lazy">Paraguai</span><span class="flag"><img src="https://flagcdn.com/w80/cl.png" alt="" loading="lazy">Chile</span></div></div>
+    </section>
+
+    <section id="solucoes"><div class="head rv"><span class="eyebrow">Soluções para empresas</span><h2>Soluções para as áreas que movem o seu negócio.</h2><p>Escolha a área e veja como a CA.RO resolve: do atendimento à gestão, com tecnologia e IA aplicadas ao dia a dia da empresa.</p></div>
+      <div class="chips rv" id="chips" role="group" aria-label="Filtrar soluções por área"><button class="chip" type="button" data-f="todas" aria-pressed="true">Todas<small></small></button><button class="chip" type="button" data-f="vendas" aria-pressed="false">Vendas<small></small></button><button class="chip" type="button" data-f="atendimento" aria-pressed="false">Atendimento<small></small></button><button class="chip" type="button" data-f="marketing" aria-pressed="false">Marketing e presença<small></small></button><button class="chip" type="button" data-f="gestao" aria-pressed="false">Gestão e operação<small></small></button></div>
+      <div class="grid3 sols" id="sols"><article class="card sol lift rv" data-a="vendas"><span class="eyebrow">Vendas</span><h3>CRM com IA no WhatsApp</h3><p>Atenda e venda pelo WhatsApp em escala. O CaroZap organiza cada conversa em um funil, com IA respondendo já no primeiro contato.</p><div class="res"><span>Resultado</span>Nenhum contato se perde e a equipe enxerga todo o funil.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="CaroZap">Quero esta solução</button><a class="btn" href="https://carozap.com.br/" target="_blank" rel="noopener">Ver o site</a></div></article><article class="card sol lift rv" data-a="vendas"><span class="eyebrow">Vendas</span><h3>Captação e conversão</h3><p>Transforme visitas em contatos qualificados, com páginas de captação, rastreamento e métricas de cada canal.</p><div class="res"><span>Resultado</span>Você sabe de onde vem cada contato e o que converte.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Performance estratégica">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="atendimento"><span class="eyebrow">Atendimento</span><h3>Agente de IA no site e nas redes</h3><p>Um atendente virtual que tira dúvidas, apresenta a empresa e qualifica quem chega, a qualquer hora.</p><div class="res"><span>Resultado</span>Atendimento imediato, mesmo fora do horário comercial.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Agente de IA">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="atendimento"><span class="eyebrow">Atendimento</span><h3>Bio inteligente</h3><p>O link do Instagram vira um ponto de atendimento: apresenta a empresa, atende e registra cada contato e cada clique.</p><div class="res"><span>Resultado</span>Cada visita e cada clique viram informação no seu painel.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Bio inteligente">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="atendimento"><span class="eyebrow">Atendimento</span><h3>Consultoria de estilo por IA</h3><p>O PRONTIA oferece consultoria de estilo por IA, direto no WhatsApp, para atender cada cliente de forma personalizada.</p><div class="res"><span>Resultado</span>Atendimento personalizado sem sobrecarregar a equipe.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="PRONTIA">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="marketing"><span class="eyebrow">Marketing e presença</span><h3>Sites e landing pages que geram contato</h3><p>Sites rápidos e objetivos, pensados para gerar orçamentos, agendamentos e contatos.</p><div class="res"><span>Resultado</span>Presença profissional, com um caminho claro até o contato.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Experiência digital">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="marketing"><span class="eyebrow">Marketing e presença</span><h3>Posicionamento e identidade</h3><p>Identidade, posicionamento e narrativa para a empresa ser entendida e lembrada.</p><div class="res"><span>Resultado</span>Uma marca coerente em todos os pontos de contato.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Arquitetura de marca">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="gestao"><span class="eyebrow">Gestão e operação</span><h3>Painéis e sistemas sob medida</h3><p>CRMs, painéis de leads e controles internos feitos para o jeito como a sua empresa trabalha.</p><div class="res"><span>Resultado</span>Informação reunida em um só lugar.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Sistemas inteligentes">Quero esta solução</button></div></article><article class="card sol lift rv" data-a="gestao"><span class="eyebrow">Gestão e operação</span><h3>Infraestrutura digital</h3><p>Domínio, hospedagem e integrações configurados e funcionando entre si.</p><div class="res"><span>Resultado</span>Menos preocupação técnica para a sua equipe.</div><div class="acts"><button class="btn dark" type="button" data-brief data-need="Infraestrutura digital">Quero esta solução</button></div></article></div>
+    </section>
+
+    <section id="plataforma"><div class="card plat rv">
+      <span class="soon"><i></i>CA.RO AI · em desenvolvimento · lançamento previsto para 2027</span>
+      <h2>Descreva o que você precisa. A CA.RO AI pensa, cria e executa com a sua autorização.</h2>
+      <p class="lead">Uma plataforma de trabalho com IA que reúne vários modelos, agentes e as ferramentas do seu negócio em um só lugar. É simples como abrir um chat e escrever.</p>
+      <div class="pil">
+        <div><b>01</b><h3>Vários modelos de IA</h3><p>Converse com diferentes modelos em uma única interface. A CA.RO AI escolhe o mais adequado para cada tarefa, ou você escolhe.</p></div>
+        <div><b>02</b><h3>Agentes que executam</h3><p>Crie um agente por conversa para atender e vender no WhatsApp ou cuidar do conteúdo do Instagram, com a autonomia que você definir.</p></div>
+        <div><b>03</b><h3>Sistemas criados por prompt</h3><p>Descreva um CRM ou uma ferramenta e a plataforma monta o primeiro protótipo, com banco de dados e endereço próprio.</p></div>
+        <div><b>04</b><h3>Conectada aos seus canais</h3><p>WhatsApp, Instagram, e-mail, CRM e agenda conectados na plataforma. Ações sensíveis só acontecem com a sua aprovação.</p></div>
+      </div>
+      <p class="dif"><strong>O diferencial:</strong> além de reunir os modelos, a CA.RO AI atua nos seus canais. O agente atende no WhatsApp, o post é criado e programado para o Instagram, e você controla tudo em um só lugar.</p>
+      <div class="row" style="justify-content:flex-start"><button class="btn" type="button" data-brief data-need="CA.RO AI (lançamento 2027)">Quero ser avisado do lançamento</button></div>
+    </div></section>
+
+    <section id="bio">
+      <div class="head rv" style="text-align:center"><span class="eyebrow">Na prática</span><h2>Do primeiro contato ao painel, sem trabalho manual.</h2><p style="margin-inline:auto">Veja o caminho de um cliente que chega pelo Instagram: ele é atendido na hora e o contato já chega organizado para a sua equipe.</p></div>
+      <div class="card live rv">
+        <div class="bar"><i></i><i></i><i></i><span>Exemplo ilustrativo</span></div>
+        <div class="body">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-demo="0"><b>1</b><div><span>A pessoa chega</span><small>Instagram, anúncio ou QR code</small></div></button>
+            <button type="button" role="tab" data-demo="1"><b>2</b><div><span>O agente atende</span><small>a qualquer hora</small></div></button>
+            <button type="button" role="tab" data-demo="2"><b>3</b><div><span>Cai no painel</span><small>pronto para o WhatsApp</small></div></button>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:30px"><button class="btn dark" type="button" data-brief data-need="Bio inteligente">Quero uma solução assim</button></div>
+    </section>
+
+    <section id="cases"><div class="head rv"><span class="eyebrow">Cases</span><h2>Empresas que já operam com a CA.RO.</h2><p>Cada projeto resolveu uma necessidade real do negócio. Toque na tela para abrir o site de verdade.</p></div><div class="carousel" id="carousel"><div class="track"><article class="card case lift"><a class="shot" href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener" aria-label="Abrir TodaVidaFutsal"><img src="/bio/shots/tf.webp" alt="TodaVidaFutsal" loading="lazy"></a><span class="eyebrow">Esporte · Mídia</span><h3>TodaVidaFutsal</h3><p>Bio inteligente, mídia kit comercial e painel de leads para um canal com mais de 1,5 milhão de seguidores.</p><div class="acts"><a class="btn" href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener">Ver a bio</a><a class="btn" href="https://todavidafutsal.com.br/midiakit" target="_blank" rel="noopener">Mídia kit</a></div></article><article class="card case lift"><a class="shot" href="https://mundimercantil.com.br/" target="_blank" rel="noopener" aria-label="Abrir Mundi TKR"><img src="/bio/shots/mundi1.webp" alt="Mundi TKR" loading="lazy"></a><span class="eyebrow">Indústria · Esporte · Site</span><h3>Mundi TKR</h3><p>Site da distribuidora das bolas Kagiva, Topper e Rainha: produtos, catálogos e captação de distribuidores.</p><div class="acts"><a class="btn" href="https://mundimercantil.com.br/" target="_blank" rel="noopener">Ver o site</a></div></article><article class="card case lift"><a class="shot" href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener" aria-label="Abrir Camila Rocha"><img src="/bio/shots/cr.webp" alt="Camila Rocha" loading="lazy"></a><span class="eyebrow">Marca pessoal · Educação</span><h3>Camila Rocha</h3><p>Bio de links da Geração do Estilo e site do workshop Novas Vestes: e-book, curso, consultoria e canal em um só lugar.</p><div class="acts"><a class="btn" href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener">Ver a bio</a><a class="btn" href="https://novas-vestes.vercel.app/" target="_blank" rel="noopener">Novas Vestes</a></div></article><article class="card case lift"><a class="shot" href="https://mariahzibetti.com.br/" target="_blank" rel="noopener" aria-label="Abrir MZ Clinic"><img src="/bio/shots/mz1.webp" alt="MZ Clinic" loading="lazy"></a><span class="eyebrow">Saúde · Site + Sistema + IA</span><h3>MZ Clinic</h3><p>Site, sistema completo e atendimento com inteligência artificial para clínica de tricologia e medicina estética com duas unidades.</p><div class="acts"><a class="btn" href="https://mariahzibetti.com.br/" target="_blank" rel="noopener">Ver o site</a><button class="btn dark" type="button" data-brief data-need="Sistema / CRM">Quero um sistema assim</button></div></article><article class="card case lift"><a class="shot" href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener" aria-label="Abrir EGM Energia Solar"><img src="/bio/shots/egm1.webp" alt="EGM Energia Solar" loading="lazy"></a><span class="eyebrow">Energia · Site</span><h3>EGM Energia Solar</h3><p>Site para empresa de energia solar focado em gerar orçamentos: serviços, instalações e contato direto.</p><div class="acts"><a class="btn" href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener">Ver o site</a><a class="btn" href="https://www.instagram.com/egm.energiasolar/" target="_blank" rel="noopener">Instagram</a></div></article><article class="card case lift"><a class="shot" href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener" aria-label="Abrir Mona Modas"><img src="/bio/shots/mona1.webp" alt="Mona Modas" loading="lazy"></a><span class="eyebrow">Moda · Varejo</span><h3>Mona Modas</h3><p>Site para loja tradicional de Dourados (MS), no mercado desde 1974: história, coleção e contato.</p><div class="acts"><a class="btn" href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener">Instagram</a></div></article><article class="card case lift clone" aria-hidden="true"><a tabindex="-1" class="shot" href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener" aria-label="Abrir TodaVidaFutsal"><img src="/bio/shots/tf.webp" alt="TodaVidaFutsal" loading="lazy"></a><span class="eyebrow">Esporte · Mídia</span><h3>TodaVidaFutsal</h3><p>Bio inteligente, mídia kit comercial e painel de leads para um canal com mais de 1,5 milhão de seguidores.</p><div class="acts"><a tabindex="-1" class="btn" href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener">Ver a bio</a><a tabindex="-1" class="btn" href="https://todavidafutsal.com.br/midiakit" target="_blank" rel="noopener">Mídia kit</a></div></article><article class="card case lift clone" aria-hidden="true"><a tabindex="-1" class="shot" href="https://mundimercantil.com.br/" target="_blank" rel="noopener" aria-label="Abrir Mundi TKR"><img src="/bio/shots/mundi1.webp" alt="Mundi TKR" loading="lazy"></a><span class="eyebrow">Indústria · Esporte · Site</span><h3>Mundi TKR</h3><p>Site da distribuidora das bolas Kagiva, Topper e Rainha: produtos, catálogos e captação de distribuidores.</p><div class="acts"><a tabindex="-1" class="btn" href="https://mundimercantil.com.br/" target="_blank" rel="noopener">Ver o site</a></div></article><article class="card case lift clone" aria-hidden="true"><a tabindex="-1" class="shot" href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener" aria-label="Abrir Camila Rocha"><img src="/bio/shots/cr.webp" alt="Camila Rocha" loading="lazy"></a><span class="eyebrow">Marca pessoal · Educação</span><h3>Camila Rocha</h3><p>Bio de links da Geração do Estilo e site do workshop Novas Vestes: e-book, curso, consultoria e canal em um só lugar.</p><div class="acts"><a tabindex="-1" class="btn" href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener">Ver a bio</a><a tabindex="-1" class="btn" href="https://novas-vestes.vercel.app/" target="_blank" rel="noopener">Novas Vestes</a></div></article><article class="card case lift clone" aria-hidden="true"><a tabindex="-1" class="shot" href="https://mariahzibetti.com.br/" target="_blank" rel="noopener" aria-label="Abrir MZ Clinic"><img src="/bio/shots/mz1.webp" alt="MZ Clinic" loading="lazy"></a><span class="eyebrow">Saúde · Site + Sistema + IA</span><h3>MZ Clinic</h3><p>Site, sistema completo e atendimento com inteligência artificial para clínica de tricologia e medicina estética com duas unidades.</p><div class="acts"><a tabindex="-1" class="btn" href="https://mariahzibetti.com.br/" target="_blank" rel="noopener">Ver o site</a><button tabindex="-1" class="btn dark" type="button" data-brief data-need="Sistema / CRM">Quero um sistema assim</button></div></article><article class="card case lift clone" aria-hidden="true"><a tabindex="-1" class="shot" href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener" aria-label="Abrir EGM Energia Solar"><img src="/bio/shots/egm1.webp" alt="EGM Energia Solar" loading="lazy"></a><span class="eyebrow">Energia · Site</span><h3>EGM Energia Solar</h3><p>Site para empresa de energia solar focado em gerar orçamentos: serviços, instalações e contato direto.</p><div class="acts"><a tabindex="-1" class="btn" href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener">Ver o site</a><a tabindex="-1" class="btn" href="https://www.instagram.com/egm.energiasolar/" target="_blank" rel="noopener">Instagram</a></div></article><article class="card case lift clone" aria-hidden="true"><a tabindex="-1" class="shot" href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener" aria-label="Abrir Mona Modas"><img src="/bio/shots/mona1.webp" alt="Mona Modas" loading="lazy"></a><span class="eyebrow">Moda · Varejo</span><h3>Mona Modas</h3><p>Site para loja tradicional de Dourados (MS), no mercado desde 1974: história, coleção e contato.</p><div class="acts"><a tabindex="-1" class="btn" href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener">Instagram</a></div></article></div></div>
+    </section>
+
+    <section><div class="head rv"><span class="eyebrow">Clientes</span><h2>Marcas que confiam na CA.RO.</h2></div><div class="marq"><div class="track"><span class="logo-c"><img src="/bio/assets/clients-mono/c12.png" alt="Mundi TKR"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c07.png" alt="Topper"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c01.png" alt="Kagiva"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c06.png" alt="Rainha"></span><span class="logo-c">TodaVidaFutsal</span><span class="logo-c"><img src="/bio/assets/clients-mono/c03.png" alt="Camila Rocha"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c02.png" alt="Novas Vestes"></span><span class="logo-c">Dra. Mariah Zibetti</span><span class="logo-c"><img src="/bio/assets/clients-mono/c11.png" alt="Origin Chem"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c04.png" alt="Mona Modas"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c05.png" alt="SuperSol Energia Solar"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c10.png" alt="Geração do Estilo"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c08.png" alt="Giselly Ramos"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c09.png" alt="Marlene Oliveira"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c12.png" alt="Mundi TKR"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c07.png" alt="Topper"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c01.png" alt="Kagiva"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c06.png" alt="Rainha"></span><span class="logo-c">TodaVidaFutsal</span><span class="logo-c"><img src="/bio/assets/clients-mono/c03.png" alt="Camila Rocha"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c02.png" alt="Novas Vestes"></span><span class="logo-c">Dra. Mariah Zibetti</span><span class="logo-c"><img src="/bio/assets/clients-mono/c11.png" alt="Origin Chem"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c04.png" alt="Mona Modas"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c05.png" alt="SuperSol Energia Solar"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c10.png" alt="Geração do Estilo"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c08.png" alt="Giselly Ramos"></span><span class="logo-c"><img src="/bio/assets/clients-mono/c09.png" alt="Marlene Oliveira"></span></div></div></section>
+
+    <section id="como"><div class="head rv"><span class="eyebrow">Como funciona</span></div><div class="grid3" style="margin-top:0">
+      <article class="card step lift rv"><i>01</i><h3>Diagnóstico</h3><p>Você conta o que a empresa precisa.</p></article>
+      <article class="card step lift rv"><i>02</i><h3>Proposta</h3><p>Mostramos a solução indicada para o seu caso.</p></article>
+      <article class="card step lift rv"><i>03</i><h3>Implantação</h3><p>Construímos e colocamos no ar.</p></article>
+    </div></section>
+
+    <div class="cta rv"><h2>Conte o que a sua empresa precisa.</h2><p>Falamos com você, entendemos o cenário e indicamos a solução certa.</p><div class="row"><button class="btn dark" type="button" data-brief>Conversar com a CA.RO</button><a class="btn" href="https://www.instagram.com/carotechgroup/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://caroimage.com/" target="_blank" rel="noopener">caroimage.com</a></div><span class="meta">Provedores de Tecnologia <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg> <b>Meta</b></span></div>
   </div>
-</section>
-
-<section class="block wrap" id="servicos">
-  <div class="label rv">O que fazemos</div>
-  <h2 class="rv">Arquitetura de <em>presença</em>.</h2>
-  <div class="rows" id="rows"></div>
-</section>
-
-<section class="block wrap">
-  <div class="label rv">Produtos próprios</div>
-  <h2 class="rv">Tecnologia com <em>refinamento</em>.</h2>
-  <div class="products">
-    <article class="product rv">
-      <span class="k">CRM + IA</span><h3>CaroZap</h3><p>CRM com IA para atendimento via WhatsApp em escala.</p>
-      <div class="links"><button class="lk" type="button" data-brief data-need="CaroZap">Quero conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="lk" href="https://carozap.com.br/" target="_blank" rel="noopener">Ver o site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    </article>
-    <article class="product rv" style="--d:.1s">
-      <span class="k">IA de estilo</span><h3>PRONTIA</h3><p>Consultoria de estilo por IA, direto no WhatsApp.</p>
-      <div class="links"><button class="lk" type="button" data-brief data-need="PRONTIA">Quero conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    </article>
-  </div>
-</section>
-
-<section class="block wrap" id="cases" style="padding-bottom:30px;text-align:center">
-  <div class="label rv" style="justify-content:center">Cases</div>
-  <h2 class="rv">Entre nos projetos que já <em>entregamos</em>.</h2>
-  <p class="lead rv" style="margin-inline:auto">Role devagar. Toque na tela de cada um para abrir o site de verdade.</p>
-</section>
-<div class="journey" id="journey" style="--n:6">
-  <div class="stage">
-    <canvas id="warp" aria-hidden="true"></canvas>
-    <div class="hud"><b id="hud-n">01</b><span>/ 06</span><span class="bar"><i id="hud-bar"></i></span><a href="#depois">PULAR</a></div>
-<article class="world" style="--c1:#1c3fd699;--c2:#e3202f66"><div class="glow"></div><div class="giant" aria-hidden="true">Futsal</div><div class="rig"><a class="device fone" href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener" aria-label="Abrir TodaVidaFutsal"><div class="view"><img src="/bio/shots/tf.webp" alt="TodaVidaFutsal" loading="lazy"></div></a><span class="chip" style="left:1%;top:9%">Bio inteligente</span><span class="chip" style="right:1%;top:46%">Mídia kit</span><span class="chip" style="left:4%;bottom:6%">Painel de leads</span></div><div class="info"><span class="k">Esporte · Mídia</span><h3>TodaVidaFutsal</h3><p>Bio inteligente, mídia kit comercial e painel de leads para um canal com mais de 1,5 milhão de seguidores.</p><div class="links"><a class="lk" href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener">Ver a bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a class="lk" href="https://todavidafutsal.com.br/midiakit" target="_blank" rel="noopener">Mídia kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="world" style="--c1:#ff6a0080;--c2:#e8672a45"><div class="glow"></div><div class="giant" aria-hidden="true">Mundi</div><div class="rig"><a class="device janela" href="https://mundimercantil.com.br/" target="_blank" rel="noopener" aria-label="Abrir Mundi TKR"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>mundimercantil.com.br</span></div><div class="view"><img src="/bio/shots/mundi1.webp" alt="Mundi TKR" loading="lazy"></div></div><div class="win"><div class="chrome"><i></i><i></i><i></i><span>mundimercantil.com.br</span></div><div class="view"><img src="/bio/shots/mundi2.webp" alt="Mundi TKR" loading="lazy"></div></div></a><span class="chip" style="left:1%;top:9%">Site institucional</span><span class="chip" style="right:1%;top:46%">Catálogo de produtos</span><span class="chip" style="left:4%;bottom:6%">Captação B2B</span></div><div class="info"><span class="k">Indústria · Esporte · Site</span><h3>Mundi TKR</h3><p>Site da distribuidora das bolas Kagiva, Topper e Rainha: produtos, catálogos e captação de distribuidores.</p><div class="links"><a class="lk" href="https://mundimercantil.com.br/" target="_blank" rel="noopener">Ver o site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="world" style="--c1:#8d5a7899;--c2:#c9a84c55"><div class="glow"></div><div class="giant" aria-hidden="true">Camila</div><div class="rig"><a class="device fone" href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener" aria-label="Abrir Camila Rocha"><div class="view"><img src="/bio/shots/cr.webp" alt="Camila Rocha" loading="lazy"></div></a><span class="chip" style="left:1%;top:9%">Bio de links</span><span class="chip" style="right:1%;top:46%">Site Novas Vestes</span><span class="chip" style="left:4%;bottom:6%">Funil de produtos</span></div><div class="info"><span class="k">Marca pessoal · Educação</span><h3>Camila Rocha</h3><p>Bio de links da Geração do Estilo e site do workshop Novas Vestes: e-book, curso, consultoria e canal em um só lugar.</p><div class="links"><a class="lk" href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener">Ver a bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a class="lk" href="https://novas-vestes.vercel.app/" target="_blank" rel="noopener">Novas Vestes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="world" style="--c1:#b8925a80;--c2:#6b4a1e66"><div class="glow"></div><div class="giant" aria-hidden="true">Mariah</div><div class="rig"><a class="device janela" href="https://mariahzibetti.com.br/" target="_blank" rel="noopener" aria-label="Abrir MZ Clinic"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>mariahzibetti.com.br</span></div><div class="view"><img src="/bio/shots/mz1.webp" alt="MZ Clinic" loading="lazy"></div></div><div class="win"><div class="chrome"><i></i><i></i><i></i><span>mariahzibetti.com.br</span></div><div class="view"><img src="/bio/shots/mz2.webp" alt="MZ Clinic" loading="lazy"></div></div></a><span class="chip" style="left:1%;top:9%">Site</span><span class="chip" style="right:1%;top:46%">Agenda multiunidade</span><span class="chip" style="left:4%;bottom:6%">Prontuário</span></div><div class="info"><span class="k">Saúde · Site + Sistema + IA</span><h3>MZ Clinic</h3><p>Site, sistema completo e atendimento com inteligência artificial para clínica de tricologia e medicina estética com duas unidades.</p><div class="links"><a class="lk" href="https://mariahzibetti.com.br/" target="_blank" rel="noopener">Ver o site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <button type="button" class="lk" data-brief data-need="Sistema / CRM">Quero um sistema assim <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></article>
-<article class="world" style="--c1:#1d6fe099;--c2:#f5b40066"><div class="glow"></div><div class="giant" aria-hidden="true">Solar</div><div class="rig"><a class="device janela" href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener" aria-label="Abrir EGM Energia Solar"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>egmenergiasolar.com.br</span></div><div class="view"><img src="/bio/shots/egm1.webp" alt="EGM Energia Solar" loading="lazy"></div></div><div class="win"><div class="chrome"><i></i><i></i><i></i><span>egmenergiasolar.com.br</span></div><div class="view"><img src="/bio/shots/egm2.webp" alt="EGM Energia Solar" loading="lazy"></div></div></a><span class="chip" style="left:1%;top:9%">Site institucional</span><span class="chip" style="right:1%;top:46%">Captação de orçamentos</span><span class="chip" style="left:4%;bottom:6%">WhatsApp</span></div><div class="info"><span class="k">Energia · Site</span><h3>EGM Energia Solar</h3><p>Site para empresa de energia solar focado em gerar orçamentos: serviços, instalações e contato direto.</p><div class="links"><a class="lk" href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener">Ver o site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a class="lk" href="https://www.instagram.com/egm.energiasolar/" target="_blank" rel="noopener">@egm.energiasolar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="world" style="--c1:#8a6f2e99;--c2:#c9a84c55"><div class="glow"></div><div class="giant" aria-hidden="true">Mona</div><div class="rig"><div class="device janela"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>Mona Modas</span></div><div class="view"><img src="/bio/shots/mona1.webp" alt="Mona Modas" loading="lazy"></div></div></div><span class="chip" style="left:1%;top:9%">Site institucional</span><span class="chip" style="right:1%;top:46%">História da marca</span><span class="chip" style="left:4%;bottom:6%">WhatsApp</span></div><div class="info"><span class="k">Moda · Varejo</span><h3>Mona Modas</h3><p>Site para loja tradicional de Dourados (MS), no mercado desde 1974: história, coleção e contato.</p><div class="links"><a class="lk" href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener">@mona.modasdourados <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-  </div>
-</div>
-<div class="wrap" id="depois"><div class="coupon-box rv"><button class="coupon" type="button" id="coupon" aria-label="Copiar cupom CAROTF">Veio pela TodaVidaFutsal? Use o cupom <b>CAROTF</b></button></div></div>
-
-<section class="block">
-  <div class="wrap"><div class="label rv">Clientes</div><h2 class="rv">Marcas que <em>confiam</em> na CA.RO.</h2></div>
-  <div class="marquee logos rv" aria-label="Clientes da CA.RO"><div class="track"><span class="grupo"><img width="162" height="64" src="/bio/assets/clients/c12.png" alt="Mundi TKR"><img width="209" height="58" src="/bio/assets/clients/c07.png" alt="Topper"><img width="196" height="90" src="/bio/assets/clients/c01.png" alt="Kagiva"><img width="237" height="44" src="/bio/assets/clients/c06.png" alt="Rainha"><span class="lg lg-tf"><img width="220" height="220" src="/bio/assets/tf-logo.jpg" alt="TodaVidaFutsal"><b>TodaVidaFutsal</b></span><img width="269" height="52" src="/bio/assets/clients/c03.png" alt="Camila Rocha"><img width="204" height="84" src="/bio/assets/clients/c02.png" alt="Novas Vestes"><span class="lg lg-mz" role="img" aria-label="Dra. Mariah Zibetti"><svg class="mz-mark" viewBox="0 0 450 310" aria-hidden="true"><defs><linearGradient id="mzg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8925a"/><stop offset=".5" stop-color="#ead3a4"/><stop offset="1" stop-color="#a8824c"/></linearGradient></defs><g fill="none" stroke="url(#mzg0)" stroke-width="11" stroke-linecap="square"><path d="M10 10V300"/><path d="M10 10 200 300"/><path d="M135 190 260 20"/><path d="M260 20H440L250 300H440"/></g></svg><b>Dra. Mariah Zibetti</b></span><img width="248" height="68" src="/bio/assets/clients/c11.png" alt="Origin Chem"><img width="288" height="58" src="/bio/assets/clients/c04.png" alt="Mona Modas"><img width="239" height="96" src="/bio/assets/clients/c05.png" alt="SuperSol Energia Solar"><img width="231" height="95" src="/bio/assets/clients/c10.png" alt="Geração do Estilo"><img width="303" height="76" src="/bio/assets/clients/c08.png" alt="Giselly Ramos"><img width="216" height="120" src="/bio/assets/clients/c09.png" alt="Marlene Oliveira"></span><span aria-hidden="true" class="grupo dup"><img width="162" height="64" src="/bio/assets/clients/c12.png" alt=""><img width="209" height="58" src="/bio/assets/clients/c07.png" alt=""><img width="196" height="90" src="/bio/assets/clients/c01.png" alt=""><img width="237" height="44" src="/bio/assets/clients/c06.png" alt=""><span class="lg lg-tf"><img width="220" height="220" src="/bio/assets/tf-logo.jpg" alt=""><b>TodaVidaFutsal</b></span><img width="269" height="52" src="/bio/assets/clients/c03.png" alt=""><img width="204" height="84" src="/bio/assets/clients/c02.png" alt=""><span class="lg lg-mz" aria-hidden="true"><svg class="mz-mark" viewBox="0 0 450 310" aria-hidden="true"><defs><linearGradient id="mzg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8925a"/><stop offset=".5" stop-color="#ead3a4"/><stop offset="1" stop-color="#a8824c"/></linearGradient></defs><g fill="none" stroke="url(#mzg1)" stroke-width="11" stroke-linecap="square"><path d="M10 10V300"/><path d="M10 10 200 300"/><path d="M135 190 260 20"/><path d="M260 20H440L250 300H440"/></g></svg><b>Dra. Mariah Zibetti</b></span><img width="248" height="68" src="/bio/assets/clients/c11.png" alt=""><img width="288" height="58" src="/bio/assets/clients/c04.png" alt=""><img width="239" height="96" src="/bio/assets/clients/c05.png" alt=""><img width="231" height="95" src="/bio/assets/clients/c10.png" alt=""><img width="303" height="76" src="/bio/assets/clients/c08.png" alt=""><img width="216" height="120" src="/bio/assets/clients/c09.png" alt=""></span></div></div>
-</section>
-
-<section class="final">
-  <div class="label rv">CA.RO · Tecnologia · Design · Estratégia</div>
-  <h2 class="rv">Estratégia que constrói <em>valor real</em>.</h2>
-  <ol class="como rv" aria-label="Como funciona">
-    <li><i>1</i><b>Conversa</b><span>Você conta o que precisa.</span></li>
-    <li><i>2</i><b>Proposta</b><span>Mostramos o caminho para o seu caso.</span></li>
-    <li><i>3</i><b>Entrega</b><span>Construímos e colocamos no ar.</span></li>
-  </ol>
-  <div class="cta rv"><button class="btn btn-gold" type="button" data-brief>Vamos construir juntos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  <div class="icons rv">
-    <a class="ic" href="https://www.instagram.com/carotechgroup/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a class="ic" href="https://caroimage.com/" target="_blank" rel="noopener" aria-label="Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
-    <button class="ic" type="button" data-brief aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.8.83-3-.2-.32A8.2 8.2 0 1 1 12 20.2Z"/></svg></button>
-  </div>
-</section>
-<section class="block wrap who">
-  <div class="faces rv"><img src="/bio/shots/roni-caro.jpg" alt="Roni" loading="lazy"><img src="/bio/shots/camila-rocha.jpg" alt="Camila Rocha" loading="lazy"></div>
-  <div class="label rv">Quem faz</div>
-  <h2 class="rv">Roni <em>&amp;</em> Camila</h2>
-  <p class="lead rv">CA.RO é a união dos dois: estratégia, design e tecnologia na mesma mesa.</p>
-  <p class="meta-tp rv"><span class="tp-t">Provedores de Tecnologia</span><span class="tp-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>Meta</span></p>
-  <footer>© CA.RO Tech · <a href="https://caroimage.com/" target="_blank" rel="noopener">caroimage.com</a></footer>
-</section>
-
+  <footer><div class="wrap"><span class="logo">CA<i>.</i>RO</span><span>© CA.RO Tech · caroimage.com</span><a href="https://www.instagram.com/carotechgroup/" target="_blank" rel="noopener">@carotechgroup</a></div></footer>
 </main>
-
-<nav class="dock" aria-label="Atalhos">
-  <a href="#inicio" data-sec="inicio">Início</a>
-  <a href="#bio" data-sec="bio">Bio</a>
-  <a href="#servicos" data-sec="servicos">Serviços</a>
-  <a href="#cases" data-sec="cases">Cases</a>
-  <button type="button" data-brief>Falar</button>
-</nav>
 
 <script>
 (function(){
+
+  (function(){var c=document.getElementById('carousel');if(!c)return;var t;function hold(){c.classList.add('hold');clearTimeout(t);t=setTimeout(function(){c.classList.remove('hold')},4000)}c.addEventListener('touchstart',hold,{passive:true});c.addEventListener('touchmove',hold,{passive:true})})();
+  (function(){var box=document.getElementById('sols');if(!box)return;var cs=[].slice.call(box.children),bs=[].slice.call(document.querySelectorAll('#chips .chip'));
+    bs.forEach(function(b){var f=b.getAttribute('data-f');b.querySelector('small').textContent=f==='todas'?cs.length:cs.filter(function(c){return c.getAttribute('data-a')===f}).length;
+      b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cs.forEach(function(c){var show=f==='todas'||c.getAttribute('data-a')===f;c.hidden=!show;if(show)c.classList.add('seen')})})})})();
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WA_NUMBER = '5511942302344';
   var params = new URLSearchParams(location.search);
   function $(id){ return document.getElementById(id); }
   function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
-  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   /* ---------- painel CA.RO: visitas e cliques (só um id aleatório). Só conta no endereço oficial. ---------- */
   var PAINEL = 'https://caro-painel.vercel.app';
@@ -460,372 +346,50 @@ footer{margin-top:50px;font-size:.62rem;letter-spacing:.14em;color:var(--text-3)
   document.addEventListener('click', function(e){
     var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
     if(!el) return;
-    var head = el.querySelector('b, strong, h2, h3, .t');
+    var head = el.querySelector('b, h2, h3');
     var label = el.getAttribute('data-track') || el.getAttribute('aria-label') || (head ? head.textContent : el.textContent || '').replace(/\s+/g, ' ').trim();
     if(label) track('click', label.slice(0, 60));
   }, true);
   window.caroTrack = track;
-  document.addEventListener('click', function(e){
-    var t = e.target.closest('[data-brief]');
-    if(!t) return;
-    e.preventDefault();
-    if(window.CaroAgente) window.CaroAgente.abrir(t.getAttribute('data-need'));
-    else location.href = 'https://wa.me/' + WA_NUMBER;
-  });
 
-  /* ---------- serviços ---------- */
-  var SERVICES = [
-    ['Arquitetura de marca', 'Identidade, posicionamento e narrativa'],
-    ['Experiência digital', 'Sites, landing pages e bios inteligentes'],
-    ['Sistemas inteligentes', 'CRMs, painéis e automações com IA'],
-    ['Performance estratégica', 'Captação, métricas e conversão'],
-    ['Infraestrutura digital', 'Domínios, hospedagem e integrações'],
-    ['Soluções proprietárias', 'Produtos CA.RO prontos para escalar']
+
+  function go(id){
+    if(id === 'topo'){ window.scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}); return; }
+    $(id).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+  }
+
+  var DEMOS = [
+    [['n','chegou pelo Instagram'],['a','Oi! 👋 Como posso te ajudar hoje?'],['c','Quero agendar uma avaliação']],
+    [['a','Perfeito. Qual é o seu nome?'],['c','Marina'],['a','Prefere de manhã ou à tarde, Marina?'],['c','À tarde']],
+    [['n','novo contato no painel'],['a','Marina · avaliação · período da tarde'],['n','pronto para você continuar no WhatsApp']]
   ];
-  $('rows').innerHTML = SERVICES.map(function(s, i){
-    return '<button type="button" class="row-s" data-brief data-need="' + s[0] + '"><span class="n">0' + (i + 1) + '</span><span><span class="t">' + s[0] + '</span><span class="d"><span>' + s[1] + '</span></span></span>' + ARROW + '</button>';
-  }).join('');
-
-  /* ---------- países ---------- */
-  var COUNTRIES = [['br','Brasil'],['pt','Portugal'],['fr','França'],['ae','Emirados Árabes'],['it','Itália'],['us','Estados Unidos'],['es','Espanha'],['gb','Reino Unido'],['de','Alemanha'],['ch','Suíça'],['ca','Canadá'],['ar','Argentina'],['uy','Uruguai'],['py','Paraguai'],['cl','Chile']];
-  var one = COUNTRIES.map(function(c){ return '<span class="flag"><img src="https://flagcdn.com/w80/' + c[0] + '.png" alt="" loading="lazy"><span>' + c[1] + '</span></span>'; }).join('');
-  $('flags-track').innerHTML = one + one;
-
-  /* ---------- frase que acende palavra por palavra ---------- */
-  var st = $('statement'), words = [];
-  (function(){
-    var out = document.createDocumentFragment();
-    Array.prototype.slice.call(st.childNodes).forEach(function(n){
-      var gold = n.nodeName === 'EM';
-      n.textContent.split(/(\s+)/).forEach(function(part){
-        if(!part) return;
-        if(/^\s+$/.test(part)){ out.appendChild(document.createTextNode(' ')); return; }
-        var s = document.createElement('span'); s.className = 'w' + (gold ? ' g' : ''); s.textContent = part;
-        out.appendChild(s); words.push(s);
-      });
-    });
-    st.textContent = ''; st.appendChild(out);
-  })();
-
-  /* ---------- aparecer ao rolar + contadores ---------- */
-  function countUp(el){
-    var to = +el.dataset.to, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
-    if(reduced) return;
-    var start = null;
-    function f(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts - start) / 1900, 1), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = pre + Math.round(to * e).toLocaleString('pt-BR') + suf;
-      if(p < 1) requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
+  var passo = 0, relogio = null;
+  function demo(i){
+    passo = i;
+    all('[data-demo]').forEach(function(b){ b.setAttribute('aria-selected', +b.getAttribute('data-demo') === i); });
+    $('chat').innerHTML = '<header><span>Sua marca · agente online</span><em>agora</em></header>' + DEMOS[i].map(function(m, n){
+      return '<div class="' + (m[0] === 'n' ? 'note' : 'msg ' + m[0]) + '" style="animation-delay:' + (n * .55) + 's">' + m[1] + '</div>';
+    }).join('');
+    clearTimeout(relogio);
+    if(!reduced) relogio = setTimeout(function(){ demo((passo + 1) % 3); }, 5200);
   }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('[data-to]').forEach(countUp);
-      io.unobserve(e.target);
-    });
-  }, {threshold:.12});
-  all('.rv').forEach(function(el){ io.observe(el); });
+  demo(0);
 
-  /* ---------- tudo que acompanha a rolagem, com suavização ---------- */
-  var bar = document.querySelector('.progress'), rows = all('.row-s'), links = all('.dock a');
-  var secs = links.map(function(a){ return $(a.dataset.sec); });
-  var smooth = scrollY, lastY = -1, running = false;
-  function paint(){
-    var vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-    var r = st.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height + vh * .35)));
-    words.forEach(function(w, i){ w.classList.toggle('on', i < p * words.length); });
-    var best = -1, bd = 1e9;
-    rows.forEach(function(el, i){ var b = el.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh * .52); if(d < bd){ bd = d; best = i; } });
-    rows.forEach(function(el, i){ el.classList.toggle('on', i === best && bd < vh * .3); });
-    var cur = 0;
-    secs.forEach(function(s, i){ if(s.getBoundingClientRect().top < vh * .5) cur = i; });
-    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
-  }
-  function loop(){
-    if(scrollY !== lastY){ lastY = scrollY; paint(); }
-    requestAnimationFrame(loop);
-  }
-  addEventListener('resize', paint);
-  paint(); loop();
-
-  /* ---------- celular de demonstração ---------- */
-  (function(){
-    var box = $('msgs'), steps = all('#steps li'), timer = null, k = 0;
-    var SCRIPT = [
-      ['bot', 'Oi! 👋 Como posso te ajudar hoje?', 0],
-      ['me', 'Quero agendar uma avaliação', 0],
-      ['bot', 'Perfeito. Qual é o seu nome?', 1],
-      ['me', 'Marina', 1],
-      ['bot', 'Prefere de manhã ou à tarde, Marina?', 1],
-      ['me', 'À tarde', 1],
-      ['lead', '<b>Novo contato no painel</b>Marina · avaliação · período da tarde', 2]
-    ];
-    function add(m){
-      var d = document.createElement('div');
-      d.className = 'm ' + (m[0] === 'lead' ? 'lead-card' : m[0]);
-      d.innerHTML = m[1];
-      box.appendChild(d);
-      while(box.children.length > 7) box.removeChild(box.firstChild);
-      steps.forEach(function(li, i){ li.classList.toggle('on', i === m[2]); });
-    }
-    if(reduced){ SCRIPT.forEach(add); return; }
-    function tick(){
-      if(k === SCRIPT.length){ k = 0; box.textContent = ''; }
-      add(SCRIPT[k++]);
-      timer = setTimeout(tick, k === SCRIPT.length ? 3600 : 1300);
-    }
-    new IntersectionObserver(function(es){
-      if(es[0].isIntersecting){ if(!timer) tick(); }
-      else { clearTimeout(timer); timer = null; }
-    }, {threshold:.35}).observe($('phone-box'));
-  })();
-
-  /* ---------- inclinação que segue o dedo ou o mouse ---------- */
-  if(!reduced){
-    all('.product').concat([$('phone-box')]).forEach(function(el){
-      var target = el.id === 'phone-box' ? el.querySelector('.phone') : el;
-      el.addEventListener('pointermove', function(e){
-        var b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-        target.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
-        target.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
-        target.style.setProperty('--mx', (x * 100) + '%');
-        target.style.setProperty('--my', (y * 100) + '%');
-      });
-      el.addEventListener('pointerleave', function(){ target.style.setProperty('--ry', '0deg'); target.style.setProperty('--rx', '0deg'); });
-    });
-  }
-
-  /* ---------- galáxia dourada que vira CA·RO ---------- */
-  (function(){
-    var c = $('galaxy'), hero = $('inicio'), slot = hero.querySelector('.slot');
-    var ctx = c.getContext && c.getContext('2d'); if(!ctx) return;
-    var W = 0, H = 0, P = [], S = [], visible = true, t0 = 0, last = 0, raf = 0;
-    var finger = {x:-999, y:-999, on:false};
-    var sprites = ['#f3dfa4', '#c9a84c', '#fff6d8'].map(function(col){
-      var s = document.createElement('canvas'); s.width = s.height = 16;
-      var g = s.getContext('2d'), rg = g.createRadialGradient(8, 8, 0, 8, 8, 8);
-      rg.addColorStop(0, col); rg.addColorStop(.35, col); rg.addColorStop(1, 'rgba(201,168,76,0)');
-      g.fillStyle = rg; g.fillRect(0, 0, 16, 16); return s;
-    });
-    function targets(){
-      var o = document.createElement('canvas'); o.width = W; o.height = H;
-      var g = o.getContext('2d', {willReadFrequently:true});
-      var hb = hero.getBoundingClientRect(), sb = slot.getBoundingClientRect();
-      var size = sb.height * 1.05, font = '600 ' + size + 'px "Cormorant Garamond", Georgia, serif';
-      g.font = font;
-      var parts = ['C', 'A', '·', 'R', 'O'], gap = size * .06;
-      var widths = parts.map(function(ch){ return ch === '·' ? size * .16 : g.measureText(ch).width; });
-      var total = widths.reduce(function(a, b){ return a + b; }, 0) + gap * 4;
-      var k = Math.min(1, sb.width * .94 / total);
-      size *= k; gap *= k; total *= k; widths = widths.map(function(w){ return w * k; });
-      g.font = '600 ' + size + 'px "Cormorant Garamond", Georgia, serif';
-      g.fillStyle = '#fff'; g.textBaseline = 'middle';
-      var x = (W - total) / 2, y = sb.top - hb.top + sb.height / 2;
-      parts.forEach(function(ch, i){
-        if(ch === '·'){ g.beginPath(); g.arc(x + widths[i] / 2, y + size * .06, size * .055, 0, 6.283); g.fill(); }
-        else g.fillText(ch, x, y);
-        x += widths[i] + gap;
-      });
-      var data = g.getImageData(0, 0, W, H).data, pts = [];
-      var step = Math.max(2, Math.round(size / 52));
-      for(var yy = 0; yy < H; yy += step) for(var xx = 0; xx < W; xx += step)
-        if(data[(yy * W + xx) * 4 + 3] > 140) pts.push([xx, yy]);
-      return {pts:pts, step:step, cy:y};
-    }
-    function build(){
-      var b = hero.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-      W = Math.round(b.width); H = Math.round(b.height);
-      c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      var tg = targets(), pts = tg.pts;
-      var limit = W < 700 ? 1700 : 3000;
-      if(pts.length > limit){ var keep = []; for(var j = 0; j < limit; j++) keep.push(pts[Math.floor(j * pts.length / limit)]); pts = keep; }
-      var R = Math.max(W, H) * .52;
-      P = pts.map(function(p, i){
-        var arm = i % 3, r = Math.pow(Math.random(), .7) * R, a = arm * 2.094 + r / R * 5.2 + (Math.random() - .5) * .7;
-        return {x:W / 2 + Math.cos(a) * r, y:tg.cy + Math.sin(a) * r * .55, tx:p[0], ty:p[1], vx:0, vy:0, a:a, r:r, cy:tg.cy,
-          s:(Math.random() * .8 + .9) * tg.step * 1.05, col:Math.random() < .08 ? 2 : Math.random() < .5 ? 0 : 1,
-          wait:.55 + Math.random() * .75, ph:Math.random() * 6.28};
-      });
-      S = []; for(var i = 0; i < Math.min(150, W * H / 5200); i++) S.push({x:Math.random() * W, y:Math.random() * H, z:Math.random() * .8 + .2, ph:Math.random() * 6.28});
-      hero.classList.add('has-galaxy');
-    }
-    function frame(ts){
-      raf = 0;
-      if(!visible || document.hidden) return;
-      if(!t0){ t0 = ts; last = ts; }
-      var t = (ts - t0) / 1000, dt = Math.min(2.5, (ts - last) / 16.67) || 1; last = ts;
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      S.forEach(function(s){
-        s.y -= s.z * .12 * dt; if(s.y < 0) s.y += H;
-        ctx.globalAlpha = (.18 + .32 * (Math.sin(t * 1.6 + s.ph) + 1) / 2) * s.z;
-        ctx.drawImage(sprites[1], s.x, s.y, s.z * 5, s.z * 5);
-      });
-      var sweep = ((t - 3) % 5) / 1.4 * (W + 200) - 100;
-      for(var i = 0; i < P.length; i++){
-        var p = P[i];
-        if(t < p.wait){
-          p.a += .012 * dt * (1.4 - p.r / (W + H));
-          p.x = W / 2 + Math.cos(p.a) * p.r; p.y = p.cy + Math.sin(p.a) * p.r * .55;
-        } else {
-          var ax = (p.tx - p.x) * .018, ay = (p.ty - p.y) * .018;
-          if(finger.on){
-            var dx = p.x - finger.x, dy = p.y - finger.y, dd = dx * dx + dy * dy;
-            if(dd < 8100){ var f = (8100 - dd) / 8100 * 4.2, m = Math.sqrt(dd) || 1; ax += dx / m * f; ay += dy / m * f; }
-          }
-          p.vx = (p.vx + ax * dt) * Math.pow(.86, dt); p.vy = (p.vy + ay * dt) * Math.pow(.86, dt);
-          p.x += p.vx * dt; p.y += p.vy * dt;
-        }
-        var glow = (t > 3 && Math.abs(p.x - sweep) < 34) ? 1 : 0;
-        ctx.globalAlpha = Math.min(1, .62 + .22 * Math.sin(t * 2.2 + p.ph) + glow * .5);
-        var s = p.s * (glow ? 1.6 : 1) * 1.5;
-        ctx.drawImage(sprites[glow ? 2 : p.col], p.x - s / 2, p.y - s / 2, s, s);
-      }
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-      raf = requestAnimationFrame(frame);
-    }
-    function run(){ if(!raf && visible && !reduced) raf = requestAnimationFrame(frame); }
-    function still(){
-      ctx.clearRect(0, 0, W, H);
-      P.forEach(function(p){ ctx.drawImage(sprites[p.col], p.tx - p.s * .75, p.ty - p.s * .75, p.s * 1.5, p.s * 1.5); });
-    }
-    function point(e){ var b = c.getBoundingClientRect(); finger.x = e.clientX - b.left; finger.y = e.clientY - b.top; finger.on = true; }
-    hero.addEventListener('pointermove', point, {passive:true});
-    hero.addEventListener('pointerdown', point, {passive:true});
-    ['pointerleave', 'pointerup', 'pointercancel'].forEach(function(n){ hero.addEventListener(n, function(e){ if(n !== 'pointerup' || e.pointerType !== 'mouse') finger.on = false; }); });
-    var started = false;
-    function start(){
-      if(started) return; started = true;
-      build(); if(reduced) still(); else run();
-      var w = innerWidth, rt;
-      addEventListener('resize', function(){ if(innerWidth === w) return; w = innerWidth; clearTimeout(rt); rt = setTimeout(function(){ build(); t0 = 0; if(reduced) still(); else run(); }, 200); });
-      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; run(); }).observe(hero);
-      document.addEventListener('visibilitychange', function(){ last = performance.now(); run(); });
-    }
-    if(document.fonts && document.fonts.load){
-      document.fonts.load('600 100px "Cormorant Garamond"').then(start, start);
-      setTimeout(start, 1200);
-    } else start();
-  })();
-
-  /* ---------- viagem pelos cases ---------- */
-  (function(){
-    var j = $('journey'), stage = j.querySelector('.stage'), cv = $('warp'), g = cv.getContext('2d');
-    var worlds = all('.world'), N = worlds.length;
-    var parts = worlds.map(function(w){
-      return {el:w, dev:w.querySelector('.device'), imgs:Array.prototype.slice.call(w.querySelectorAll('.view img')), view:w.querySelector('.view'),
-        wins:Array.prototype.slice.call(w.querySelectorAll('.win')), info:w.querySelector('.info'), giant:w.querySelector('.giant'), glow:w.querySelector('.glow'), chips:Array.prototype.slice.call(w.querySelectorAll('.chip')), phone:!!w.querySelector('.fone')};
-    });
-    if(reduced || innerHeight < 520){ j.classList.add('flat'); return; }
-    var W = 0, H = 0, stars = [], P = 0, target = 0, on = false, near = false, raf = 0, px = 0, py = 0, last = 0;
-    function size(){
-      var d = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight;
-      cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-      stars = []; for(var i = 0; i < Math.min(240, W * H / 2600); i++) stars.push({x:(Math.random() - .5) * 2, y:(Math.random() - .5) * 2, z:Math.random()});
-    }
-    function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-    function ease(v){ return v * v * (3 - 2 * v); }
-    function draw(speed){
-      g.clearRect(0, 0, W, H);
-      g.lineCap = 'round';
-      for(var i = 0; i < stars.length; i++){
-        var s = stars[i], z0 = s.z;
-        s.z -= .0009 + speed * .05; if(s.z <= .02){ s.z += 1; z0 = s.z; } if(s.z > 1.02){ s.z -= 1; z0 = s.z; }
-        var x = W / 2 + s.x / s.z * W * .28, y = H / 2 + s.y / s.z * H * .28;
-        var x0 = W / 2 + s.x / z0 * W * .28, y0 = H / 2 + s.y / z0 * H * .28;
-        g.strokeStyle = 'rgba(243,223,164,' + clamp((1 - s.z) * .9 + .05) + ')';
-        g.lineWidth = (1 - s.z) * 2 + .4;
-        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x + .01, y + .01); g.stroke();
-      }
-    }
-    function render(){
-      var cur = Math.min(N - 1, Math.max(0, Math.floor(P)));
-      parts.forEach(function(w, i){
-        var u = P - i - .5;
-        if(i === 0 && u < 0) u = u * .35;
-        if(i === N - 1 && u > 0) u = u * .25;
-        var a = Math.abs(u);
-        if(a >= .98){ w.el.style.visibility = 'hidden'; w.el.classList.remove('live'); return; }
-        w.el.style.visibility = 'visible';
-        w.el.classList.toggle('live', i === cur);
-        var k = ease(clamp((a - .24) / .7)), z = u < 0 ? -2600 * k : 760 * k;
-        var ry = (u < 0 ? 42 : -30) * k + px * 7 - u * 14, rx = (u < 0 ? 16 : -10) * k - py * 5;
-        w.dev.style.transform = 'translate3d(' + (u < 0 ? k * 90 : -k * 120) + 'px,' + (-u * 24) + 'px,' + z + 'px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg)';
-        w.dev.style.opacity = clamp(1 - (a - .31) / .22).toFixed(3);
-        w.glow.style.opacity = clamp(1 - (a - .3) / .45).toFixed(3);
-        w.giant.style.transform = 'translate3d(calc(-50% + ' + (-u * 70).toFixed(2) + 'vw),0,0)';
-        w.giant.style.opacity = clamp(1 - (a - .35) / .4).toFixed(3);
-        var ti = clamp(1 - (a - .27) / .22);
-        w.info.style.opacity = ti.toFixed(3);
-        w.info.style.transform = 'translate3d(0,' + ((u < 0 ? 1 : -1) * (1 - ti) * 60).toFixed(1) + 'px,0)';
-        w.chips.forEach(function(c, n){
-          var depth = [1.5, 2.3, 1.9][n % 3];
-          c.style.transform = 'translate3d(' + (px * 18 * depth + (n % 2 ? 1 : -1) * k * 160).toFixed(1) + 'px,' + (-u * 70 * depth + py * 10 * depth).toFixed(1) + 'px,0)';
-          c.style.opacity = clamp(1 - (a - .3) / .25).toFixed(3);
-        });
-        var q = ease(clamp((u + .26) / .52));
-        w.view.style.setProperty('--shine', (-100 + clamp((u + .4) / .8) * 200).toFixed(1) + '%');
-        if(w.phone){
-          var im = w.imgs[0], run = Math.max(0, im.offsetHeight - w.view.clientHeight);
-          im.style.transform = 'translate3d(0,' + (-run * q).toFixed(1) + 'px,0)';
-        } else {
-          w.wins.forEach(function(el, n){
-            el.style.transform = 'translate3d(' + (u * (n ? -70 : 26)).toFixed(1) + 'px,' + (-u * (n ? 90 : 24)).toFixed(1) + 'px,' + (n ? 60 : 0) + 'px)';
-          });
-        }
-      });
-      $('hud-n').textContent = '0' + (cur + 1);
-      $('hud-bar').style.transform = 'scaleX(' + clamp(P / N) + ')';
-    }
-    function frame(ts){
-      raf = 0;
-      var dt = last ? Math.min(100, ts - last) : 16.7; last = ts;
-      if(!near || document.hidden) return;
-      var b = j.getBoundingClientRect();
-      target = clamp(-b.top / (b.height - H)) * (N - .001);
-      var d = target - P; P += d * (1 - Math.pow(.89, dt / 16.7)); if(Math.abs(d) < .0004) P = target;
-      var inside = b.top < H * .5 && b.bottom > H * .5;
-      if(inside !== on){ on = inside; document.documentElement.style.setProperty('--chamar-base', on ? '-220px' : '80px'); }
-      render(); draw(Math.max(-.35, Math.min(.35, d * .11)));
-      raf = requestAnimationFrame(frame);
-    }
-    function run(){ if(!raf && near){ last = 0; raf = requestAnimationFrame(frame); } }
-    size();
-    addEventListener('resize', size);
-    stage.addEventListener('pointermove', function(e){ px = e.clientX / W - .5; py = e.clientY / H - .5; }, {passive:true});
-    new IntersectionObserver(function(es){
-      near = es[0].isIntersecting; run();
-      if(!near && on){ on = false; document.documentElement.style.setProperty('--chamar-base', '80px'); }
-    }).observe(j);
-    document.addEventListener('visibilitychange', run);
-  })();
-
-  /* ---------- o agente só entra sozinho no fim da experiência ---------- */
-  (function(){
-    var fim = document.querySelector('.who footer'), espera = 0;
-    new IntersectionObserver(function(es){
-      clearTimeout(espera);
-      if(!es[0].isIntersecting) return;
-      espera = setTimeout(function(){
-        var visto; try { visto = sessionStorage.getItem('caro-agente'); } catch(e) {}
-        if(!visto && window.CaroAgente) window.CaroAgente.abrir(null, true);
-      }, 9000);
-    }, {threshold:.6}).observe(fim);
-  })();
-
-  /* ---------- cupom ---------- */
-  $('coupon').addEventListener('click', function(){
-    var b = this.querySelector('b');
-    function ok(){ b.textContent = 'COPIADO'; setTimeout(function(){ b.textContent = 'CAROTF'; }, 1600); }
-    if(navigator.clipboard) navigator.clipboard.writeText('CAROTF').then(ok, ok); else ok();
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.hasAttribute('data-brief')){
+      if(window.CaroAgente) window.CaroAgente.abrir(t.getAttribute('data-need')); else location.href = 'https://wa.me/' + WA_NUMBER;
+    } else if(t.hasAttribute('data-go')) go(t.getAttribute('data-go'));
+    else if(t.hasAttribute('data-demo')) demo(+t.getAttribute('data-demo'));
+    else if(t.id === 'coupon'){ var b = t.querySelector('b'); var ok = function(){ b.textContent = 'COPIADO'; setTimeout(function(){ b.textContent = 'CAROTF'; }, 1600); }; if(navigator.clipboard) navigator.clipboard.writeText('CAROTF').then(ok, ok); else ok(); }
   });
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('seen'); io.unobserve(en.target); } }); }, {threshold:.08});
+    all('.rv').forEach(function(el){ io.observe(el); });
+  } else all('.rv').forEach(function(el){ el.classList.add('seen'); });
 })();
 </script>
-<script src="/agente/agente-caro.js?v=2" data-origem="Chat Bio" data-entra-em="86400000" defer></script>
+<script src="/agente/agente-caro.js?v=8" data-tema="claro" data-origem="Chat Bio" data-entra-em="86400000" defer></script>
+</body>
 </html>
