@@ -277,16 +277,16 @@ const sombra = host.attachShadow({ mode: 'open' });
 sombra.innerHTML = `<style>${CSS}${TEMA === 'claro' ? CLARO : TEMA === 'compacto' ? COMPACTO : ''}</style>
 <div class="raiz">
   <div class="fundo"></div>
-  <div class="chamar"><button type="button" class="balao" hidden></button><button type="button" class="rosto" aria-label="Abrir o agente CA.RO"></button></div>
-  <section class="janela" role="dialog" aria-label="Agente CA.RO" tabindex="-1">
+  <div class="chamar"><button type="button" class="balao" hidden></button><button type="button" class="rosto" aria-label="Open the CA.RO agent"></button></div>
+  <section class="janela" role="dialog" aria-label="CA.RO agent" tabindex="-1">
     <header class="palco">
-      <div class="nome"><b>Agente CA.RO</b><small><i></i><span class="estado"></span></small></div>
+      <div class="nome"><b>CA.RO agent</b><small><i></i><span class="estado"></span></small></div>
       <div class="robo"></div>
-      <button type="button" class="x" aria-label="Fechar">×</button>
+      <button type="button" class="x" aria-label="Close">×</button>
     </header>
     <div class="conversa-caixa">
       <div class="conversa" aria-live="polite"></div>
-      <form class="escrever"><input autocomplete="off" enterkeyhint="send" maxlength="200"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+      <form class="escrever"><input autocomplete="off" enterkeyhint="send" maxlength="200"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
     </div>
   </section>
 </div>`;
@@ -342,11 +342,11 @@ const linkZap = (msg) => `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
 const falarZap = () => ({ t: t('Falar no WhatsApp', 'Talk on WhatsApp'), classe: 'zap', href: linkZap(t('Olá, CA.RO! Vim pelo site e quero conversar.', 'Hi CA.RO! I came from your website and would like to talk.')) });
 
 const NECESSIDADES = [
-  { id: 'site', pt: 'Site ou landing page', en: 'Website or landing page', dPt: 'Fazemos sites e landing pages pensados para captar contato. Já fizemos para Mundi TKR, EGM Energia Solar e Mona Modas.', dEn: 'We build websites and landing pages designed to capture leads. We did it for Mundi TKR, EGM Solar and Mona Modas.' },
-  { id: 'bio', pt: 'Bio inteligente', en: 'Smart bio', dPt: 'A bio inteligente transforma o link do Instagram em atendimento: recebe quem chega, apresenta o que você vende e leva para o seu WhatsApp.', dEn: 'A smart bio turns your Instagram link into customer service: it welcomes visitors, shows what you sell and sends them to your WhatsApp.' },
-  { id: 'crm', pt: 'Sistema / CRM', en: 'System / CRM', dPt: 'Criamos CRMs, painéis e sistemas sob medida. Um exemplo é a MZ Clinic: agenda, prontuário e atendimento com IA.', dEn: 'We build custom CRMs, dashboards and systems. MZ Clinic is one example: scheduling, records and AI support.' },
-  { id: 'ia', pt: 'IA no WhatsApp', en: 'AI on WhatsApp', dPt: 'Automatizamos o atendimento com IA no WhatsApp. Temos o CaroZap, nosso CRM com IA para atender em escala.', dEn: 'We automate customer service with AI on WhatsApp. CaroZap is our own AI CRM for support at scale.' },
-  { id: 'marca', pt: 'Identidade e posicionamento', en: 'Brand and positioning', dPt: 'Cuidamos de identidade, posicionamento e narrativa, para a sua marca ser percebida do jeito certo.', dEn: 'We handle identity, positioning and narrative, so your brand is perceived the right way.' },
+  { id: 'bot', pt: 'CA.RO BOT', en: 'CA.RO BOT', dPt: 'O CA.RO BOT é a sua equipe de agentes de IA. Eles fazem o trabalho e você aprova o que importa.', dEn: 'CA.RO BOT is your team of AI agents. They do the work and you approve what matters.' },
+  { id: 'atendimento', pt: 'Atendimento', en: 'Customer service', dPt: 'O agente responde no WhatsApp com as informações da sua empresa, marca horários e chama uma pessoa quando precisa.', dEn: "The agent answers on WhatsApp using your company's information, books appointments and calls in a person when needed." },
+  { id: 'vendas', pt: 'Vendas', en: 'Sales', dPt: 'O agente organiza os contatos, prepara a proposta no seu modelo e lembra quem ainda não respondeu.', dEn: 'The agent organizes contacts, prepares proposals in your template and reminds you who has not replied.' },
+  { id: 'financeiro', pt: 'Financeiro', en: 'Finance', dPt: 'O agente soma entradas e saídas, aponta atrasos e prepara o lembrete de pagamento.', dEn: 'The agent adds up income and expenses, points out who is overdue and prepares the payment reminder.' },
+  { id: 'marketing', pt: 'Marketing', en: 'Marketing', dPt: 'O agente escreve no tom da sua marca e monta o calendário de publicações.', dEn: "The agent writes in your brand's voice and builds the publishing calendar." },
   { id: 'nsei', pt: 'Ainda não sei', en: 'Not sure yet', dPt: 'Sem problema. A gente entende o seu negócio primeiro e indica o caminho.', dEn: 'No problem. We learn about your business first and recommend the way forward.' },
 ];
 const nomeNec = (n) => (emIngles() ? n.en : n.pt);
@@ -361,7 +361,7 @@ function explicar(n) {
   dizer(emIngles() ? n.dEn : n.dPt, () => opcoes([
     { t: t('Quero um orçamento', 'I want a quote'), classe: 'forte', f: () => perguntar(0) },
     { t: t('Ver trabalhos', 'See our work'), f: trabalhos },
-    { t: t('Outra coisa', 'Something else'), f: () => dizer(t('Claro. O que você quer construir?', 'Sure. What would you like to build?'), menu) },
+    { t: t('Outra coisa', 'Something else'), f: () => dizer(t('Claro. Onde a sua equipe mais perde tempo?', 'Sure. Where does your team lose the most time?'), menu) },
   ]));
 }
 function trabalhos() {
@@ -378,7 +378,7 @@ function trabalhos() {
 
 const PASSOS = [
   { chave: 'perfil', pt: 'Qual é o seu segmento? Pode tocar ou escrever.', en: 'What is your industry? Tap or type.', op: [['Comércio e varejo', 'Retail'], ['Serviços', 'Services'], ['Saúde e estética', 'Health and beauty'], ['Esporte', 'Sports'], ['Indústria', 'Industry'], ['Educação', 'Education'], ['Marca pessoal', 'Personal brand'], ['Outro', 'Other']] },
-  { chave: 'necessidade', pt: 'O que você precisa construir?', en: 'What do you need to build?', op: NECESSIDADES.map((n) => [n.pt, n.en]) },
+  { chave: 'necessidade', pt: 'Em que os agentes podem ajudar?', en: 'Where should the agents help?', op: NECESSIDADES.map((n) => [n.pt, n.en]) },
   { chave: 'prazo', pt: 'E para quando?', en: 'And by when?', op: [['Urgente', 'Urgent'], ['Próximos 30 dias', 'Next 30 days'], ['Em 2 a 3 meses', 'In 2 to 3 months'], ['Só pesquisando', 'Just looking']] },
 ];
 let passo = -1;   // pergunta do orçamento em aberto
@@ -423,13 +423,16 @@ function contato() {
         : mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? t('Esse e-mail parece incompleto. Confira ou deixe em branco.', 'That e-mail looks incomplete.') : '';
       const erro = f.querySelector('.erro');
       if (msg) { erro.textContent = msg; erro.hidden = false; return; }
-      const linhas = [`Olá, CA.RO! Vim pel${ORIGEM === 'Chat Site' ? 'o site' : 'a bio'} e quero iniciar um projeto.`, `Nome: ${nome}`];
-      if (emp) linhas.push(`Empresa: ${emp}`);
+      const ing = emIngles();
+      const rot = ing ? ['Hi CA.RO! I came from the website and want to start.', 'Name', 'Company', 'E-mail', 'Industry', 'Interested in', 'Timing', 'Note', 'Coupon', 'not informed'] : ['Olá, CA.RO! Vim pelo site e quero começar.', 'Nome', 'Empresa', 'E-mail', 'Segmento', 'Tenho interesse em', 'Prazo', 'Recado', 'Cupom', 'não informado'];
+      const mostra = (i, valor) => { const o = PASSOS[i].op.find(([pt]) => pt === valor); return ing && o ? o[1] : valor || rot[9]; };
+      const linhas = [rot[0], `${rot[1]}: ${nome}`];
+      if (emp) linhas.push(`${rot[2]}: ${emp}`);
       linhas.push(`WhatsApp: ${wa}`);
-      if (mail) linhas.push(`E-mail: ${mail}`);
-      linhas.push(`Segmento: ${pedido.perfil || 'não informado'}`, `Preciso de: ${pedido.necessidade || 'não informado'}`, `Prazo: ${pedido.prazo || 'não informado'}`);
-      if (pedido.recado) linhas.push(`Recado: ${pedido.recado}`);
-      if (cup) linhas.push(`Cupom: ${cup}`);
+      if (mail) linhas.push(`${rot[3]}: ${mail}`);
+      linhas.push(`${rot[4]}: ${mostra(0, pedido.perfil)}`, `${rot[5]}: ${mostra(1, pedido.necessidade)}`, `${rot[6]}: ${mostra(2, pedido.prazo)}`);
+      if (pedido.recado) linhas.push(`${rot[7]}: ${pedido.recado}`);
+      if (cup) linhas.push(`${rot[8]}: ${cup}`);
       // o pedido é gravado no painel ANTES de abrir o WhatsApp: não se perde se a pessoa não mandar a mensagem
       enviarPainel({ origin: ORIGEM, name: nome, company: emp, contact: wa, email: mail, message: linhas.join('\n'), quiz: { profile: pedido.perfil || '', goal: pedido.necessidade || '', timeframe: pedido.prazo || '' }, website: v('website') });
       contar('Chat dados enviados'); contar('Chat concluído');
@@ -450,26 +453,23 @@ function entender(texto) {
   if (passo >= 0 && !/\?|preco|valor|quanto|prazo|demora|whats|quem|onde|trabalho|portfolio/.test(q) && texto.length <= 60) {
     const i = passo; pedido[PASSOS[i].chave] = texto; return perguntar(i + 1);
   }
-  const volta = () => opcoes([{ t: t('Quero um orçamento', 'I want a quote'), classe: 'forte', f: () => perguntar(0) }, falarZap(), { t: t('Ver opções', 'See options'), f: () => dizer(t('O que você quer construir?', 'What would you like to build?'), menu) }]);
+  const volta = () => opcoes([{ t: t('Quero um orçamento', 'I want a quote'), classe: 'forte', f: () => perguntar(0) }, falarZap(), { t: t('Ver opções', 'See options'), f: () => dizer(t('Onde a sua equipe mais perde tempo?', 'Where does your team lose the most time?'), menu) }]);
   const diz = (pt, en, extra = volta) => dizer(t(pt, en), extra);
   const nec = (id) => explicar(NECESSIDADES.find((n) => n.id === id));
-  if (/^(oi+|ola|bom dia|boa tarde|boa noite|e ai|opa|hello|hi|hey)\b/.test(q) && q.length < 20) { acenar(); return diz('Oi! Que bom te ver. O que você quer construir?', 'Hi! Nice to see you. What would you like to build?', menu); }
+  if (/^(oi+|ola|bom dia|boa tarde|boa noite|e ai|opa|hello|hi|hey)\b/.test(q) && q.length < 20) { acenar(); return diz('Oi! Que bom te ver. Onde a sua equipe mais perde tempo?', 'Hi! Nice to see you. Where does your team lose the most time?', menu); }
   if (/obrigad|valeu|thank/.test(q)) { alegrar(1800); return diz('Eu que agradeço! Qualquer coisa é só chamar.', 'My pleasure! Call me anytime.', null); }
   if (/preco|valor|quanto|custa|orcamento|price|cost|quote/.test(q)) return diz('O valor depende do que você precisa. Respondendo três perguntas rápidas, o time já te passa a proposta pelo WhatsApp.', 'Pricing depends on what you need. Answer three quick questions and the team sends you a proposal on WhatsApp.');
   if (/prazo|demora|quanto tempo|how long/.test(q)) return diz('O prazo depende do projeto. Me conta o que é que o time confirma a data.', 'Timing depends on the project. Tell me about it and the team confirms the date.');
   if (/trabalho|portfolio|cases?\b|exemplo|clientes|work|example/.test(q)) return trabalhos();
+  if (/atendimento|customer|support|appointment|agend/.test(q)) return nec('atendimento');
+  if (/venda|vender|proposta|\bcrm\b|\bsales?\b|proposal|\bleads?\b/.test(q)) return nec('vendas');
+  if (/financ|cobranca|pagamento|invoice|payment|expense/.test(q)) return nec('financeiro');
+  if (/marketing|legenda|\bposts?\b|caption|content/.test(q)) return nec('marketing');
   if (/whats|contato|telefone|humano|pessoa|atendente|falar com|contact|talk/.test(q)) return diz('Claro. Pode chamar o time direto:', 'Sure. You can reach the team directly:', () => opcoes([falarZap()]));
   if (/instagram/.test(q)) return diz('Nosso Instagram é o @carotechgroup.', 'Our Instagram is @carotechgroup.', () => opcoes([{ t: '@carotechgroup', href: 'https://www.instagram.com/carotechgroup/' }]));
   if (/cupom|desconto|coupon/.test(q)) return diz('Veio pela TodaVidaFutsal? Use o cupom CAROTF.', 'Came from TodaVidaFutsal? Use coupon CAROTF.');
-  if (/carozap/.test(q)) return diz('CaroZap é o nosso CRM com IA para atendimento via WhatsApp em escala.', 'CaroZap is our AI CRM for WhatsApp support at scale.', () => opcoes([{ t: 'carozap.com.br', href: 'https://carozap.com.br/' }, { t: t('Quero conhecer', 'I want it'), classe: 'forte', f: () => { pedido.necessidade = 'CaroZap'; perguntar(0); } }]));
-  if (/prontia|estilo/.test(q)) return diz('PRONTIA é a nossa consultoria de estilo por IA, direto no WhatsApp.', 'PRONTIA is our AI style consulting, right on WhatsApp.');
-  if (/clinic|clinica|tricolog|estetica/.test(q)) return diz('Para clínicas temos o Caro Clinic OS: gestão inteligente para estética e tricologia.', 'For clinics we have Caro Clinic OS: smart management for aesthetics and trichology.', () => opcoes([{ t: t('Quero conhecer', 'I want it'), classe: 'forte', f: () => { pedido.necessidade = 'Caro Clinic OS'; pedido.perfil = 'Saúde e estética'; perguntar(0); } }, falarZap()]));
-  if (/\bbio\b|link/.test(q)) return nec('bio');
-  if (/\bsite|landing|pagina|loja virtual|website/.test(q)) return nec('site');
-  if (/crm|sistema|painel|app|aplicativo|system/.test(q)) return nec('crm');
-  if (/\bia\b|inteligencia|robo|agente|chat|automa|\bai\b|bot/.test(q)) return nec('ia');
-  if (/marca|logo|identidade|posicion|brand/.test(q)) return nec('marca');
-  if (/quem (e|sao)|caro|o que (voces )?fazem|servico|empresa|about|what do you/.test(q)) return diz('A CA.RO é um estúdio de tecnologia, posicionamento e inteligência digital, para empresas de todos os segmentos.', 'CA.RO is a technology, positioning and digital intelligence studio for businesses in any industry.', menu);
+  if (/\bia\b|inteligencia|robo|agente|chat|automa|\bai\b|bot/.test(q)) return nec('bot');
+  if (/quem (e|sao)|caro|o que (voces )?fazem|servico|empresa|about|what do you/.test(q)) return diz('A CA.RO implanta agentes de IA que trabalham dentro da sua empresa. Você aprova o que importa.', 'CA.RO sets up AI agents that work inside your company. You approve what matters.', menu);
   if (/onde|cidade|endereco|where/.test(q)) return diz('Somos de Alphaville e atendemos online.', 'We are based in Alphaville and work online.');
   pedido.recado = texto.slice(0, 160);
   return diz('Essa eu passo para o time responder direitinho. Quer deixar seu contato ou chamar agora?', 'I will let the team answer that one properly. Leave your contact or reach us now?');
@@ -480,12 +480,11 @@ function comecar(necessidade) {
   compacto(false);
   if (necessidade) {
     pedido.necessidade = necessidade;
-    if (/Clinic/.test(necessidade)) pedido.perfil = 'Saúde e estética';
     minha(t(`Tenho interesse em: ${necessidade}`, `I am interested in: ${necessidade}`));
     dizer(t('Ótima escolha! São três perguntas rápidas.', 'Great choice! Just three quick questions.'));
     return perguntar(0);
   }
-  dizer(t('Oi! Eu sou o agente da CA.RO. 👋\nO que você quer construir?', 'Hi! I am the CA.RO agent. 👋\nWhat would you like to build?'), menu);
+  dizer(t('Oi! Eu sou o agente da CA.RO. 👋\nOnde a sua equipe mais perde tempo?', 'Hi! I am the CA.RO agent. 👋\nWhere does your team lose the most time?'), menu);
 }
 
 /* ============================ abrir e fechar ============================ */
@@ -509,7 +508,7 @@ function fechar() {
   agendarBalao(9000);
   if (voltarPara && voltarPara.focus && voltarPara !== document.body) voltarPara.focus({ preventScroll: true });
 }
-const CHAMADAS = () => [t('Oi! Posso te ajudar? 👋', 'Hi! Can I help? 👋'), t('Quer um site que atende sozinho?', 'Want a website that replies by itself?'), t('Me conta sua ideia 😉', 'Tell me your idea 😉')];
+const CHAMADAS = () => [t('Oi! Posso te ajudar? 👋', 'Hi! Can I help? 👋'), t('Quer ver um agente trabalhando?', 'Want to see an agent at work?'), t('Onde sua equipe perde tempo?', 'Where does your team lose time?')];
 let vez = 0;
 function agendarBalao(ms) {
   clearTimeout(relogioBalao);

@@ -1,601 +1,342 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en" class="lang-en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CA.RO Tech Group · Inteligência artificial nos processos da sua empresa</title>
+<meta name="google" content="notranslate">
+<title>CA.RO Tech Group: AI agents that work inside your company</title>
 <link rel="canonical" href="https://caroimage.com/">
-<meta name="description" content="A CA.RO Tech Group mapeia onde sua equipe perde tempo e desenvolve agentes, automações e sistemas sob medida para atendimento, vendas e operação.">
+<meta name="description" content="CA.RO sets up AI agents that answer customers, prepare proposals and run your company's routine. You approve what matters.">
 <meta name="theme-color" content="#f6f8fb">
-<meta property="og:title" content="CA.RO Tech Group · Inteligência artificial nos processos da sua empresa">
-<meta property="og:description" content="Agentes, automações e sistemas sob medida para atendimento, vendas e operação.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CA.RO Tech Group">
+<meta property="og:description" content="AI agents that work inside your company. You approve what matters.">
 <meta property="og:url" content="https://caroimage.com/">
+<meta property="og:image" content="https://caroimage.com/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f35'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23c9a24a' letter-spacing='2'%3ECA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/assets/favicon/favicon.png" type="image/png" sizes="64x64">
+<script src="/assets/favicon/icone.js" type="module"></script>
 <style>
-:root{
-  --ink:#0b1f35;--ink2:#14304d;--mid:#6f849c;--soft:#9aa9bb;--gold:#b58d3d;--gold2:#c9a24a;
-  --line:#e3e8ee;--bg:#f6f8fb;--card:rgba(255,255,255,.72);
-  --shadow:0 18px 50px -22px rgba(20,45,80,.22);--ease:cubic-bezier(.2,.7,.2,1);
-  --gut:clamp(20px,5vw,64px);
-}
+:root{--ink:#0b1f35;--ink2:#14304d;--text:#4d6078;--mid:#6f849c;--gold:#b58d3d;--gold2:#f0b63a;--line:#dbe2ea;--bg:#f6f8fb;--card:#fff;--shadow:0 18px 50px -22px rgba(20,45,80,.24);--ease:cubic-bezier(.2,.7,.2,1);--gut:clamp(18px,5vw,64px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:96px}
-body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;color:var(--ink);background:var(--bg);overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
-  background:radial-gradient(38% 34% at 8% 6%,rgba(243,226,188,.55),transparent 70%),radial-gradient(34% 44% at 94% 28%,rgba(190,218,247,.65),transparent 70%),radial-gradient(40% 36% at 50% 92%,rgba(203,215,246,.45),transparent 70%);
-  animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(2%,-2%,0) scale(1.04)}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:100px}
+body{position:relative;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 34% at 6% 4%,rgba(243,226,188,.6),transparent 70%),radial-gradient(36% 46% at 96% 24%,rgba(190,218,247,.7),transparent 70%),radial-gradient(44% 36% at 46% 98%,rgba(203,215,246,.5),transparent 70%)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-html:not(.lang-en) [data-lang="en"]{display:none}
-html.lang-en [data-lang="pt"]{display:none}
-.wrap{width:min(1240px,100% - 2*var(--gut));margin:0 auto}
-.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);font-weight:500}
-.eyebrow b{color:var(--gold);font-weight:500}
-h1,h2,h3{font-weight:300;letter-spacing:-.04em;text-wrap:balance;line-height:1.04}
-h2{font-size:clamp(36px,5.4vw,72px)}
-h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.15}
-p{text-wrap:pretty}
-.lead{font-size:clamp(17px,1.6vw,21px);color:#4d6078;max-width:640px}
-section{padding:clamp(96px,14vw,184px) 0 0}
-
-/* NAV */
-header.top{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:50;padding:2px var(--gut) 0}
-.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px;padding:0 10px 0 24px;border-radius:40px;background:rgba(255,255,255,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
-.logo{font-size:18px;font-weight:500;letter-spacing:.16em;white-space:nowrap}
-.logo i{font-style:normal;color:var(--gold)}
-.logo small{font-size:10px;letter-spacing:.3em;color:var(--soft);font-weight:500;margin-left:10px;text-transform:uppercase}
-.links{display:flex;gap:30px;font-size:14px;color:var(--mid);font-weight:400}
-.links a{transition:color .3s}.links a:hover{color:var(--ink)}
-.nav-r{display:flex;align-items:center;gap:10px}
-#lang-toggle{display:flex;gap:6px;align-items:center;font-size:12px;letter-spacing:.14em;color:var(--soft);padding:8px 10px;border-radius:20px;font-weight:500}
-#lang-toggle .lt-opt{transition:color .3s}
-#lang-toggle .lt-opt.active{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:40px;font-size:15px;font-weight:500;background:rgba(255,255,255,.9);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 26px 56px -24px rgba(20,45,80,.36)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--ink2)}
-.btn.sm{min-height:46px;padding:0 22px;font-size:14px}
-.btn svg{width:16px;height:16px;transition:transform .5s var(--ease)}
-.btn:hover svg{transform:translateX(4px)}
-
-/* HERO */
-.hero{position:relative;min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7svh,96px) 0 clamp(32px,5svh,72px)}
-.hero h1{font-size:clamp(42px,min(8.4vw,11.8svh),142px);line-height:.98;letter-spacing:-.05em;max-width:1120px;margin-top:clamp(18px,3svh,30px)}
+img,picture{display:block;max-width:100%}
+img{height:auto}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}
+.skip:focus{top:12px}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(42px,7.4vw,108px);font-weight:300;letter-spacing:-.05em;line-height:.98}
+h2{font-size:clamp(34px,4.6vw,62px);font-weight:300}
+h3{font-size:clamp(20px,1.7vw,23px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+p{text-wrap:pretty;color:var(--text)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:34em}
+section{padding-top:clamp(88px,11vw,160px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.mid{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:40px;font-size:16px;font-weight:500;background:#fff;box-shadow:var(--shadow);transition:background .25s,color .25s}
+.btn:hover{background:#e9eff6}
+.btn svg{width:16px;height:16px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#21466c}
+.btn.sm{min-height:44px;padding:0 22px;font-size:15px}
+.btn.gold{background:var(--gold2);color:var(--ink);box-shadow:none}
+.btn.gold:hover{background:#ffd06b}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.top{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:50;padding-inline:var(--gut)}
+.nav{max-width:1240px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 24px;border-radius:40px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:12px}
+.mark{width:84px;height:auto;display:block}
+.logo small{font-size:13px;color:var(--mid);font-weight:500}
+.links{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--text)}
+.links a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:7px;text-decoration-thickness:2px}
+.hero{min-height:calc(88svh - 76px);padding-block:clamp(40px,8svh,96px);display:grid;align-content:center;justify-items:center;text-align:center}
+.hero h1{max-width:9.6em}
+.hero .lead{margin:clamp(20px,3svh,32px) 0 clamp(26px,4svh,40px);font-size:clamp(18px,1.7vw,23px)}
 .hero h1 em{font-style:normal;color:var(--mid)}
-.hero .lead{margin-top:clamp(20px,3.4svh,40px);max-width:760px}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(22px,3.6svh,40px)}
-.orbit{position:absolute;right:calc(-1 * var(--gut));top:50%;width:min(60vw,760px);aspect-ratio:1;transform:translateY(-52%);z-index:-1;pointer-events:none;opacity:.9}
-.orbit svg{width:100%;height:100%;overflow:visible}
-.orbit .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
-.orbit .spin2{transform-origin:50% 50%;animation:spin 140s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-
-/* cérebro CA.RO */
-.flow{margin-top:clamp(36px,7svh,88px);max-width:980px;border-radius:34px;background:var(--card);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;background-image:radial-gradient(rgba(111,132,156,.16) 1px,transparent 1.2px);background-size:22px 22px}
-.bbox{position:relative;width:100%;aspect-ratio:980/480}
-.net{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.net .bl{fill:none;stroke:#d6dee8;stroke-width:1.4}
-.net .dl{fill:none;stroke:#b58d3d;stroke-opacity:.55;stroke-width:1.3;stroke-dasharray:3 7;stroke-linecap:round}
-.net .dot{fill:#b58d3d}
-.net .gl{fill:#c9a24a;fill-opacity:.28}
-.bbox{container-type:inline-size}
-.bn{position:absolute;display:flex;align-items:center;gap:clamp(8px,1.3cqw,13px);padding:clamp(8px,1.1cqw,11px) clamp(10px,1.4cqw,14px);width:22.6cqw;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 12px 26px -18px rgba(20,45,80,.4);z-index:2;animation:glowL 3.6s ease-in-out infinite}
-.bn.l{transform:translate(-100%,-50%)}
-.bn.r{transform:translate(0,-50%)}
-.bn .ni{flex:none;width:clamp(28px,3.5cqw,36px);height:clamp(28px,3.5cqw,36px);border-radius:11px;background:linear-gradient(145deg,#fbf6ea,#f3e8cf);display:grid;place-items:center}
-.bn .nt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
-.bn .nt b{font-weight:500;font-size:clamp(12px,1.45cqw,14.5px);line-height:1.2;white-space:nowrap}
-.bn .nt small{font-size:clamp(9.5px,1.1cqw,11.5px);color:var(--mid);font-weight:400;line-height:1.25;white-space:nowrap}
-.bn.r{animation-name:glowR}
-.bn svg{width:55%;height:55%;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@keyframes glowL{0%{border-color:var(--gold);box-shadow:0 0 0 6px rgba(181,141,61,.14),0 10px 24px -16px rgba(20,45,80,.35)}18%,100%{border-color:var(--line);box-shadow:0 0 0 0 rgba(181,141,61,0),0 10px 24px -16px rgba(20,45,80,.35)}}
-@keyframes glowR{0%,86%{border-color:var(--line);box-shadow:0 0 0 0 rgba(181,141,61,0),0 10px 24px -16px rgba(20,45,80,.35)}96%{border-color:var(--gold);box-shadow:0 0 0 6px rgba(181,141,61,.16),0 10px 24px -16px rgba(20,45,80,.35)}100%{border-color:var(--line);box-shadow:0 0 0 0 rgba(181,141,61,0),0 10px 24px -16px rgba(20,45,80,.35)}}
-.brain{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;display:grid;place-items:center;z-index:3;background:radial-gradient(circle at 50% 35%,#1d4468,#0b1f35 70%);color:#fff;box-shadow:0 0 0 8px rgba(11,31,53,.06),0 24px 50px -18px rgba(11,31,53,.7)}
-.brain b{position:relative;font-weight:500;font-size:17px;letter-spacing:.16em;z-index:2}
-.brain b u{text-decoration:none;color:var(--gold2)}
-.brain .ring{position:absolute;inset:0;border-radius:50%;border:1.2px solid rgba(181,141,61,.7);animation:ringp 3.2s ease-out infinite;pointer-events:none}
-.brain .ring.r2{animation-delay:1.6s}
-@keyframes ringp{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.1);opacity:0}}
-.brain .orb{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(181,141,61,.55);animation:spin 26s linear infinite;pointer-events:none}
-.brain .orb::before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px rgba(201,162,74,.9)}
-.bcap{position:absolute;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--mid);white-space:nowrap;text-align:center}
-.blab{position:absolute;z-index:2;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);font-weight:500;display:flex;align-items:center;gap:8px}
-.blab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.bfoot{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);z-index:2;font-size:clamp(10.5px,1.2cqw,12.5px);color:var(--mid);white-space:nowrap;letter-spacing:.01em}
-.net.m,.brain.m,.bcap.m,.blab.m,.bn.m,.bfoot.m{display:none}
-@media (max-width:759px){
-  .net.d,.brain.d,.bcap.d,.blab.d,.bn.d,.bfoot.d{display:none}
-  .net.m,.brain.m,.bcap.m,.blab.m{display:block}
-  .blab.m{display:flex}
-  .brain.m{display:grid}
-  .bbox{aspect-ratio:360/560}
-  .bn{flex-direction:row;gap:8px;padding:8px 10px;width:152px;white-space:normal;border-radius:14px}
-  .bn.l,.bn.r{transform:translate(-50%,-50%)}
-  .bn .nt{text-align:left;align-items:flex-start}
-  .bn .nt b{font-size:12.5px;line-height:1.15;white-space:normal}
-  .bn .nt small{display:none}
-  .bn .ni{width:30px;height:30px;border-radius:10px}
-  .bn.m{display:flex}
-  .brain{width:104px;height:104px}
+.stage img{width:100%;border-radius:21px}
+.facts{display:flex;justify-content:center;gap:clamp(28px,7vw,110px);margin-top:clamp(48px,6vw,80px);text-align:center}
+.facts dt{font-size:clamp(28px,2.8vw,40px);font-weight:300;letter-spacing:-.04em;line-height:1.1}
+.facts dd{color:var(--text);margin-top:4px}
+.head{max-width:860px}
+.head .lead{margin-top:20px}
+.stage{margin-top:clamp(36px,4.5vw,64px);padding:10px;border-radius:32px;background:var(--ink);color:#fff}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 20px;border-radius:30px;font-weight:500;font-size:16px;color:rgba(255,255,255,.72)}
+.tabs button:hover{color:#fff}
+.tabs [aria-selected=true]{background:#fff;color:var(--ink)}
+.tabs [aria-selected=true]:hover{color:var(--ink)}
+.tabs :focus-visible{outline-color:var(--gold2);outline-offset:-3px;border-radius:30px}
+.say{display:grid;grid-template-columns:1fr 1.5fr;gap:12px clamp(24px,5vw,80px);align-items:baseline;padding:clamp(24px,2.6vw,36px) 22px clamp(22px,2.4vw,32px)}
+.say h3{font-size:clamp(25px,2.5vw,34px);font-weight:400}
+.say p{color:rgba(255,255,255,.78)}
+.note{margin-top:14px;font-size:14px;text-align:center}
+.agents{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,6vw,88px)}
+.agent{padding:4px clamp(16px,2vw,28px)}
+.agent:first-child{padding-left:0}
+.agent:last-child{padding-right:0}
+.agent+.agent{border-left:1px solid var(--line)}
+.face{display:block;width:64px;height:64px;border-radius:50%;overflow:hidden;background:hsl(var(--h) 85% 58%);margin-bottom:18px}
+.face img{width:100%}
+.agent .role{color:var(--mid)}
+.agent ul{margin-top:16px;display:grid;gap:9px;color:var(--text);font-size:16px;line-height:1.4}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,48px);margin:clamp(48px,6vw,88px) 0 clamp(36px,4vw,56px);padding:clamp(26px,3vw,44px);border-radius:28px;background:#fff;box-shadow:var(--shadow)}
+.rules p{margin-top:10px;font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,7vw,112px);align-items:start}
+.split .head{position:sticky;top:120px}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);grid-row:span 2;font-size:30px;font-weight:300;line-height:1;color:var(--gold)}
+.steps p{margin-top:6px}
+.center{margin-inline:auto;text-align:center}
+#bot{padding-top:clamp(40px,5vw,72px)}
+.show{margin-top:clamp(26px,3vw,44px)}
+.ring{--w:clamp(212px,21vw,290px);position:relative;height:calc(var(--w)*.625 + 44px);perspective:820px;touch-action:pan-y;overflow:hidden;margin-inline:calc(-1*var(--gut));mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.card{position:absolute;left:50%;top:14px;width:var(--w);aspect-ratio:16/10;margin-left:calc(var(--w)/-2);opacity:0;transition:transform .95s var(--ease),opacity .95s var(--ease);cursor:pointer;user-select:none;-webkit-user-select:none}
+.card a{position:relative;display:block;height:100%;overflow:hidden;border-radius:16px;background:#dfe6ee;box-shadow:0 18px 34px -18px rgba(11,31,53,.55)}
+.card a::after{content:"";position:absolute;inset:0;background:#eef2f8;opacity:var(--fade,0);transition:opacity .95s var(--ease)}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.card.tall a{display:grid;justify-items:center;padding-top:14px;background:linear-gradient(150deg,#e9e2d2,#cfdded)}
+.card.tall img{width:40%;height:auto;border-radius:10px 10px 0 0;box-shadow:0 10px 24px -8px rgba(11,31,53,.5)}
+.below{display:grid;grid-template-columns:48px minmax(0,440px) 48px;justify-content:center;align-items:start;gap:16px;margin-top:8px}
+.arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow)}
+.arrow:hover{background:#e9eff6}
+.arrow svg{width:18px;height:18px}
+.caps{display:grid;text-align:center}
+.cap{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s}
+.cap.on{visibility:visible;opacity:1}
+.cap p{font-size:16px;margin-top:4px}
+.cap .go{justify-content:center;margin-top:0}
+.go{display:flex;flex-wrap:wrap;gap:4px 22px}
+.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.go a:hover{text-decoration-color:var(--ink)}
+.logos{--gap:clamp(44px,5vw,84px);display:grid;gap:34px;margin-top:clamp(52px,6vw,84px);overflow:hidden;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logos ul{display:flex;align-items:center;width:max-content}
+.logos li{flex:none;margin-right:var(--gap);color:#6c7f95;font-size:20px;font-weight:500;white-space:nowrap}
+.logos img{max-height:46px;width:auto}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:no-preference){
+.logos ul{animation:slide 64s linear infinite}
+.logos ul+ul{animation-direction:reverse}
+.logos li:nth-child(even){translate:0 14px}
+.logos ul{padding-bottom:14px}
+.logos:hover ul{animation-play-state:paused}
 }
-@media (prefers-reduced-motion:reduce){.net .dot,.net .gl{display:none}}
-
-/* SOLUTIONS */
-.head{max-width:900px}
-.head h2{margin-top:22px}
-.head .lead{margin-top:24px}
-.rows{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:90px 1.05fr 1fr;gap:clamp(20px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line);align-items:start}
-.srow .n{font-size:clamp(34px,4vw,52px);font-weight:200;color:var(--gold);letter-spacing:-.04em;line-height:1}
-.srow p.d{margin-top:16px;color:#4d6078;font-size:clamp(16px,1.35vw,18px);max-width:460px}
-.ex{background:var(--card);border-radius:28px;padding:26px 28px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.85);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.srow:hover .ex{transform:translateY(-4px);box-shadow:0 28px 60px -26px rgba(20,45,80,.3)}
-.ex .eyebrow{display:block;margin-bottom:12px}
-.ex p{font-size:16px;color:var(--ink);font-weight:400;line-height:1.6}
-
-/* OPERATION */
-.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(48px,7vw,88px)}
-.op{background:var(--card);border-radius:34px;padding:clamp(26px,3vw,40px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.85);display:flex;flex-direction:column;gap:18px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.op:hover{transform:translateY(-6px);box-shadow:0 30px 64px -26px rgba(20,45,80,.32)}
-.op svg.ic{width:100%;height:132px;margin-bottom:6px}
-.op h3{font-size:clamp(22px,2vw,28px)}
-.op .tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--soft)}
-.op p{color:#4d6078;font-size:16px}
-.op .fix{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
-.op .fix .tag{color:var(--gold)}
-.op .fix p{color:var(--ink);font-weight:400;margin-top:6px}
-
-/* HOW */
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,36px);margin-top:clamp(56px,8vw,104px)}
-.steps::before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--line)}
-.steps::after{content:"";position:absolute;left:0;top:11px;height:1px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0);transition:transform 2.2s var(--ease)}
-.steps.in::after{transform:scaleX(1)}
-.step{position:relative;padding-top:44px}
-.step i{position:absolute;top:0;left:0;width:23px;height:23px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);display:grid;place-items:center}
-.step i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.step .k{font-size:12px;letter-spacing:.3em;color:var(--soft);font-weight:500}
-.step h3{margin:10px 0 12px}
-.step p{color:#4d6078;font-size:16px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px);margin-top:clamp(56px,7vw,96px)}
-.duo .card{background:var(--card);border-radius:34px;padding:clamp(28px,3.4vw,48px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.85)}
-.duo .card.navy{background:var(--ink);color:#fff;border-color:var(--ink)}
-.duo h3{margin:14px 0 14px}
-.duo p{color:#4d6078;font-size:17px}
-.duo .navy p{color:rgba(255,255,255,.78)}
-.duo .navy .eyebrow{color:var(--gold2)}
-
-/* AI IN PRACTICE */
-.ai{margin-top:clamp(48px,7vw,88px);background:var(--ink);color:#fff;border-radius:clamp(30px,4vw,56px);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center;box-shadow:0 40px 90px -40px rgba(11,31,53,.55);position:relative;overflow:hidden}
-.ai::before{content:"";position:absolute;inset:auto -10% -40% auto;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(201,162,74,.28),transparent 65%);pointer-events:none}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:30px;border:1px solid rgba(201,162,74,.5);color:var(--gold2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold2);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.3}}
-.ai h3{font-size:clamp(28px,3.2vw,44px);margin:22px 0 14px}
-.ai .lead{color:rgba(255,255,255,.72);font-size:17px}
-.list{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:6px}
-.list li{display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:20px;border:1px solid transparent;color:rgba(255,255,255,.5);font-size:16px;transition:all .6s var(--ease);position:relative}
-.list li b{font-weight:300;font-size:22px;min-width:28px;color:rgba(255,255,255,.35);transition:color .6s}
-.list li.done{color:rgba(255,255,255,.78)}
-.list li.done b{color:var(--gold2)}
-.list li.on{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(201,162,74,.35)}
-.list li.on b{color:var(--gold2)}
-.fine{margin-top:22px;font-size:13px;color:rgba(255,255,255,.55);max-width:520px}
-.phone{position:relative;width:min(340px,100%);margin:0 auto;background:#0e2740;border-radius:44px;padding:12px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.screen{background:#f6f8fb;color:var(--ink);border-radius:34px;overflow:hidden;min-height:540px;display:flex;flex-direction:column}
-.call{background:linear-gradient(180deg,#14304d,#0b1f35);color:#fff;padding:26px 22px 22px;text-align:center}
-.call .who{font-size:15px;font-weight:500}
-.call .sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.06em}
-.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:46px;margin:18px 0 12px}
-.wave span{width:4px;border-radius:3px;background:var(--gold2);height:8px;animation:wv 1.1s ease-in-out infinite}
-.wave span:nth-child(2n){animation-duration:.8s}.wave span:nth-child(3n){animation-duration:1.4s}
-.wave span:nth-child(1){animation-delay:-.1s}.wave span:nth-child(2){animation-delay:-.5s}.wave span:nth-child(3){animation-delay:-.9s}.wave span:nth-child(4){animation-delay:-.3s}.wave span:nth-child(5){animation-delay:-.7s}.wave span:nth-child(6){animation-delay:-.2s}.wave span:nth-child(7){animation-delay:-.6s}.wave span:nth-child(8){animation-delay:-.4s}.wave span:nth-child(9){animation-delay:-.8s}.wave span:nth-child(10){animation-delay:-.15s}.wave span:nth-child(11){animation-delay:-.55s}
-@keyframes wv{0%,100%{height:7px}50%{height:38px}}
-.cap{min-height:46px;font-size:14px;color:rgba(255,255,255,.92);line-height:1.45}
-.cap > span{display:none}
-.ai[data-step="1"] .cap .c1,.ai[data-step="2"] .cap .c2,.ai[data-step="3"] .cap .c3,.ai[data-step="4"] .cap .c4,.ai[data-step="5"] .cap .c5{display:block;animation:fadeup .7s var(--ease) both}
-@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 18px 4px}
-.agenda > span{padding:10px 0;text-align:center;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--mid);font-weight:500;transition:all .6s var(--ease)}
-.ai[data-step="3"] .agenda > span:nth-child(2),.ai[data-step="4"] .agenda > span:nth-child(2),.ai[data-step="5"] .agenda > span:nth-child(2){border-color:var(--gold);color:var(--ink)}
-.ai[data-step="4"] .agenda > span:nth-child(2),.ai[data-step="5"] .agenda > span:nth-child(2){background:var(--ink);color:#fff;border-color:var(--ink)}
-.agenda-l{padding:16px 22px 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);font-weight:500}
-.chatbox{flex:1;padding:16px 18px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.bub{max-width:88%;padding:11px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:13px;border-bottom-left-radius:5px;opacity:0;transform:translateY(8px);transition:all .7s var(--ease);font-weight:400}
-.bub .pill{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:20px;background:var(--ink);color:#fff;font-size:12px;font-weight:500}
-.ai[data-step="4"] .b1,.ai[data-step="5"] .b1,.ai[data-step="5"] .b2{opacity:1;transform:none}
-.mock{position:absolute;top:-12px;right:-6px;transform:rotate(3deg);background:var(--gold2);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:20px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
-
-/* PRODUCTS */
-.prods{margin-top:clamp(48px,7vw,88px);display:flex;flex-direction:column;gap:clamp(14px,2vw,22px)}
-.prod{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,4vw,64px);background:var(--card);border-radius:clamp(28px,3vw,44px);padding:clamp(28px,4vw,56px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.85);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.prod:hover{transform:translateY(-5px);box-shadow:0 32px 68px -28px rgba(20,45,80,.32)}
-.prod .tg{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gold)}
-.prod h3{font-size:clamp(38px,5vw,68px);letter-spacing:-.045em;margin-top:16px}
-.prod p.d{font-size:clamp(16px,1.4vw,18px);color:#4d6078}
-.prod ul{list-style:none;margin:22px 0 28px;display:flex;flex-direction:column}
-.prod li{padding:13px 0;border-top:1px solid var(--line);font-size:15px;font-weight:400;display:flex;gap:14px;align-items:center}
-.prod li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
-.prod .btns{display:flex;gap:10px;flex-wrap:wrap}
-
-/* CONTACT */
-.contact{text-align:center;padding-bottom:clamp(96px,12vw,160px)}
-.contact h2{font-size:clamp(38px,7.2vw,104px);letter-spacing:-.05em;max-width:1100px;margin:26px auto 0}
-.contact .lead{margin:28px auto 0}
-.contact .btn{margin-top:clamp(32px,4vw,48px);min-height:62px;padding:0 42px;font-size:16px}
-footer{border-top:1px solid var(--line);padding:30px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mid)}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-right:72px}
-footer a:hover{color:var(--ink)}
-
-/* REVEAL */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-
-/* CURSOR */
-#cur{position:fixed;width:7px;height:7px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(181,141,61,.45);opacity:0;transition:width .2s,height .2s,opacity .3s}
-.cur-expand #cur{width:12px;height:12px}
-.spark{position:fixed;left:0;top:0;border-radius:999px;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(181,141,61,.9) 0 14%,rgba(201,162,74,.5) 30%,rgba(201,162,74,.18) 54%,rgba(201,162,74,0) 76%);animation:sparkfade .72s ease-out forwards}
-@keyframes sparkfade{0%{opacity:.9;transform:translate(-50%,-50%) scale(.45)}100%{opacity:0;transform:translate(calc(-50% + var(--sx,0px)),calc(-50% + var(--sy,0px))) scale(1.8)}}
-@media (hover:hover) and (pointer:fine){html.cursor-on,html.cursor-on a,html.cursor-on button{cursor:none}}
-
-/* RESPONSIVE */
-@media (max-width:1020px){
-  .links{display:none}
-  .srow{grid-template-columns:70px 1fr}
-  .srow .ex{grid-column:1 / -1}
-  .ops{grid-template-columns:1fr}
-  .op svg.ic{height:110px}
-  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
-  .steps::before,.steps::after{display:none}
-  .ai{grid-template-columns:1fr}
-  .prod{grid-template-columns:1fr}
-  .orbit{opacity:.5}
+@media (prefers-reduced-motion:reduce){.logos ul{flex-wrap:wrap;width:auto;justify-content:center;row-gap:24px}.logos [aria-hidden]{display:none}.card{transition:none}}
+.end{padding:clamp(56px,8vw,120px) clamp(22px,5vw,80px);border-radius:clamp(28px,4vw,48px);background:radial-gradient(60% 90% at 85% 110%,rgba(240,182,58,.3),transparent 70%),var(--ink);color:#fff;text-align:center}
+.end h2{max-width:15em;margin-inline:auto}
+.end p{color:rgba(255,255,255,.8);margin:20px auto 34px}
+footer{margin-top:clamp(48px,6vw,80px);padding:28px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--text)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;padding-right:84px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer nav a:hover{color:var(--ink);text-decoration:underline}
+footer small{font-size:14px;margin-left:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.js .rv.in{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:980px){
+.links{display:none}
+.agents{grid-template-columns:1fr 1fr;gap:44px 0}
+.agent:nth-child(odd){border-left:0;padding-left:0}
+.agent:nth-child(even){padding-right:0}
+.rules,.split{grid-template-columns:1fr}
+.split .head{position:static}
+.say{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .btn.sm .xs{display:none}
-  .logo small{display:none}
-  .nav{padding:0 8px 0 18px;height:58px}
-  .btn.sm{padding:0 16px;min-height:42px;font-size:13px}
-  #lang-toggle{padding:6px}
-  .srow{grid-template-columns:1fr;gap:14px}
-  .duo{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .hero .row .btn{width:100%}
-  .screen{min-height:500px}
-  .contact .btn{width:100%}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
-  .steps::after{transform:scaleX(1)}
-  .ai[data-step] .b1,.ai[data-step] .b2{opacity:1;transform:none}
-  #cur,.spark{display:none}
+.nav{padding-left:20px}
+.hero .row{width:100%}
+.hero .btn{width:100%}
+.facts{gap:22px}
+.facts dd{font-size:15px;line-height:1.35}
+.logos img{max-height:38px}
+.logos li{font-size:18px}
+.stage{padding:7px;border-radius:26px}
+.tabs{padding:8px 6px 0}
+.tabs button{padding:0 15px;font-size:15px}
+.say{padding:22px 14px 20px}
+.agent{padding:0;border:0!important;display:grid;grid-template-columns:52px 1fr;column-gap:16px}
+.agents{grid-template-columns:1fr;gap:34px}
+.face{width:52px;height:52px;grid-row:span 2;margin:0}
+.agent ul{grid-column:2;margin-top:10px}
+.end .btn{width:100%}
+footer small{margin-left:0}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div id="cur"></div>
-
-<header class="top">
-  <nav class="nav" aria-label="Navegação principal">
-    <a class="logo" href="/" aria-label="CA.RO Tech Group">CA<i>.</i>RO<small>Tech Group</small></a>
-    <div class="links">
-      <a href="#solucoes"><span data-lang="pt">Soluções</span><span data-lang="en">Solutions</span></a>
-      <a href="#como"><span data-lang="pt">Como trabalhamos</span><span data-lang="en">How we work</span></a>
-      <a href="#ia"><span data-lang="pt">IA na prática</span><span data-lang="en">AI in practice</span></a>
-      <a href="#produtos"><span data-lang="pt">Produtos</span><span data-lang="en">Products</span></a>
-    </div>
-    <div class="nav-r">
-      <button id="lang-toggle" type="button" onclick="toggleLang()" aria-label="Toggle language / Alternar idioma"><span class="lt-opt" data-lt="pt">PT</span><span aria-hidden="true">/</span><span class="lt-opt" data-lt="en">EN</span></button>
-      <a class="btn dark sm" href="https://wa.me/5511942302344" target="_blank" rel="noopener noreferrer"><span data-lang="pt">Conversar<span class="xs"> com a CA.RO</span></span><span data-lang="en">Talk<span class="xs"> to CA.RO</span></span></a>
-    </div>
-  </nav>
-</header>
-
-<main>
-<!-- PRIMEIRA DOBRA -->
-<div class="wrap">
-  <div class="hero">
-    <div class="orbit" aria-hidden="true">
-      <svg viewBox="0 0 600 600" fill="none">
-        <circle cx="300" cy="300" r="290" stroke="#e3e8ee"/>
-        <g class="spin"><circle cx="300" cy="300" r="220" stroke="#b58d3d" stroke-opacity=".45" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="520" cy="300" r="6" fill="#b58d3d"/></g>
-        <g class="spin2"><circle cx="300" cy="300" r="150" stroke="#9aa9bb" stroke-opacity=".6"/><circle cx="300" cy="150" r="5" fill="#0b1f35"/><circle cx="170" cy="375" r="4" fill="#b58d3d"/></g>
-        <circle cx="300" cy="300" r="70" stroke="#b58d3d" stroke-opacity=".5"/>
-        <circle cx="300" cy="300" r="5" fill="#b58d3d"/>
-      </svg>
-    </div>
-    <span class="eyebrow rv">CA.RO <b>Tech Group</b></span>
-    <h1 class="rv" style="--d:.08s"><span data-lang="pt">Implementamos <em>inteligência artificial</em> nos processos da sua empresa.</span><span data-lang="en">We implement <em>artificial intelligence</em> in your company's processes.</span></h1>
-    <p class="lead rv" style="--d:.18s"><span data-lang="pt">Mapeamos onde sua equipe perde tempo e desenvolvemos agentes, automações e sistemas sob medida para atendimento, vendas e operação.</span><span data-lang="en">We map where your team loses time and build custom agents, automations and systems for customer service, sales and operations.</span></p>
-    <div class="row rv" style="--d:.28s">
-      <a class="btn dark" href="https://wa.me/5511942302344" target="_blank" rel="noopener noreferrer"><span data-lang="pt">Conversar com a CA.RO</span><span data-lang="en">Talk to CA.RO</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-      <a class="btn" href="#solucoes"><span data-lang="pt">Conhecer as soluções</span><span data-lang="en">Explore the solutions</span></a>
-    </div>
-    <div class="flow rv" style="--d:.4s" aria-hidden="true"><div class="bbox"><svg class="net d" viewBox="0 0 980 480" aria-hidden="true"><path d="M250,70 C380,70 340,240 490,240" class="bl"/><path d="M250,185 C380,185 340,240 490,240" class="bl"/><path d="M250,295 C380,295 340,240 490,240" class="bl"/><path d="M250,410 C380,410 340,240 490,240" class="bl"/><path d="M490,240 C640,240 600,70 730,70" class="bl"/><path d="M490,240 C640,240 600,185 730,185" class="bl"/><path d="M490,240 C640,240 600,295 730,295" class="bl"/><path d="M490,240 C640,240 600,410 730,410" class="bl"/><path d="M250,70 C380,70 340,240 490,240" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M250,185 C380,185 340,240 490,240" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M250,295 C380,295 340,240 490,240" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M250,410 C380,410 340,240 490,240" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M490,240 C640,240 600,70 730,70" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M490,240 C640,240 600,185 730,185" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M490,240 C640,240 600,295 730,295" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M490,240 C640,240 600,410 730,410" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><circle r="7" class="gl"><animateMotion dur="3.6s" begin="0.2s" repeatCount="indefinite" path="M250,70 C380,70 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="0.2s" repeatCount="indefinite" path="M250,70 C380,70 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="0.65s" repeatCount="indefinite" path="M250,185 C380,185 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="0.65s" repeatCount="indefinite" path="M250,185 C380,185 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="1.1s" repeatCount="indefinite" path="M250,295 C380,295 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="1.1s" repeatCount="indefinite" path="M250,295 C380,295 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="1.55s" repeatCount="indefinite" path="M250,410 C380,410 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="1.55s" repeatCount="indefinite" path="M250,410 C380,410 340,240 490,240" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="1.7s" repeatCount="indefinite" path="M490,240 C640,240 600,70 730,70" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="1.7s" repeatCount="indefinite" path="M490,240 C640,240 600,70 730,70" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="2.15s" repeatCount="indefinite" path="M490,240 C640,240 600,185 730,185" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="2.15s" repeatCount="indefinite" path="M490,240 C640,240 600,185 730,185" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="2.6s" repeatCount="indefinite" path="M490,240 C640,240 600,295 730,295" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="2.6s" repeatCount="indefinite" path="M490,240 C640,240 600,295 730,295" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="3.05s" repeatCount="indefinite" path="M490,240 C640,240 600,410 730,410" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="3.05s" repeatCount="indefinite" path="M490,240 C640,240 600,410 730,410" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></svg><div class="brain d" style="left:50.00%;top:50.00%"><i class="ring"></i><i class="ring r2"></i><i class="orb"></i><b>CA<u>.</u>RO</b></div><div class="bcap d" style="left:50.00%;top:68.33%"><span data-lang="pt">Inteligência da operação</span><span data-lang="en">Operation intelligence</span></div><span class="blab d" style="left:3.2%;top:2.6%"><span data-lang="pt">Canais</span><span data-lang="en">Channels</span></span><span class="blab d" style="left:74.5%;top:2.6%"><span data-lang="pt">Sua operação</span><span data-lang="en">Your operation</span></span><div class="bfoot d"><span data-lang="pt">Cada empresa liga ao centro os processos que fazem sentido para a sua operação.</span><span data-lang="en">Each company connects to the center the processes that make sense for its operation.</span></div><div class="bn l d" style="left:25.51%;top:14.58%;animation-delay:0.2s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 3 3 7-8"/><path d="M15 8h4v4"/></svg></i><span class="nt"><b><span data-lang="pt">Tráfego pago</span><span data-lang="en">Paid traffic</span></b><small><span data-lang="pt">Campanhas e anúncios</span><span data-lang="en">Campaigns and ads</span></small></span></div><div class="bn l d" style="left:25.51%;top:38.54%;animation-delay:0.65s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/><path d="M9.2 9.2c.3 2 1.9 3.9 4 4.6l1-1.2 1.6.8c-.3 1-1.2 1.6-2.3 1.4-3-.6-5.3-3-5.9-6 0-1 .6-1.8 1.5-2.1l.8 1.6-.7.9z"/></svg></i><span class="nt"><b>WhatsApp</b><small><span data-lang="pt">Atendimento e vendas</span><span data-lang="en">Service and sales</span></small></span></div><div class="bn l d" style="left:25.51%;top:61.46%;animation-delay:1.1s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></i><span class="nt"><b>Instagram</b><small><span data-lang="pt">Direct e comentários</span><span data-lang="en">DMs and comments</span></small></span></div><div class="bn l d" style="left:25.51%;top:85.42%;animation-delay:1.55s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9.5h17"/><path d="M7 7.3h.01M9.5 7.3h.01"/></svg></i><span class="nt"><b><span data-lang="pt">Site e formulários</span><span data-lang="en">Site and forms</span></b><small><span data-lang="pt">Contatos e cadastros</span><span data-lang="en">Contacts and sign-ups</span></small></span></div><div class="bn r d" style="left:74.49%;top:14.58%;animation-delay:1.7s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/></svg></i><span class="nt"><b>Leads</b><small><span data-lang="pt">Captação e qualificação</span><span data-lang="en">Capture and qualification</span></small></span></div><div class="bn r d" style="left:74.49%;top:38.54%;animation-delay:2.15s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.5-3 2.7-4.7 5.5-4.7s5 1.7 5.5 4.7"/><path d="M16 6.5h4.5M16 10h4.5M16 13.5h3"/></svg></i><span class="nt"><b>CRM</b><small><span data-lang="pt">Funil de vendas</span><span data-lang="en">Sales pipeline</span></small></span></div><div class="bn r d" style="left:74.49%;top:61.46%;animation-delay:2.6s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.8v3.4M15.5 3.8v3.4"/><path d="M9 14.5l2 2 4-4"/></svg></i><span class="nt"><b><span data-lang="pt">Agenda</span><span data-lang="en">Calendar</span></b><small><span data-lang="pt">Reuniões e visitas</span><span data-lang="en">Meetings and visits</span></small></span></div><div class="bn r d" style="left:74.49%;top:85.42%;animation-delay:3.05s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.2"/><path d="M5.5 19.5c.6-3.5 3.1-5.5 6.5-5.5s5.9 2 6.5 5.5"/></svg></i><span class="nt"><b><span data-lang="pt">Sua equipe</span><span data-lang="en">Your team</span></b><small><span data-lang="pt">Assume quando precisa</span><span data-lang="en">Steps in when needed</span></small></span></div><svg class="net m" viewBox="0 0 360 560" aria-hidden="true"><path d="M95,66 C95,156 180,180 180,280" class="bl"/><path d="M265,66 C265,156 180,180 180,280" class="bl"/><path d="M95,132 C95,222 180,180 180,280" class="bl"/><path d="M265,132 C265,222 180,180 180,280" class="bl"/><path d="M180,280 C180,380 95,338 95,428" class="bl"/><path d="M180,280 C180,380 265,338 265,428" class="bl"/><path d="M180,280 C180,380 95,404 95,494" class="bl"/><path d="M180,280 C180,380 265,404 265,494" class="bl"/><path d="M95,66 C95,156 180,180 180,280" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M265,66 C265,156 180,180 180,280" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M95,132 C95,222 180,180 180,280" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M265,132 C265,222 180,180 180,280" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M180,280 C180,380 95,338 95,428" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M180,280 C180,380 265,338 265,428" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M180,280 C180,380 95,404 95,494" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><path d="M180,280 C180,380 265,404 265,494" class="dl"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path><circle r="7" class="gl"><animateMotion dur="3.6s" begin="0.2s" repeatCount="indefinite" path="M95,66 C95,156 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="0.2s" repeatCount="indefinite" path="M95,66 C95,156 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="0.65s" repeatCount="indefinite" path="M265,66 C265,156 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="0.65s" repeatCount="indefinite" path="M265,66 C265,156 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="1.1s" repeatCount="indefinite" path="M95,132 C95,222 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="1.1s" repeatCount="indefinite" path="M95,132 C95,222 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="1.55s" repeatCount="indefinite" path="M265,132 C265,222 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="1.55s" repeatCount="indefinite" path="M265,132 C265,222 180,180 180,280" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="1.7s" repeatCount="indefinite" path="M180,280 C180,380 95,338 95,428" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="1.7s" repeatCount="indefinite" path="M180,280 C180,380 95,338 95,428" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="2.15s" repeatCount="indefinite" path="M180,280 C180,380 265,338 265,428" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="2.15s" repeatCount="indefinite" path="M180,280 C180,380 265,338 265,428" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="2.6s" repeatCount="indefinite" path="M180,280 C180,380 95,404 95,494" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="2.6s" repeatCount="indefinite" path="M180,280 C180,380 95,404 95,494" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="7" class="gl"><animateMotion dur="3.6s" begin="3.05s" repeatCount="indefinite" path="M180,280 C180,380 265,404 265,494" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.4" class="dot"><animateMotion dur="3.6s" begin="3.05s" repeatCount="indefinite" path="M180,280 C180,380 265,404 265,494" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></svg><div class="brain m" style="left:50.00%;top:50.00%"><i class="ring"></i><i class="ring r2"></i><i class="orb"></i><b>CA<u>.</u>RO</b></div><div class="bcap m" style="left:50.00%;top:66.43%"><span data-lang="pt">Inteligência da operação</span><span data-lang="en">Operation intelligence</span></div><span class="blab m" style="left:4%;top:1%"><span data-lang="pt">Canais</span><span data-lang="en">Channels</span></span><span class="blab m" style="left:4%;bottom:1%"><span data-lang="pt">Sua operação</span><span data-lang="en">Your operation</span></span><div class="bn l m" style="left:26.39%;top:11.79%;animation-delay:0.2s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 3 3 7-8"/><path d="M15 8h4v4"/></svg></i><span class="nt"><b><span data-lang="pt">Tráfego pago</span><span data-lang="en">Paid traffic</span></b><small><span data-lang="pt">Campanhas e anúncios</span><span data-lang="en">Campaigns and ads</span></small></span></div><div class="bn l m" style="left:73.61%;top:11.79%;animation-delay:0.65s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/><path d="M9.2 9.2c.3 2 1.9 3.9 4 4.6l1-1.2 1.6.8c-.3 1-1.2 1.6-2.3 1.4-3-.6-5.3-3-5.9-6 0-1 .6-1.8 1.5-2.1l.8 1.6-.7.9z"/></svg></i><span class="nt"><b>WhatsApp</b><small><span data-lang="pt">Atendimento e vendas</span><span data-lang="en">Service and sales</span></small></span></div><div class="bn l m" style="left:26.39%;top:23.57%;animation-delay:1.1s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></i><span class="nt"><b>Instagram</b><small><span data-lang="pt">Direct e comentários</span><span data-lang="en">DMs and comments</span></small></span></div><div class="bn l m" style="left:73.61%;top:23.57%;animation-delay:1.55s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9.5h17"/><path d="M7 7.3h.01M9.5 7.3h.01"/></svg></i><span class="nt"><b><span data-lang="pt">Site e formulários</span><span data-lang="en">Site and forms</span></b><small><span data-lang="pt">Contatos e cadastros</span><span data-lang="en">Contacts and sign-ups</span></small></span></div><div class="bn r m" style="left:26.39%;top:76.43%;animation-delay:1.7s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/></svg></i><span class="nt"><b>Leads</b><small><span data-lang="pt">Captação e qualificação</span><span data-lang="en">Capture and qualification</span></small></span></div><div class="bn r m" style="left:73.61%;top:76.43%;animation-delay:2.15s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.5-3 2.7-4.7 5.5-4.7s5 1.7 5.5 4.7"/><path d="M16 6.5h4.5M16 10h4.5M16 13.5h3"/></svg></i><span class="nt"><b>CRM</b><small><span data-lang="pt">Funil de vendas</span><span data-lang="en">Sales pipeline</span></small></span></div><div class="bn r m" style="left:26.39%;top:88.21%;animation-delay:2.6s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.8v3.4M15.5 3.8v3.4"/><path d="M9 14.5l2 2 4-4"/></svg></i><span class="nt"><b><span data-lang="pt">Agenda</span><span data-lang="en">Calendar</span></b><small><span data-lang="pt">Reuniões e visitas</span><span data-lang="en">Meetings and visits</span></small></span></div><div class="bn r m" style="left:73.61%;top:88.21%;animation-delay:3.05s"><i class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.2"/><path d="M5.5 19.5c.6-3.5 3.1-5.5 6.5-5.5s5.9 2 6.5 5.5"/></svg></i><span class="nt"><b><span data-lang="pt">Sua equipe</span><span data-lang="en">Your team</span></b><small><span data-lang="pt">Assume quando precisa</span><span data-lang="en">Steps in when needed</span></small></span></div></div></div>
-  </div>
-</div>
-
-<!-- 1. O QUE FAZEMOS -->
-<section id="solucoes">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow"><b>01</b> · <span data-lang="pt">O que fazemos</span><span data-lang="en">What we do</span></span>
-      <h2><span data-lang="pt">Três frentes para tirar o trabalho repetitivo da sua equipe.</span><span data-lang="en">Three fronts to take repetitive work off your team.</span></h2>
-    </div>
-    <div class="rows">
-      <article class="srow rv">
-        <span class="n">01</span>
-        <div>
-          <h3><span data-lang="pt">Diagnóstico de processos</span><span data-lang="en">Process diagnosis</span></h3>
-          <p class="d"><span data-lang="pt">Antes de propor qualquer ferramenta, mapeamos como o trabalho acontece hoje: quem faz, quanto tempo leva e onde trava.</span><span data-lang="en">Before proposing any tool, we map how work happens today: who does it, how long it takes and where it gets stuck.</span></p>
-        </div>
-        <div class="ex"><span class="eyebrow"><span data-lang="pt">Exemplo</span><span data-lang="en">Example</span></span><p><span data-lang="pt">A recepção responde as mesmas vinte perguntas por dia no WhatsApp. No diagnóstico, isso vira uma lista de perguntas, tempos e responsáveis, e fica claro o que dá para automatizar primeiro.</span><span data-lang="en">The front desk answers the same twenty questions every day on WhatsApp. In the diagnosis, this becomes a list of questions, times and owners, and it becomes clear what to automate first.</span></p></div>
-      </article>
-      <article class="srow rv">
-        <span class="n">02</span>
-        <div>
-          <h3><span data-lang="pt">Agentes e automações</span><span data-lang="en">Agents and automations</span></h3>
-          <p class="d"><span data-lang="pt">Assistentes que atendem, qualificam e agendam nos canais da sua empresa, e passam a conversa para uma pessoa quando é preciso.</span><span data-lang="en">Assistants that answer, qualify and schedule across your company's channels, and hand the conversation to a person when needed.</span></p>
-        </div>
-        <div class="ex"><span class="eyebrow"><span data-lang="pt">Exemplo</span><span data-lang="en">Example</span></span><p><span data-lang="pt">Um cliente escreve às 22h pedindo orçamento. O agente responde, coleta os dados e deixa o contato pronto no CRM para o vendedor retomar de manhã.</span><span data-lang="en">A customer writes at 10 pm asking for a quote. The agent replies, collects the details and leaves the contact ready in the CRM for the salesperson to pick up in the morning.</span></p></div>
-      </article>
-      <article class="srow rv">
-        <span class="n">03</span>
-        <div>
-          <h3><span data-lang="pt">Sistemas sob medida</span><span data-lang="en">Custom systems</span></h3>
-          <p class="d"><span data-lang="pt">Painéis e sistemas desenhados para a rotina da sua empresa, no lugar de planilhas soltas e processos que dependem de uma pessoa só.</span><span data-lang="en">Dashboards and systems designed around your company's routine, replacing loose spreadsheets and processes that depend on a single person.</span></p>
-        </div>
-        <div class="ex"><span class="eyebrow"><span data-lang="pt">Exemplo</span><span data-lang="en">Example</span></span><p><span data-lang="pt">Uma clínica controla agenda, cobrança e retorno de pacientes em três planilhas. Passa a ter um único painel, com lembretes e histórico no mesmo lugar.</span><span data-lang="en">A clinic tracks appointments, billing and patient follow-ups in three spreadsheets. It gets a single dashboard, with reminders and history in one place.</span></p></div>
-      </article>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="nav" aria-label="Main">
+<a class="logo" href="#top" aria-label="CA.RO Tech Group"><svg class="mark" viewBox="-14 0 1442 366" role="img" aria-label="CA.RO"><g fill="none" stroke="currentColor" stroke-width="27"><path d="M293 61A150 167 0 1 0 293 303"/><path stroke-linejoin="round" d="M342 356 480 16 618 356"/><path d="M806 356V88M798 16h130a90 90 0 0 1 0 180l-78 2 164 158M1245 15a168 167 0 1 1-.1 0Z"/></g><circle cx="712" cy="326" r="34" fill="#f0b63a"/></svg><small>Tech Group</small></a>
+<div class="links"><a href="#bot">CA.RO BOT</a><a href="#how">How we work</a><a href="#work">Our work</a><a href="#contact">Contact</a></div>
+<a class="btn dark sm" href="https://wa.me/5511942302344?text=Hi%20CA.RO%21%20I%20came%20from%20your%20website%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to us</a>
+</nav></header>
+<main id="main">
+<section class="hero wrap" id="top">
+<h1>AI agents that work <em>inside your company.</em></h1>
+<p class="lead">They do the work. You approve what matters.</p>
+<div class="row mid"><a class="btn dark" href="#bot">Meet CA.RO BOT <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://wa.me/5511942302344?text=Hi%20CA.RO%21%20I%20came%20from%20your%20website%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to CA.RO</a></div>
 </section>
 
-<!-- 2. ONDE ENTRA NA OPERAÇÃO -->
-<section id="operacao">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow"><b>02</b> · <span data-lang="pt">Onde isso entra na operação</span><span data-lang="en">Where it fits in your operation</span></span>
-      <h2><span data-lang="pt">Os pontos em que o tempo da equipe escapa.</span><span data-lang="en">The points where your team's time slips away.</span></h2>
-      <p class="lead"><span data-lang="pt">Situações que se repetem em quase toda empresa que atende pelo WhatsApp.</span><span data-lang="en">Situations that repeat in almost every company that serves customers on WhatsApp.</span></p>
-    </div>
-    <div class="ops">
-      <article class="op rv">
-        <svg class="ic" viewBox="0 0 240 132" fill="none" aria-hidden="true">
-          <rect x="22" y="18" width="130" height="46" rx="20" fill="#fff" stroke="#e3e8ee"/><rect x="40" y="36" width="70" height="4" rx="2" fill="#9aa9bb"/><rect x="40" y="46" width="44" height="4" rx="2" fill="#e3e8ee"/>
-          <rect x="70" y="76" width="130" height="46" rx="20" fill="#fff" stroke="#e3e8ee"/><rect x="88" y="94" width="76" height="4" rx="2" fill="#9aa9bb"/><rect x="88" y="104" width="40" height="4" rx="2" fill="#e3e8ee"/>
-          <circle cx="152" cy="22" r="11" fill="#b58d3d"/><text x="152" y="26.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="600" fill="#fff">3</text>
-          <circle cx="152" cy="22" r="11" stroke="#b58d3d" stroke-opacity=".5"><animate attributeName="r" values="11;20;11" dur="2.8s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0;.5" dur="2.8s" repeatCount="indefinite"/></circle>
-        </svg>
-        <span class="tag"><span data-lang="pt">Hoje</span><span data-lang="en">Today</span></span>
-        <h3><span data-lang="pt">Contatos que ficam sem resposta</span><span data-lang="en">Contacts left unanswered</span></h3>
-        <p><span data-lang="pt">A mensagem chega à noite, no fim de semana ou enquanto a equipe atende outra pessoa. Quando alguém responde, o interesse já esfriou.</span><span data-lang="en">The message arrives at night, on a weekend or while the team is serving someone else. By the time someone replies, the interest has cooled.</span></p>
-        <div class="fix"><span class="tag"><span data-lang="pt">Com a CA.RO</span><span data-lang="en">With CA.RO</span></span><p><span data-lang="pt">Resposta imediata e encaminhamento para quem fecha a venda.</span><span data-lang="en">Instant reply and routing to whoever closes the sale.</span></p></div>
-      </article>
-      <article class="op rv" style="--d:.1s">
-        <svg class="ic" viewBox="0 0 240 132" fill="none" aria-hidden="true">
-          <rect x="34" y="14" width="172" height="104" rx="20" fill="#fff" stroke="#e3e8ee"/><path d="M34 44h172" stroke="#e3e8ee"/>
-          <g fill="#e3e8ee"><rect x="52" y="58" width="22" height="14" rx="5"/><rect x="84" y="58" width="22" height="14" rx="5"/><rect x="116" y="58" width="22" height="14" rx="5"/><rect x="148" y="58" width="22" height="14" rx="5"/><rect x="52" y="82" width="22" height="14" rx="5"/><rect x="116" y="82" width="22" height="14" rx="5"/><rect x="148" y="82" width="22" height="14" rx="5"/></g>
-          <rect x="84" y="82" width="22" height="14" rx="5" fill="#b58d3d"/>
-          <rect x="52" y="26" width="46" height="5" rx="2.5" fill="#9aa9bb"/>
-          <path d="M178 24l8 8M186 24l-8 8" stroke="#9aa9bb" stroke-linecap="round"/>
-        </svg>
-        <span class="tag"><span data-lang="pt">Hoje</span><span data-lang="en">Today</span></span>
-        <h3><span data-lang="pt">Agendamentos feitos à mão</span><span data-lang="en">Appointments booked by hand</span></h3>
-        <p><span data-lang="pt">Alguém pergunta os horários, confere a agenda, confirma, envia o endereço e ainda precisa lembrar o cliente no dia anterior.</span><span data-lang="en">Someone asks for available times, checks the calendar, confirms, sends the address and still has to remind the customer the day before.</span></p>
-        <div class="fix"><span class="tag"><span data-lang="pt">Com a CA.RO</span><span data-lang="en">With CA.RO</span></span><p><span data-lang="pt">O agente consulta a agenda, confirma o horário e envia o lembrete.</span><span data-lang="en">The agent checks the calendar, confirms the time and sends the reminder.</span></p></div>
-      </article>
-      <article class="op rv" style="--d:.2s">
-        <svg class="ic" viewBox="0 0 240 132" fill="none" aria-hidden="true">
-          <g stroke="#b58d3d" stroke-opacity=".55" stroke-dasharray="3 5"><path d="M52 34C100 34 120 66 150 66"/><path d="M52 98C100 98 120 66 150 66"/><path d="M52 66H150"/></g>
-          <rect x="26" y="20" width="52" height="28" rx="14" fill="#fff" stroke="#e3e8ee"/><rect x="26" y="52" width="52" height="28" rx="14" fill="#fff" stroke="#e3e8ee"/><rect x="26" y="84" width="52" height="28" rx="14" fill="#fff" stroke="#e3e8ee"/>
-          <rect x="38" y="31" width="28" height="4" rx="2" fill="#9aa9bb"/><rect x="38" y="63" width="28" height="4" rx="2" fill="#9aa9bb"/><rect x="38" y="95" width="28" height="4" rx="2" fill="#9aa9bb"/>
-          <rect x="150" y="38" width="64" height="56" rx="22" fill="#0b1f35"/><rect x="164" y="56" width="36" height="4" rx="2" fill="#c9a24a"/><rect x="164" y="68" width="24" height="4" rx="2" fill="#fff" fill-opacity=".5"/>
-        </svg>
-        <span class="tag"><span data-lang="pt">Hoje</span><span data-lang="en">Today</span></span>
-        <h3><span data-lang="pt">Informação espalhada</span><span data-lang="en">Scattered information</span></h3>
-        <p><span data-lang="pt">Parte da história do cliente está no WhatsApp, parte numa planilha e parte no CRM. Ninguém tem a visão completa.</span><span data-lang="en">Part of the customer's history is on WhatsApp, part in a spreadsheet and part in the CRM. Nobody has the full picture.</span></p>
-        <div class="fix"><span class="tag"><span data-lang="pt">Com a CA.RO</span><span data-lang="en">With CA.RO</span></span><p><span data-lang="pt">Conversas, dados e histórico reunidos em um só lugar.</span><span data-lang="en">Conversations, data and history gathered in one place.</span></p></div>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="bot"><div class="wrap">
+<div class="head rv"><h2>Meet CA.RO BOT, your team of AI agents.</h2><p class="lead">One system where each agent has a name, a role and only the access you give. Ask from the app or from WhatsApp.</p></div>
+<div class="stage rv"><div class="tabs" role="tablist" aria-label="CA.RO BOT screens"><button type="button" role="tab" id="t-trabalho" aria-controls="p-trabalho" aria-selected="true">Ask</button><button type="button" role="tab" id="t-canal" aria-controls="p-canal" aria-selected="false" tabindex="-1">Team</button><button type="button" role="tab" id="t-painel" aria-controls="p-painel" aria-selected="false" tabindex="-1">Dashboard</button><button type="button" role="tab" id="t-fluxos" aria-controls="p-fluxos" aria-selected="false" tabindex="-1">Routines</button></div><div role="tabpanel" id="p-trabalho" aria-labelledby="t-trabalho"><div class="say"><h3>Ask an agent</h3><p>Talk to each agent in plain language. It does the work, shows the result and waits for your answer.</p></div><picture><source media="(max-width:640px)" srcset="/assets/bot/trabalho-celular.webp" width="780" height="1281"><img src="/assets/bot/trabalho.webp" width="1800" height="1069" alt="CA.RO BOT chat where Ana, the sales agent, asks to send the first messages" loading="lazy"></picture></div><div role="tabpanel" id="p-canal" aria-labelledby="t-canal" hidden><div class="say"><h3>Let them work together</h3><p>One agent replies to the customer, another prepares the proposal and a third checks the prices, all in the same channel as your team.</p></div><picture><source media="(max-width:640px)" srcset="/assets/bot/canal-celular.webp" width="780" height="1440"><img src="/assets/bot/canal.webp" width="1800" height="1069" alt="Channel where three agents prepare a proposal together" loading="lazy"></picture></div><div role="tabpanel" id="p-painel" aria-labelledby="t-painel" hidden><div class="say"><h3>Decide in a few clicks</h3><p>Everything waiting for your yes is on one screen, next to the numbers of the week.</p></div><picture><source media="(max-width:640px)" srcset="/assets/bot/painel-celular.webp" width="780" height="1440"><img src="/assets/bot/painel.webp" width="1800" height="1069" alt="CA.RO BOT dashboard with pending approvals and weekly numbers" loading="lazy"></picture></div><div role="tabpanel" id="p-fluxos" aria-labelledby="t-fluxos" hidden><div class="say"><h3>Put it on a schedule</h3><p>Build the steps once. The routine runs on the day you set and stops when it needs your approval.</p></div><picture><source media="(max-width:640px)" srcset="/assets/bot/fluxos-celular.webp" width="780" height="1440"><img src="/assets/bot/fluxos.webp" width="1800" height="1069" alt="Weekly routine drawn as connected steps" loading="lazy"></picture></div></div>
+<p class="note">Real system, shown with sample companies and numbers.</p>
+<div class="agents"><article class="agent rv"><span class="face" style="--h:200deg"><img src="/assets/bot/rosto.webp" width="64" height="64" alt="" loading="lazy"></span><h3>Lia</h3><p class="role">Customer service</p><ul><li>Answers customers on WhatsApp</li><li>Books and confirms appointments</li><li>Calls in a person when needed</li></ul></article><article class="agent rv"><span class="face" style="--h:36deg"><img src="/assets/bot/rosto.webp" width="64" height="64" alt="" loading="lazy"></span><h3>Ana</h3><p class="role">Sales</p><ul><li>Organizes contacts in the CRM</li><li>Prepares proposals in your template</li><li>Reminds you who has not replied</li></ul></article><article class="agent rv"><span class="face" style="--h:140deg"><img src="/assets/bot/rosto.webp" width="64" height="64" alt="" loading="lazy"></span><h3>Pedro</h3><p class="role">Finance</p><ul><li>Adds up income and expenses</li><li>Points out who is overdue</li><li>Prepares the payment reminder</li></ul></article><article class="agent rv"><span class="face" style="--h:320deg"><img src="/assets/bot/rosto.webp" width="64" height="64" alt="" loading="lazy"></span><h3>Bia</h3><p class="role">Marketing</p><ul><li>Writes captions in your brand's voice</li><li>Builds the publishing calendar</li><li>Suggests ideas from customer questions</li></ul></article></div>
+<div class="rules rv"><div><h3>Nothing important without your yes</h3><p>You define what needs your approval. The history shows what each agent did and when.</p></div><div><h3>Your data stays with you</h3><p>Chats and files stay on your company's computer. What an agent reads in order to reply goes to the AI provider you chose.</p></div><div><h3>The AI you prefer</h3><p>Claude, GPT, Gemini and others. Each agent can use a different one.</p></div></div>
+<div class="row mid"><a class="btn dark" href="https://bot.caroimage.com/" target="_blank" rel="noopener">Explore CA.RO BOT <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><button class="btn" type="button" data-ask="CA.RO BOT">Request a demo</button></div>
+</div></section>
 
-<!-- 3. COMO TRABALHAMOS -->
-<section id="como">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow"><b>03</b> · <span data-lang="pt">Como trabalhamos</span><span data-lang="en">How we work</span></span>
-      <h2><span data-lang="pt">Do diagnóstico ao acompanhamento, com a sua equipe junto.</span><span data-lang="en">From diagnosis to follow-up, with your team alongside.</span></h2>
-    </div>
-    <div class="steps rv" id="steps">
-      <div class="step"><i></i><span class="k">01</span><h3><span data-lang="pt">Diagnóstico</span><span data-lang="en">Diagnosis</span></h3><p><span data-lang="pt">Conversamos com quem executa o trabalho e mapeamos onde o tempo se perde.</span><span data-lang="en">We talk to the people who do the work and map where time is lost.</span></p></div>
-      <div class="step"><i></i><span class="k">02</span><h3><span data-lang="pt">Desenho</span><span data-lang="en">Design</span></h3><p><span data-lang="pt">Definimos o que automatizar primeiro e o que continua com pessoas.</span><span data-lang="en">We define what to automate first and what stays with people.</span></p></div>
-      <div class="step"><i></i><span class="k">03</span><h3><span data-lang="pt">Implantação</span><span data-lang="en">Rollout</span></h3><p><span data-lang="pt">Construímos e testamos com a sua equipe, usando situações reais do dia a dia.</span><span data-lang="en">We build and test with your team, using real day-to-day situations.</span></p></div>
-      <div class="step"><i></i><span class="k">04</span><h3><span data-lang="pt">Acompanhamento</span><span data-lang="en">Follow-up</span></h3><p><span data-lang="pt">Depois de entrar no ar, acompanhamos o uso e ajustamos o que for preciso.</span><span data-lang="en">Once it is live, we follow how it is used and adjust what is needed.</span></p></div>
-    </div>
-    <div class="duo">
-      <div class="card rv"><span class="eyebrow"><span data-lang="pt">Sua equipe participa</span><span data-lang="en">Your team takes part</span></span><h3><span data-lang="pt">Quem conhece o processo ajuda a desenhá-lo.</span><span data-lang="en">The people who know the process help design it.</span></h3><p><span data-lang="pt">Em cada etapa, a equipe da empresa valida o que foi mapeado, testa o que foi construído e diz o que precisa mudar.</span><span data-lang="en">At every stage, your team validates what was mapped, tests what was built and says what needs to change.</span></p></div>
-      <div class="card navy rv" style="--d:.1s"><span class="eyebrow"><span data-lang="pt">Quando uma pessoa assume</span><span data-lang="en">When a person takes over</span></span><h3><span data-lang="pt">O agente cuida da rotina. Gente cuida do que é gente.</span><span data-lang="en">The agent handles routine. People handle what needs a person.</span></h3><p><span data-lang="pt">Negociação, reclamação, dúvida fora do roteiro ou pedido do cliente para falar com alguém: a conversa passa para a sua equipe, com o histórico completo.</span><span data-lang="en">Negotiation, complaints, questions outside the script or a customer asking to speak to someone: the conversation moves to your team, with the full history.</span></p></div>
-    </div>
-  </div>
-</section>
+<section id="how"><div class="wrap split">
+<div class="head rv"><h2>We set it up with your team.</h2><p class="lead">You don't have to build anything alone. The people who know the work help design it.</p></div>
+<ol class="steps"><li class="rv"><h3>Diagnosis</h3><p>We talk to the people who do the work and map where time is lost.</p></li><li class="rv"><h3>Design</h3><p>We define what the agents take on first and what stays with people.</p></li><li class="rv"><h3>Rollout</h3><p>We set up and test with your team, using real day-to-day situations.</p></li><li class="rv"><h3>Follow-up</h3><p>Once it is live, we follow how it is used and adjust what is needed.</p></li></ol>
+</div></section>
 
-<!-- 4. IA NA PRÁTICA -->
-<section id="ia">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow"><b>04</b> · <span data-lang="pt">IA na prática</span><span data-lang="en">AI in practice</span></span>
-      <h2><span data-lang="pt">Uma ligação que termina com a reunião marcada.</span><span data-lang="en">A call that ends with the meeting booked.</span></h2>
-    </div>
-    <div class="ai rv" id="ai" data-step="1">
-      <div>
-        <span class="badge"><i></i><span data-lang="pt">Demonstração conceitual</span><span data-lang="en">Conceptual demonstration</span></span>
-        <h3><span data-lang="pt">O fluxo comercial que a CA.RO está desenvolvendo.</span><span data-lang="en">The sales flow CA.RO is developing.</span></h3>
-        <p class="lead"><span data-lang="pt">O cliente liga pelo WhatsApp e a assistente conversa por voz, em tempo real, até deixar o horário confirmado.</span><span data-lang="en">The customer calls through WhatsApp and the assistant talks by voice, in real time, until the time slot is confirmed.</span></p>
-        <ol class="list" id="aiList">
-          <li><b>1</b><span data-lang="pt">O cliente liga pelo WhatsApp</span><span data-lang="en">The customer calls on WhatsApp</span></li>
-          <li><b>2</b><span data-lang="pt">A assistente conversa por voz, em tempo real</span><span data-lang="en">The assistant talks by voice, in real time</span></li>
-          <li><b>3</b><span data-lang="pt">Consulta a agenda</span><span data-lang="en">Checks the calendar</span></li>
-          <li><b>4</b><span data-lang="pt">Confirma o horário</span><span data-lang="en">Confirms the time</span></li>
-          <li><b>5</b><span data-lang="pt">Envia o link da reunião no chat, antes de a ligação acabar</span><span data-lang="en">Sends the meeting link in the chat before the call ends</span></li>
-        </ol>
-        <p class="fine"><span data-lang="pt">Fluxo em desenvolvimento. Esta animação é uma ilustração: a integração ainda não foi validada e os dados mostrados são exemplos.</span><span data-lang="en">Flow under development. This animation is an illustration: the integration has not been validated yet and the data shown are examples.</span></p>
-      </div>
-      <div class="phone" aria-hidden="true">
-        <span class="mock"><span data-lang="pt">Exemplo</span><span data-lang="en">Example</span></span>
-        <div class="screen">
-          <div class="call">
-            <div class="who"><span data-lang="pt">Assistente CA.RO</span><span data-lang="en">CA.RO assistant</span></div>
-            <div class="sub"><span data-lang="pt">Chamada pelo WhatsApp</span><span data-lang="en">WhatsApp call</span></div>
-            <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="cap">
-              <span class="c1"><span data-lang="pt">Chamada recebida…</span><span data-lang="en">Incoming call…</span></span>
-              <span class="c2"><span data-lang="pt">“Olá! Posso ajudar você a marcar uma reunião?”</span><span data-lang="en">“Hi! Can I help you book a meeting?”</span></span>
-              <span class="c3"><span data-lang="pt">“Só um instante, vou ver a agenda.”</span><span data-lang="en">“One moment, I'll check the calendar.”</span></span>
-              <span class="c4"><span data-lang="pt">“Fechado: quinta-feira, às 15h.”</span><span data-lang="en">“Done: Thursday, 3 pm.”</span></span>
-              <span class="c5"><span data-lang="pt">“Acabei de enviar o link no chat.”</span><span data-lang="en">“I just sent the link in the chat.”</span></span>
-            </div>
-          </div>
-          <div class="agenda-l"><span data-lang="pt">Agenda</span><span data-lang="en">Calendar</span></div>
-          <div class="agenda"><span><span data-lang="pt">Qua 10h</span><span data-lang="en">Wed 10 am</span></span><span><span data-lang="pt">Qui 15h</span><span data-lang="en">Thu 3 pm</span></span><span><span data-lang="pt">Sex 9h</span><span data-lang="en">Fri 9 am</span></span></div>
-          <div class="chatbox">
-            <div class="bub b1"><span data-lang="pt">Horário confirmado: quinta-feira, às 15h.</span><span data-lang="en">Time confirmed: Thursday, 3 pm.</span></div>
-            <div class="bub b2"><span data-lang="pt">Link da reunião</span><span data-lang="en">Meeting link</span><br><span class="pill"><span data-lang="pt">Entrar na reunião</span><span data-lang="en">Join the meeting</span></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="work"><div class="wrap">
+<div class="head center rv"><h2>What we have built.</h2></div>
+<div class="show rv" role="group" aria-roledescription="carousel" aria-label="Projects by CA.RO"><ul class="ring"><li class="card wide"><a href="https://mundimercantil.com.br/" target="_blank" rel="noopener" aria-label="Open Mundi TKR"><img src="/bio/shots/mundi1.webp" width="1200" height="617" alt="Mundi TKR, project by CA.RO" draggable="false"></a></li><li class="card tall"><a href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener" aria-label="Open TodaVidaFutsal"><img src="/bio/shots/tf.webp" width="420" height="1300" alt="TodaVidaFutsal, project by CA.RO" draggable="false"></a></li><li class="card tall"><a href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener" aria-label="Open Camila Rocha"><img src="/bio/shots/cr.webp" width="372" height="818" alt="Camila Rocha, project by CA.RO" draggable="false"></a></li><li class="card wide"><a href="https://mariahzibetti.com.br/" target="_blank" rel="noopener" aria-label="Open MZ Clinic"><img src="/bio/shots/mz1.webp" width="1200" height="613" alt="MZ Clinic, project by CA.RO" draggable="false"></a></li><li class="card wide"><a href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener" aria-label="Open EGM Energia Solar"><img src="/bio/shots/egm1.webp" width="1200" height="553" alt="EGM Energia Solar, project by CA.RO" draggable="false"></a></li><li class="card wide"><a href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener" aria-label="Open Mona Modas"><img src="/bio/shots/mona1.webp" width="760" height="475" alt="Mona Modas, project by CA.RO" draggable="false"></a></li></ul>
+<div class="below"><button class="arrow" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><div class="caps"><div class="cap"><h3>Mundi TKR</h3><p>Website for the distributor of Kagiva, Topper and Rainha balls, with products, catalogs and distributor sign-up.</p><p class="go"><a href="https://mundimercantil.com.br/" target="_blank" rel="noopener">Visit website</a></p></div><div class="cap"><h3>TodaVidaFutsal</h3><p>Smart link page, media kit and lead dashboard for a channel with over 1.5 million followers.</p><p class="go"><a href="https://todavidafutsal.com.br/bio" target="_blank" rel="noopener">Open the page</a><a href="https://todavidafutsal.com.br/midiakit" target="_blank" rel="noopener">Media kit</a></p></div><div class="cap"><h3>Camila Rocha</h3><p>Link page and workshop website bringing together e-book, course, consulting and channel.</p><p class="go"><a href="https://geracaodoestilo.eusoucamilarocha.com.br/links" target="_blank" rel="noopener">Open the page</a><a href="https://novas-vestes.vercel.app/" target="_blank" rel="noopener">Novas Vestes</a></p></div><div class="cap"><h3>MZ Clinic</h3><p>Website, full management system and AI customer service for a trichology and aesthetic medicine clinic with two locations.</p><p class="go"><a href="https://mariahzibetti.com.br/" target="_blank" rel="noopener">Visit website</a></p></div><div class="cap"><h3>EGM Energia Solar</h3><p>Website for a solar energy company, built to bring in quote requests.</p><p class="go"><a href="https://www.egmenergiasolar.com.br/" target="_blank" rel="noopener">Visit website</a><a href="https://www.instagram.com/egm.energiasolar/" target="_blank" rel="noopener">Instagram</a></p></div><div class="cap"><h3>Mona Modas</h3><p>Website for a fashion store in business since 1974, with its history, collection and contact.</p><p class="go"><a href="https://www.instagram.com/mona.modasdourados/" target="_blank" rel="noopener">Instagram</a></p></div></div><button class="arrow" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+<dl class="facts rv"><div><dt>1,200+</dt><dd>companies served</dd></div><div><dt>15+</dt><dd>countries</dd></div><div><dt>Meta</dt><dd>technology provider</dd></div></dl>
+</div><div class="logos" role="group" aria-label="Clients"><ul><li><img src="/bio/assets/clients-mono/c12.png" width="162" height="64" alt="Mundi TKR" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c07.png" width="209" height="58" alt="Topper" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c01.png" width="196" height="90" alt="Kagiva" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c06.png" width="237" height="43" alt="Rainha" loading="lazy"></li><li>TodaVidaFutsal</li><li><img src="/bio/assets/clients-mono/c03.png" width="269" height="52" alt="Camila Rocha" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c02.png" width="203" height="84" alt="Novas Vestes" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c12.png" width="162" height="64" alt="" data-n="Mundi TKR" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c07.png" width="209" height="58" alt="" data-n="Topper" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c01.png" width="196" height="90" alt="" data-n="Kagiva" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c06.png" width="237" height="43" alt="" data-n="Rainha" loading="lazy"></li><li aria-hidden="true">TodaVidaFutsal</li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c03.png" width="269" height="52" alt="" data-n="Camila Rocha" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c02.png" width="203" height="84" alt="" data-n="Novas Vestes" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c12.png" width="162" height="64" alt="" data-n="Mundi TKR" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c07.png" width="209" height="58" alt="" data-n="Topper" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c01.png" width="196" height="90" alt="" data-n="Kagiva" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c06.png" width="237" height="43" alt="" data-n="Rainha" loading="lazy"></li><li aria-hidden="true">TodaVidaFutsal</li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c03.png" width="269" height="52" alt="" data-n="Camila Rocha" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c02.png" width="203" height="84" alt="" data-n="Novas Vestes" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c12.png" width="162" height="64" alt="" data-n="Mundi TKR" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c07.png" width="209" height="58" alt="" data-n="Topper" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c01.png" width="196" height="90" alt="" data-n="Kagiva" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c06.png" width="237" height="43" alt="" data-n="Rainha" loading="lazy"></li><li aria-hidden="true">TodaVidaFutsal</li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c03.png" width="269" height="52" alt="" data-n="Camila Rocha" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c02.png" width="203" height="84" alt="" data-n="Novas Vestes" loading="lazy"></li></ul><ul><li>Dra. Mariah Zibetti</li><li><img src="/bio/assets/clients-mono/c11.png" width="248" height="68" alt="Origin Chem" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c04.png" width="288" height="58" alt="Mona Modas" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c05.png" width="239" height="96" alt="SuperSol Energia Solar" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c10.png" width="231" height="95" alt="Geração do Estilo" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c08.png" width="303" height="76" alt="Giselly Ramos" loading="lazy"></li><li><img src="/bio/assets/clients-mono/c09.png" width="215" height="119" alt="Marlene Oliveira" loading="lazy"></li><li aria-hidden="true">Dra. Mariah Zibetti</li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c11.png" width="248" height="68" alt="" data-n="Origin Chem" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c04.png" width="288" height="58" alt="" data-n="Mona Modas" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c05.png" width="239" height="96" alt="" data-n="SuperSol Energia Solar" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c10.png" width="231" height="95" alt="" data-n="Geração do Estilo" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c08.png" width="303" height="76" alt="" data-n="Giselly Ramos" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c09.png" width="215" height="119" alt="" data-n="Marlene Oliveira" loading="lazy"></li><li aria-hidden="true">Dra. Mariah Zibetti</li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c11.png" width="248" height="68" alt="" data-n="Origin Chem" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c04.png" width="288" height="58" alt="" data-n="Mona Modas" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c05.png" width="239" height="96" alt="" data-n="SuperSol Energia Solar" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c10.png" width="231" height="95" alt="" data-n="Geração do Estilo" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c08.png" width="303" height="76" alt="" data-n="Giselly Ramos" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c09.png" width="215" height="119" alt="" data-n="Marlene Oliveira" loading="lazy"></li><li aria-hidden="true">Dra. Mariah Zibetti</li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c11.png" width="248" height="68" alt="" data-n="Origin Chem" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c04.png" width="288" height="58" alt="" data-n="Mona Modas" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c05.png" width="239" height="96" alt="" data-n="SuperSol Energia Solar" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c10.png" width="231" height="95" alt="" data-n="Geração do Estilo" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c08.png" width="303" height="76" alt="" data-n="Giselly Ramos" loading="lazy"></li><li aria-hidden="true"><img src="/bio/assets/clients-mono/c09.png" width="215" height="119" alt="" data-n="Marlene Oliveira" loading="lazy"></li></ul></div>
+<div class="wrap"></div></section>
 
-<!-- 5. PRODUTOS -->
-<section id="produtos">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow"><b>05</b> · <span data-lang="pt">Produtos da CA.RO</span><span data-lang="en">CA.RO products</span></span>
-      <h2><span data-lang="pt">O que a CA.RO construiu e opera como produto próprio.</span><span data-lang="en">What CA.RO built and runs as its own products.</span></h2>
-    </div>
-    <div class="prods">
-      <article class="prod rv">
-        <div><span class="tg"><span data-lang="pt">Produto próprio CA.RO</span><span data-lang="en">A CA.RO product</span></span><h3>CaroZap</h3></div>
-        <div>
-          <p class="d"><span data-lang="pt">Plataforma de atendimento via WhatsApp com inteligência artificial: CRM, agentes de IA e automação de conversas em um só lugar. Feita para empresas que precisam responder em escala sem perder o tom humano.</span><span data-lang="en">AI-powered WhatsApp support platform: CRM, AI agents and conversation automation in one place. Built for companies that need to respond at scale without losing a human tone.</span></p>
-          <ul><li><span data-lang="pt">Múltiplos números e canais por empresa</span><span data-lang="en">Multiple numbers and channels per company</span></li><li><span data-lang="pt">Agentes de IA configuráveis por tom de voz</span><span data-lang="en">AI agents configurable by tone of voice</span></li><li><span data-lang="pt">Painel de gestão de conversas e leads</span><span data-lang="en">Conversation and lead management panel</span></li></ul>
-          <div class="btns"><a class="btn dark sm" href="https://wa.me/5511942302344?text=Quero%20saber%20mais%20sobre%20o%20CaroZap" target="_blank" rel="noopener noreferrer"><span data-lang="pt">Conversar sobre o CaroZap</span><span data-lang="en">Talk about CaroZap</span></a></div>
-        </div>
-      </article>
-      <article class="prod rv">
-        <div><span class="tg"><span data-lang="pt">Produto próprio CA.RO</span><span data-lang="en">A CA.RO product</span></span><h3>Caro Clinic OS</h3></div>
-        <div>
-          <p class="d"><span data-lang="pt">Sistema de gestão para clínicas de estética e tricologia: agenda, prontuário, financeiro e relacionamento com a paciente em uma única plataforma. Para clínicas que precisam de organização sem perder o cuidado no atendimento.</span><span data-lang="en">Management system for aesthetics and trichology clinics: scheduling, patient records, finance and patient relationship in a single platform. For clinics that need organization without losing the care in patient service.</span></p>
-          <ul><li><span data-lang="pt">Agenda e prontuário integrados</span><span data-lang="en">Integrated scheduling and patient records</span></li><li><span data-lang="pt">Gestão financeira da clínica</span><span data-lang="en">Clinic financial management</span></li><li><span data-lang="pt">Relacionamento e follow-up de pacientes</span><span data-lang="en">Patient relationship and follow-up</span></li></ul>
-          <div class="btns"><a class="btn dark sm" href="https://wa.me/5511942302344?text=Quero%20saber%20mais%20sobre%20o%20Caro%20Clinic%20OS" target="_blank" rel="noopener noreferrer"><span data-lang="pt">Conversar sobre o Caro Clinic OS</span><span data-lang="en">Talk about Caro Clinic OS</span></a></div>
-        </div>
-      </article>
-      <article class="prod rv">
-        <div><span class="tg"><span data-lang="pt">Produto próprio CA.RO</span><span data-lang="en">A CA.RO product</span></span><h3>PRONTIA</h3></div>
-        <div>
-          <p class="d"><span data-lang="pt">Consultora de estilo por inteligência artificial, direto no WhatsApp, com o método de consultoria de imagem da Camila Rocha. A cliente conta a ocasião e o que já tem no guarda-roupa, e a IA monta a combinação com peças reais, sem inventar looks do zero.</span><span data-lang="en">AI-powered style consultant, right on WhatsApp, using Camila Rocha's image consulting method. The client shares the occasion and what she already has in her wardrobe, and the AI puts together the outfit with real pieces, never inventing looks from scratch.</span></p>
-          <ul><li><span data-lang="pt">Consultoria de estilo 24/7 no WhatsApp</span><span data-lang="en">24/7 style consulting on WhatsApp</span></li><li><span data-lang="pt">Baseado no método real da Camila Rocha</span><span data-lang="en">Based on Camila Rocha's real method</span></li><li><span data-lang="pt">Guarda-roupa da cliente cadastrado por foto</span><span data-lang="en">Client's wardrobe registered by photo</span></li></ul>
-          <div class="btns"><a class="btn dark sm" href="https://www.prontia.ia.br" target="_blank" rel="noopener">prontia.ia.br<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 6. CONTATO -->
-<section id="contato" class="contact">
-  <div class="wrap">
-    <span class="eyebrow rv"><b>06</b> · <span data-lang="pt">Contato</span><span data-lang="en">Contact</span></span>
-    <h2 class="rv" style="--d:.08s"><span data-lang="pt">Qual processo mais toma tempo da sua equipe hoje?</span><span data-lang="en">Which process takes up the most of your team's time today?</span></h2>
-    <p class="lead rv" style="--d:.16s"><span data-lang="pt">Conte para a gente. Começamos a conversa pelo WhatsApp.</span><span data-lang="en">Tell us. We start the conversation on WhatsApp.</span></p>
-    <a class="btn dark rv" style="--d:.24s" href="https://wa.me/5511942302344" target="_blank" rel="noopener noreferrer"><span data-lang="pt">Conversar com a CA.RO</span><span data-lang="en">Talk to CA.RO</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-  </div>
-</section>
+<section id="contact"><div class="wrap"><div class="end rv">
+<h2>Which task takes up most of your team's time?</h2><p class="lead">Tell us and we will show you how an agent would handle it.</p>
+<div class="row mid"><a class="btn gold" href="https://wa.me/5511942302344?text=Hi%20CA.RO%21%20I%20came%20from%20your%20website%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk on WhatsApp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><button class="btn ghost" type="button" data-ask="">Ask the CA.RO agent</button></div>
+</div></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 CA.RO Tech Group</span>
-    <span><a href="https://wa.me/5511942302344" target="_blank" rel="noopener noreferrer">+55 11 94230-2344</a> · <a href="/bio/">Bio</a></span>
-  </div>
-</footer>
-
+<footer><div class="wrap"><span class="logo"><svg class="mark" viewBox="-14 0 1442 366" role="img" aria-label="CA.RO"><g fill="none" stroke="currentColor" stroke-width="27"><path d="M293 61A150 167 0 1 0 293 303"/><path stroke-linejoin="round" d="M342 356 480 16 618 356"/><path d="M806 356V88M798 16h130a90 90 0 0 1 0 180l-78 2 164 158M1245 15a168 167 0 1 1-.1 0Z"/></g><circle cx="712" cy="326" r="34" fill="#f0b63a"/></svg></span><nav aria-label="Footer"><a href="https://bot.caroimage.com/" target="_blank" rel="noopener">CA.RO BOT</a><a href="https://www.instagram.com/carotechgroup/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5511942302344" target="_blank" rel="noopener">+55 11 94230-2344</a></nav><small>© 2026 CA.RO Tech Group</small></div></footer>
 <script>
-/* idioma */
-function applyLang(lang){
-  document.documentElement.classList.toggle('lang-en', lang==='en');
-  document.documentElement.lang = lang==='en' ? 'en' : 'pt-BR';
-  document.querySelectorAll('#lang-toggle .lt-opt').forEach(function(el){el.classList.toggle('active', el.getAttribute('data-lt')===lang)});
-  try{localStorage.setItem('caro_lang',lang)}catch(e){}
-}
-function toggleLang(){applyLang(document.documentElement.classList.contains('lang-en')?'pt':'en')}
-(function(){var s='pt';try{s=localStorage.getItem('caro_lang')||'pt'}catch(e){}applyLang(s)})();
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-/* aparecer ao rolar */
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(e){io.observe(e)});
-})();
-
-/* demonstração conceitual: passos em ciclo, só enquanto visível */
-(function(){
-  var ai=document.getElementById('ai'); if(!ai) return;
-  var items=document.querySelectorAll('#aiList li'), step=1, timer=null;
-  function show(n){
-    ai.setAttribute('data-step',n);
-    items.forEach(function(li,i){li.classList.toggle('on',i===n-1);li.classList.toggle('done',i<n-1)});
+  var shown = all('.rv');
+  if (calm || !('IntersectionObserver' in window)) shown.forEach(function (e) { e.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+    shown.forEach(function (e) { io.observe(e); });
   }
-  function tick(){step=step>=5?1:step+1;show(step);timer=setTimeout(tick,step===5?4200:2300)}
-  function start(){if(timer)return;show(step);timer=setTimeout(tick,2300)}
-  function stop(){clearTimeout(timer);timer=null}
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(5);return}
-  show(1);
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.35}).observe(ai)}else{start()}
-})();
 
-/* linha do "como trabalhamos" */
-(function(){var s=document.getElementById('steps');if(!s)return;
-  if(!('IntersectionObserver' in window)){s.classList.add('in');return}
-  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.3}).observe(s)})();
-
-/* mouse dourado com rastro (só em computador) */
-(function(){
-  var cur=document.getElementById('cur');
-  if(!cur||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('cursor-on');
-  var x=0,y=0,tx=0,ty=0,last=0,n=0,lx=0,ly=0,seen=false;
-  function spark(px,py,dx,dy){
-    if(n>60)return;n++;
-    var s=document.createElement('span'),sz=8+Math.random()*9;
-    s.className='spark';s.style.left=px+(Math.random()-.5)*8+'px';s.style.top=py+(Math.random()-.5)*8+'px';
-    s.style.width=s.style.height=sz+'px';
-    s.style.setProperty('--sx',(-dx*.28+(Math.random()-.5)*30).toFixed(1)+'px');
-    s.style.setProperty('--sy',(-dy*.28+(Math.random()-.5)*30).toFixed(1)+'px');
-    document.body.appendChild(s);setTimeout(function(){s.remove();n--},760);
+  var tabs = all('[role=tab]');
+  function open(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
   }
-  document.addEventListener('mousemove',function(e){
-    tx=e.clientX;ty=e.clientY;
-    if(!seen){seen=true;x=tx;y=ty;lx=tx;ly=ty;cur.style.opacity=1}
-    var now=performance.now(),d=Math.hypot(tx-lx,ty-ly);
-    if(now-last>34&&d>9){spark(tx,ty,tx-lx,ty-ly);last=now;lx=tx;ly=ty}
-    document.documentElement.classList.toggle('cur-expand',!!e.target.closest('a,button'));
-  },{passive:true});
-  document.addEventListener('mouseleave',function(){cur.style.opacity=0;seen=false});
-  (function loop(){x+=(tx-x)*.35;y+=(ty-y)*.35;cur.style.left=x+'px';cur.style.top=y+'px';requestAnimationFrame(loop)})();
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { open(t); });
+    t.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      var next = tabs[(i + step + tabs.length) % tabs.length];
+      open(next); next.focus();
+    });
+  });
+
+  /* 3D project carousel */
+  var ring = document.querySelector('.ring'), show = document.querySelector('.show');
+  var cards = all('.card'), caps = all('.cap'), at = 0, spot = [], timer = 0, seen = false, held = false, count = cards.length;
+  function place(card, d) {
+    var far = Math.abs(d), side = d < 0 ? -1 : 1;
+    card.style.transform = 'translateX(' + side * [0, 82, 138, 170][far] + '%) translateZ(' + [0, -90, -210, -320][far] + 'px) rotateY(' + -side * [0, 48, 58, 62][far] + 'deg)';
+    card.style.opacity = far > 2 ? 0 : 1;
+    card.style.setProperty('--fade', [0, 0.28, 0.56, 0.8][far]);
+    card.style.zIndex = 10 - far;
+    card.style.pointerEvents = far > 2 ? 'none' : 'auto';
+  }
+  function turn(to) {
+    at = (to + count) % count;
+    cards.forEach(function (card, i) {
+      var d = (i - at + count) % count;
+      if (d > count / 2) d -= count;
+      var was = spot[i];
+      if (was !== undefined && Math.abs(d - was) > 2) {
+        if (Math.abs(d) === count / 2) d = was < 0 ? -count / 2 : count / 2;
+        else { card.style.transition = 'none'; place(card, d < 0 ? -3 : 3); card.offsetWidth; card.style.transition = ''; }
+      }
+      spot[i] = d;
+      place(card, d);
+      if (d) card.setAttribute('aria-hidden', 'true');
+      else card.removeAttribute('aria-hidden');
+      card.firstElementChild.tabIndex = d ? -1 : 0;
+      caps[i].classList.toggle('on', d === 0);
+    });
+    next();
+  }
+  function next() {
+    clearTimeout(timer);
+    if (!calm && seen && !held) timer = setTimeout(function () { turn(at + 1); }, 2800);
+  }
+  function hold(on) { held = on; next(); }
+  all('[data-step]').forEach(function (b) { b.addEventListener('click', function () { turn(at + Number(b.getAttribute('data-step'))); }); });
+  var down = null, dragged = false;
+  ring.addEventListener('pointerdown', function (e) { down = e.clientX; dragged = false; });
+  addEventListener('pointerup', function (e) {
+    if (down === null) return;
+    var move = e.clientX - down; down = null;
+    if (Math.abs(move) > 36) { dragged = true; turn(at + (move < 0 ? 1 : -1)); }
+  });
+  addEventListener('pointercancel', function () { down = null; });
+  ring.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  cards.forEach(function (card, i) {
+    card.addEventListener('click', function (e) { if (dragged || i !== at) { e.preventDefault(); if (!dragged) turn(i); } });
+  });
+  show.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true); });
+  show.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(false); });
+  show.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold(true); });
+  show.addEventListener('focusout', function () { hold(false); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; next(); }, { threshold: 0.3 }).observe(show);
+  else seen = true;
+  turn(0);
+
+  /* visits that arrive through /bio keep being counted in the CA.RO panel, as before */
+  var PANEL = 'https://caro-painel.vercel.app', from = null, off = !/(^|\.)caroimage\.com$/.test(location.hostname), visitor = '';
+  var params = new URLSearchParams(location.search);
+  try {
+    from = JSON.parse(sessionStorage.getItem('caro_bio') || 'null');
+    if (params.has('naocontar')) localStorage.setItem('caro_notrack', '1');
+    if (params.has('contar')) localStorage.removeItem('caro_notrack');
+    if (localStorage.getItem('caro_notrack') === '1') off = true;
+    visitor = localStorage.getItem('caro_vid') || '';
+    if (!visitor) { visitor = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('caro_vid', visitor); }
+  } catch (e) {}
+  function track(type, target) {
+    if (off || !from) return;
+    var body = JSON.stringify({ page: 'bio', type: type, target: target || '', visitor: visitor, source: from.source, campaign: from.campaign, device: /mobi|android|iphone|ipad/i.test(navigator.userAgent) ? 'mobile' : 'desktop' });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(PANEL + '/api/track', new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+    fetch(PANEL + '/api/track', { method: 'POST', body: body, mode: 'no-cors', keepalive: true }).catch(function () {});
+  }
+  window.caroTrack = track;
+  track('view');
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a, button');
+    if (!el) return;
+    track('click', (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60));
+    if (el.hasAttribute('data-ask')) {
+      if (window.CaroAgente) window.CaroAgente.abrir(el.getAttribute('data-ask') || undefined);
+      else location.href = 'https://wa.me/5511942302344';
+    }
+  }, true);
 })();
 </script>
-<script src="/agente/agente-caro.js?v=8" data-tema="claro" data-origem="Chat Site" data-entra-em="3200" data-base="88px" defer></script>
+<script src="/agente/agente-caro.js?v=9" data-tema="claro" data-origem="Chat Site" data-entra-em="86400000" defer></script>
 </body>
 </html>
