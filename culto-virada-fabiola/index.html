@@ -49,6 +49,7 @@ section>p{margin:0 0 22px;color:var(--soft);max-width:54ch}
 .song:hover{padding-left:10px}
 .song>span:first-child{flex:1}.song>span:last-child{flex:none;color:var(--gold);font-weight:600}
 .song b{display:block;font:600 24px/1.2 var(--se)}.song small{font-size:15px;color:var(--soft)}
+.song i{display:block;font:600 15px/1.3 Figtree,system-ui,sans-serif;color:var(--gold);margin-bottom:4px}
 .song.pot{background:var(--g);border:0;border-radius:18px;padding:22px 20px;margin:16px 0}
 .song:disabled{cursor:default;padding-left:0}.song:disabled>span:last-child{color:var(--soft);font-weight:400}
 #programacao{background:var(--g);position:relative;overflow:hidden}
@@ -170,7 +171,7 @@ ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}ol::before{left:0;r
 <div class="cred"><a href="https://www.instagram.com/carotechgroup" target="_blank" rel="noopener" aria-label="Instagram da CA.RO Tech Group"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></span></a><a href="https://caroimage.com/" target="_blank" rel="noopener" aria-label="Site da CA.RO Tech Group"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.4 5 12.600 0 18M12 3c-5 5.400-5 12.600 0 18"/></svg></span></a><p>Desenvolvido por CA.RO TECH GROUP<br>Provedora de tecnologia<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>Meta</p></div></dialog>
 
 <script>
-/* LOUVORES, na ordem em que serão cantados. Com letra vazia, o item abre o link.
+/* LOUVORES, na ordem em que serão cantados. nota: aviso pequeno; reserva: só se der tempo. Com letra vazia, o item abre o link.
    Pot-pourri: {titulo, partes:[{titulo, letra}]} abre tudo em uma tela só. */
 const SONGS=[
 {titulo:'Te Agradeço',artista:'Diante do Trono',letra:`
@@ -302,7 +303,38 @@ Mais forte que tudo é
 Poderoso esse nome é
 O nome de Jesus
 `}]},
-{titulo:'A Bênção',artista:'Gabriel Guedes e Nívea Soares',letra:`
+{titulo:'Me Ama',artista:'Diante do Trono',nota:'Depois da palavra do Adrian',letra:`
+Tem ciúmes de mim
+O seu amor é como um furacão
+E eu me rendo ao vento de sua misericórdia
+Então, de repente, não vejo mais minhas aflições
+Eu só vejo a glória
+E percebo quão maravilhoso ele é
+E o tanto que ele me quer
+
+Oh, ele me amou
+Oh, ele me ama
+Ele me amou
+
+Me ama, ele me ama
+Ele me ama, ele me ama
+Me ama, ele me ama
+Ele me ama, ele me ama
+
+Somos sua herança, ele é o nosso galardão
+O seu olhar de graça nos atrai à redenção
+Se a graça é um oceano, estamos afogando
+O céu se une à terra como um beijo apaixonado
+Meu coração dispara em meu peito acelerado
+Não tenho tempo pra perder com ressentimentos
+Quando penso que ele
+
+Me ama, ele me ama
+Ele me ama, ele me ama
+Me ama, ele me ama
+Ele me ama, ele me ama
+`},
+{titulo:'A Bênção',artista:'Gabriel Guedes e Nívea Soares',nota:'Louvor reserva',reserva:true,letra:`
 Que o Senhor te abençoe
 E faça brilhar seu rosto em ti
 Que conceda Sua graça
@@ -468,7 +500,7 @@ tick();setInterval(tick,250);
 
 /* ---------- lista e leitura ---------- */
 const tem=s=>s.partes?true:!!s.letra.trim();
-SONGS.forEach((s,i)=>{const fora=!tem(s)&&s.link,b=el(fora?'a':'button',null,'song'+(s.partes?' pot':'')),t=el('span');t.append(el('b',s.titulo),el('small',s.partes?s.partes.map(p=>p.titulo).join(', '):s.artista||''));b.append(t,el('span',tem(s)?'Abrir':fora?'Ver no Letras':'Letra em breve'));if(fora){b.href=s.link;b.target='_blank';b.rel='noopener'}else{b.disabled=!tem(s);b.onclick=()=>open(i)}$('list').append(b)});
+SONGS.forEach((s,i)=>{const fora=!tem(s)&&s.link,b=el(fora?'a':'button',null,'song'+(s.partes?' pot':'')),t=el('span');if(s.nota)t.append(el('i',s.nota));t.append(el('b',s.titulo),el('small',s.partes?s.partes.map(p=>p.titulo).join(', '):s.artista||''));b.append(t,el('span',tem(s)?'Abrir':fora?'Ver no Letras':'Letra em breve'));if(fora){b.href=s.link;b.target='_blank';b.rel='noopener'}else{b.disabled=!tem(s);b.onclick=()=>open(i)}$('list').append(b)});
 let cur=-1,pt=0,trava=0,fs=26,wl;try{fs=+localStorage.getItem('culto-fs2')||26}catch{}
 const MIN=18,MAX=34,font=n=>{fs=Math.min(MAX,Math.max(MIN,n));$('read').style.setProperty('--fs',fs+'px');$('less').disabled=fs<=MIN;$('more').disabled=fs>=MAX;try{localStorage.setItem('culto-fs2',fs)}catch{}};font(fs);
 const viz=(i,d)=>{for(let k=i+d;SONGS[k];k+=d)if(tem(SONGS[k]))return k;return -1},pg=$('page'),partes=()=>[...pg.querySelectorAll('section')];
@@ -491,9 +523,9 @@ pg.addEventListener('touchstart',()=>{dedo=true;ida=null},{passive:true});for(co
 addEventListener('resize',()=>{if($('read').open)prog()});
 const ir=k=>{ida={y:k?partes()[k].offsetTop:0,ate:performance.now()+3000};pt=k;trava=performance.now()+900;pg.scrollTo({top:k?partes()[k].offsetTop:0,behavior:calm?'auto':'smooth'});marca()};
 const anda=d=>{const k=pt+d;if(partes()[k])return ir(k);const i=viz(cur,d);if(i>=0)open(i,d<0)};
-const open=(i,ult)=>{espera=0;segura(2500);dedo=false;ida=null;cur=i;pt=0;const s=SONGS[i],d=el('div');d.append(el('h2',s.titulo),el('p',s.partes?'Tudo em sequência: é só ir rolando.':s.artista||'','by'));
+const open=(i,ult)=>{espera=0;segura(2500);dedo=false;ida=null;cur=i;pt=0;const s=SONGS[i],d=el('div');d.append(el('h2',s.titulo),el('p',s.partes?'Tudo em sequência: é só ir rolando.':[s.artista,s.nota].filter(Boolean).join(' · '),'by'));
  for(const p of s.partes||[s]){const c=el('section');if(s.partes)c.append(el('h3',p.titulo));for(const v of p.letra.trim().split(/\n\s*\n/))c.append(el('p',v,'v'));d.append(c)}
- const n=viz(i,1),f=el('button',null,'fim');f.append(el('small',n<0?'Fim dos louvores':'Próximo louvor'),n<0?'Voltar para a página':SONGS[n].titulo);f.onclick=()=>n<0?$('read').close():open(n);
+ const n=viz(i,1),f=el('button',null,'fim');f.append(el('small',n<0?'Fim dos louvores':SONGS[n].nota||'Próximo louvor'),n<0?'Voltar para a página':SONGS[n].titulo);f.onclick=()=>n<0?$('read').close():open(n);
  $('jump').replaceChildren(...(s.partes||[]).map((p,k)=>{const b=el('button',p.titulo);b.onclick=()=>ir(k);return b}));$('jump').hidden=!s.partes;
  pg.replaceChildren(d,f);if(!$('read').open){$('read').showModal();document.documentElement.classList.add('lendo');try{history.pushState({letra:1},'')}catch{}}
  pg.focus({preventScroll:true});trava=0;pg.scrollTop=0;if(ult&&s.partes){pt=s.partes.length-1;trava=performance.now()+300;pg.scrollTop=partes()[pt].offsetTop}marca();prog();
@@ -511,13 +543,15 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.
 
 /* ---------- respostas da CA.RO ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const all=SONGS.flatMap(s=>(s.partes||[s]).map(p=>({t:p.titulo,pot:!!s.partes,ok:!!p.letra.trim()}))),pot=SONGS.find(s=>s.partes),ord=SONGS.map(s=>s.titulo).join('\n');
+const all=SONGS.flatMap(s=>(s.partes||[s]).map(p=>({t:p.titulo,pot:!!s.partes,ok:!!p.letra.trim()}))),pot=SONGS.find(s=>s.partes),ord=SONGS.map(s=>s.titulo+(s.nota?` (${s.nota.toLowerCase().replace('adrian','Adrian')})`:'')).join('\n'),derradeira=SONGS.filter(s=>!s.reserva).at(-1),res=SONGS.find(s=>s.reserva);
 const QA=[
 [/rolar|rolagem|sozinh/,'Abra a letra e toque em “Rolar”, embaixo: ela desce sozinha. Dá para pausar e mudar a velocidade.'],
 [/pot|medley|popurri/,()=>`O pot-pourri é um medley, tudo em uma tela só, nesta sequência:\n${pot.partes.map(p=>p.titulo).join('\n')}`],
 [/(primeir|abre|comeca).*(louvor|musica)|(louvor|musica).*primeir/,()=>`O primeiro louvor é “${SONGS[0].titulo}” (${SONGS[0].artista}).`],
-[/(ultim|fecha|final).*(louvor|musica)|(louvor|musica).*(ultim|final)/,()=>`A última música é “${SONGS.at(-1).titulo}” (${SONGS.at(-1).artista}).`],
+[/(ultim|fecha|final).*(louvor|musica)|(louvor|musica).*(ultim|final)/,()=>`A última música é “${derradeira.titulo}”, depois da palavra do Adrian. “${res.titulo}” fica de reserva.`],
 [/quem.*(louv|cant|toca)|rony|roni/,'O louvor é com Rony.'],
+[/reserva/,()=>`“${res.titulo}” está de reserva, no fim da lista.`],
+[/(depois|apos).*(palavra|adrian|pregacao)/,()=>`Depois da palavra do Adrian vamos cantar “${derradeira.titulo}”.`],
 [/quem.*(preg|palavra|fala)|palavra principal|pregacao|adrian/,'A palavra principal é com Adrian.'],
 [/testemunho|participa|compartilh|falar|familia/,'Cada família vai compartilhar a gratidão por 2026 e as expectativas para 2027. E quem quiser trazer uma palavra, um testemunho, um louvor ou algo especial, fique à vontade.'],
 [/fogo|brinde|condominio|23/,'Às 23h30 seguimos para a área central do condomínio, para a queima de fogos e o brinde.'],
