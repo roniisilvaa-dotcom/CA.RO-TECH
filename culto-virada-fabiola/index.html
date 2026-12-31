@@ -104,6 +104,11 @@ h3+.v{margin-top:20px}
 #jump button{flex:none;padding:0 16px;border-radius:99px;background:#ffffff1f;font-size:16px}#jump button[aria-current]{background:var(--gold);color:#201503;font-weight:700}
 .fim{display:block;width:100%;max-width:760px;margin:8px auto 0;padding:16px 20px;border-radius:16px;background:var(--red);color:#fff;font:600 22px/1.25 var(--se)}.fim small{display:block;font:400 16px/1.4 Figtree,system-ui,sans-serif}
 #next{background:var(--gold);color:#201503;font-weight:700}
+/* rolagem automática da letra */
+#auto{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #ecd09a99;color:var(--gold)}#auto.on{background:#ecd09a2e}
+#vel{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 0;background:var(--g);color:var(--ink);font-size:16px}#vel[hidden]{display:none}#vel span{min-width:118px;text-align:center}
+#vel button{width:48px;min-height:44px;padding:0;border-radius:99px;background:#ffffff1f;font-size:22px;font-weight:600}#vel button:disabled{opacity:.35;cursor:default}
+@media(max-width:374px){.bar button{padding:0 11px}#auto{gap:6px}}
 /* Caro Bot: botão pequeno; a conversa sobe de baixo, como em caroimage.com */
 #bot{position:fixed;right:12px;bottom:12px;z-index:7;width:72px;height:72px;padding:0;border-radius:50%;background:radial-gradient(#3b3a40,#121114);border:2px solid var(--gold);overflow:hidden;box-shadow:0 8px 22px #000a}
 #bot svg,#cara svg{width:100%;height:100%;display:block}
@@ -157,7 +162,8 @@ ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}ol::before{left:0;r
 <div class="bar"><button id="shut">Voltar</button><span class="sp"></span><button id="less" aria-label="Diminuir a letra">A−</button><button id="more" aria-label="Aumentar a letra">A+</button></div>
 <div id="jump" role="group" aria-label="Músicas do pot-pourri"></div>
 <div id="pg"><div></div></div><div id="page" tabindex="0"></div>
-<div class="bar"><button id="prev">Anterior</button><span class="sp"></span><button id="next">Próximo</button></div>
+<div id="vel" role="group" aria-label="Velocidade da rolagem" hidden><button id="lento" aria-label="Mais devagar">−</button><span id="vt" aria-live="polite"></span><button id="veloz" aria-label="Mais rápido">+</button></div>
+<div class="bar"><button id="prev">Anterior</button><span class="sp"></span><button id="auto"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path/></svg><span></span></button><span class="sp"></span><button id="next">Próximo</button></div>
 </dialog>
 <button id="bot" aria-label="Conversar com o Caro Bot"></button>
 <dialog id="chat" aria-label="Caro Bot"><div class="topo"><div id="cara"></div><b>Caro Bot</b><button id="xis" aria-label="Fechar a conversa"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div id="log" aria-live="polite"><div id="ask"></div></div><form id="f"><input id="q" aria-label="Sua dúvida" placeholder="Escreva sua dúvida" autocomplete="off" enterkeyhint="send"><button aria-label="Enviar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form>
@@ -468,11 +474,24 @@ const MIN=18,MAX=34,font=n=>{fs=Math.min(MAX,Math.max(MIN,n));$('read').style.se
 const viz=(i,d)=>{for(let k=i+d;SONGS[k];k+=d)if(tem(SONGS[k]))return k;return -1},pg=$('page'),partes=()=>[...pg.querySelectorAll('section')];
 const marca=()=>{const n=partes().length;$('prev').disabled=pt<1&&viz(cur,-1)<0;$('next').disabled=pt>=n-1&&viz(cur,1)<0;
  [...$('jump').children].forEach((b,k)=>{if(k===pt){if(!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');$('jump').scrollTo({left:b.offsetLeft-$('jump').offsetLeft-40,behavior:calm?'auto':'smooth'})}}else b.removeAttribute('aria-current')})};
-const prog=()=>{const m=pg.scrollHeight-pg.clientHeight;$('pg').firstChild.style.transform=`scaleX(${m>0?Math.min(1,Math.max(0,pg.scrollTop/m)):1})`;
+const prog=()=>{const m=pg.scrollHeight-pg.clientHeight;$('auto').disabled=m<4;$('pg').firstChild.style.transform=`scaleX(${m>0?Math.min(1,Math.max(0,pg.scrollTop/m)):1})`;
  if(performance.now()>trava){const S=partes();let k=0;S.forEach((c,x)=>{if(c.offsetTop<=pg.scrollTop+90)k=x});if(m>0&&pg.scrollTop>=m-2)k=S.length-1;if(k!==pt){pt=k;marca()}}};pg.onscroll=prog;
-const ir=k=>{pt=k;trava=performance.now()+900;pg.scrollTo({top:k?partes()[k].offsetTop:0,behavior:calm?'auto':'smooth'});marca()};
+/* rolagem automática: a pessoa pode arrastar a qualquer hora, e a letra segue de onde parou */
+const PASSO=[.16,.24,.34,.46,.62,.85];let rola=false,dedo=false,ida=null,espera=0,ypos=0,ant=0,vel=3;try{vel=+localStorage.getItem('culto-vel')||3}catch{}
+const segura=ms=>{espera=Math.max(espera,performance.now()+ms)};
+const passo=t=>{if(!rola)return;requestAnimationFrame(passo);const dt=Math.min(1000,Math.max(0,t-ant))/1000,y=pg.scrollTop,m=pg.scrollHeight-pg.clientHeight;ant=t;
+ if(ida){ypos=y;if(Math.abs(y-Math.min(m,ida.y))<2||t>ida.ate){ida=null;segura(700)}return}
+ if(Math.abs(y-ypos)>2){ypos=y;segura(350);return}if(dedo||performance.now()<espera){ypos=y;return}
+ if(y>=m-1)return rolar(false);ypos=Math.min(m,ypos+PASSO[vel-1]*fs*1.42*dt);pg.scrollTop=ypos};
+const rolar=q=>{const ja=rola;rola=q;const b=$('auto');b.classList.toggle('on',q);b.querySelector('path').setAttribute('d',q?'M3 2h3.6v12H3zM9.4 2H13v12H9.4z':'M3.5 1.6v12.8L14 8z');b.lastChild.textContent=q?'Pausar':'Rolar';b.setAttribute('aria-label',q?'Pausar a rolagem automática':'Rolar a letra sozinha');$('vel').hidden=!q;
+ if(q&&!ja){ida=null;if(pg.scrollTop>=pg.scrollHeight-pg.clientHeight-2){pg.scrollTop=0;segura(1500)}ypos=pg.scrollTop;ant=performance.now();requestAnimationFrame(passo)}};
+const ritmo=n=>{vel=Math.min(PASSO.length,Math.max(1,n));$('vt').textContent='Velocidade '+vel;$('lento').disabled=vel<=1;$('veloz').disabled=vel>=PASSO.length;try{localStorage.setItem('culto-vel',vel)}catch{}};ritmo(vel);rolar(false);
+$('auto').onclick=()=>rolar(!rola);$('lento').onclick=()=>ritmo(vel-1);$('veloz').onclick=()=>ritmo(vel+1);
+pg.addEventListener('touchstart',()=>{dedo=true;ida=null},{passive:true});for(const f of['touchend','touchcancel'])pg.addEventListener(f,e=>{dedo=e.touches.length>0;segura(400)},{passive:true});
+addEventListener('resize',()=>{if($('read').open)prog()});
+const ir=k=>{ida={y:k?partes()[k].offsetTop:0,ate:performance.now()+3000};pt=k;trava=performance.now()+900;pg.scrollTo({top:k?partes()[k].offsetTop:0,behavior:calm?'auto':'smooth'});marca()};
 const anda=d=>{const k=pt+d;if(partes()[k])return ir(k);const i=viz(cur,d);if(i>=0)open(i,d<0)};
-const open=(i,ult)=>{cur=i;pt=0;const s=SONGS[i],d=el('div');d.append(el('h2',s.titulo),el('p',s.partes?'Tudo em sequência: é só ir rolando.':s.artista||'','by'));
+const open=(i,ult)=>{espera=0;segura(2500);dedo=false;ida=null;cur=i;pt=0;const s=SONGS[i],d=el('div');d.append(el('h2',s.titulo),el('p',s.partes?'Tudo em sequência: é só ir rolando.':s.artista||'','by'));
  for(const p of s.partes||[s]){const c=el('section');if(s.partes)c.append(el('h3',p.titulo));for(const v of p.letra.trim().split(/\n\s*\n/))c.append(el('p',v,'v'));d.append(c)}
  const n=viz(i,1),f=el('button',null,'fim');f.append(el('small',n<0?'Fim dos louvores':'Próximo louvor'),n<0?'Voltar para a página':SONGS[n].titulo);f.onclick=()=>n<0?$('read').close():open(n);
  $('jump').replaceChildren(...(s.partes||[]).map((p,k)=>{const b=el('button',p.titulo);b.onclick=()=>ir(k);return b}));$('jump').hidden=!s.partes;
@@ -480,9 +499,9 @@ const open=(i,ult)=>{cur=i;pt=0;const s=SONGS[i],d=el('div');d.append(el('h2',s.
  pg.focus({preventScroll:true});trava=0;pg.scrollTop=0;if(ult&&s.partes){pt=s.partes.length-1;trava=performance.now()+300;pg.scrollTop=partes()[pt].offsetTop}marca();prog();
  navigator.wakeLock?.request('screen').then(w=>{wl?.release();wl=w}).catch(()=>{})};
 $('prev').onclick=()=>anda(-1);$('next').onclick=()=>anda(1);
-$('shut').onclick=()=>$('read').close();$('read').onclose=()=>{cur=-1;document.documentElement.classList.remove('lendo');wl?.release();wl=null;try{if(history.state?.letra)history.back()}catch{}};
+$('shut').onclick=()=>$('read').close();$('read').onclose=()=>{rolar(false);cur=-1;document.documentElement.classList.remove('lendo');wl?.release();wl=null;try{if(history.state?.letra)history.back()}catch{}};
 addEventListener('popstate',()=>{if($('read').open)$('read').close()});
-$('less').onclick=()=>font(fs-4);$('more').onclick=()=>font(fs+4);
+$('less').onclick=()=>{font(fs-4);prog()};$('more').onclick=()=>{font(fs+4);prog()};
 /* deslizar para o lado troca de música */
 let tx=0,ty=0;pg.addEventListener('touchstart',e=>{const t=e.touches[0];tx=e.touches.length>1||t.clientX<28||t.clientX>innerWidth-28?NaN:t.clientX;ty=t.clientY},{passive:true});
 pg.addEventListener('touchend',e=>{const t=e.changedTouches[0],a=t.clientX-tx,b=t.clientY-ty;if(Math.abs(a)>70&&Math.abs(a)>2.5*Math.abs(b))anda(a<0?1:-1)},{passive:true});
@@ -494,6 +513,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const all=SONGS.flatMap(s=>(s.partes||[s]).map(p=>({t:p.titulo,pot:!!s.partes,ok:!!p.letra.trim()}))),pot=SONGS.find(s=>s.partes),ord=SONGS.map(s=>s.titulo).join('\n');
 const QA=[
+[/rolar|rolagem|sozinh/,'Abra a letra e toque em “Rolar”, embaixo: ela desce sozinha. Dá para pausar e mudar a velocidade.'],
 [/pot|medley|popurri/,()=>`O pot-pourri é um medley, tudo em uma tela só, nesta sequência:\n${pot.partes.map(p=>p.titulo).join('\n')}`],
 [/(primeir|abre|comeca).*(louvor|musica)|(louvor|musica).*primeir/,()=>`O primeiro louvor é “${SONGS[0].titulo}” (${SONGS[0].artista}).`],
 [/(ultim|fecha|final).*(louvor|musica)|(louvor|musica).*(ultim|final)/,()=>`A última música é “${SONGS.at(-1).titulo}” (${SONGS.at(-1).artista}).`],
