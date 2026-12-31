@@ -61,13 +61,13 @@ section>p{margin:0 0 22px;color:var(--soft);max-width:54ch}
 #programacao>p{text-align:center;margin:6px auto 30px;color:var(--ink)}
 li.now::before{animation:pu 1.4s infinite}li.now time::after{content:"Agora";font:700 15px/1 Figtree,sans-serif;background:var(--red);color:#fff;border-radius:99px;padding:6px 12px;margin-left:12px;vertical-align:middle}
 @keyframes pu{70%,100%{box-shadow:0 0 0 6px var(--g),0 0 0 24px #ecd09a00}0%{box-shadow:0 0 0 6px var(--g),0 0 0 6px #ecd09acc}}
-@supports(animation-timeline:view()){li{animation:en linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes en{from{transform:translateX(46px)}}}
 ol{list-style:none;margin:28px 0 0;padding:0;position:relative}
-ol::before,ol::after{content:"";position:absolute;left:7px;top:14px;bottom:20px;width:2px;background:#ffffff2b}
-ol::after{background:var(--gold);transform-origin:top}
-@supports(animation-timeline:view()){ol::after{animation:gr linear both;animation-timeline:view();animation-range:cover 25% cover 65%}@keyframes gr{from{transform:scaleY(0)}}}
+ol::before{content:"";position:absolute;left:7px;top:20px;bottom:20px;width:2px;background:#ffffff2b}
+/* a luz desce pela barrinha conforme a rolagem: --d é até onde ela chegou (px) */
+ol::after{content:"";position:absolute;z-index:2;pointer-events:none;left:-14px;top:20px;width:44px;height:calc(var(--d,0)*1px + 22px);opacity:var(--o,0);background:radial-gradient(circle,#fffdf5 0 3.5px,#ffe9b8cc 5px,#ecd09a59 10px,#ecd09a00 21px) 50% 100%/44px 44px no-repeat,linear-gradient(#ecd09a,#ecd09a 55%,#fff3d2) 50% 0/3px calc(100% - 22px) no-repeat}
 li{position:relative;padding:0 0 34px 38px}
-li::before{content:"";position:absolute;z-index:1;left:0;top:13px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--g),0 0 22px 8px #ecd09a55}
+li::before{content:"";position:absolute;z-index:1;left:0;top:13px;width:16px;height:16px;border-radius:50%;background:#2c6a5b;box-shadow:0 0 0 6px var(--g);transition:background .5s,box-shadow .7s,transform .5s}
+li.on::before{background:var(--gold);box-shadow:0 0 0 6px var(--g),0 0 24px 10px #ecd09a66;transform:scale(1.12)}
 li time{font:600 40px/1 var(--se);color:var(--gold);font-variant-numeric:lining-nums}
 li h3{font-size:24px;margin:6px 0 8px}
 li p{margin:0 0 4px;max-width:52ch}
@@ -130,7 +130,7 @@ h3+.v{margin-top:20px}
 #f button{flex:none;width:52px;height:52px;padding:0;border-radius:14px;background:var(--gold);color:#201503;display:grid;place-items:center}
 @media(min-width:760px){#chat{inset:auto 20px 20px auto;width:430px;height:min(720px,calc(100vh - 40px));border-radius:26px}}
 @media(min-width:860px){header{min-height:min(100svh,820px);align-items:center;padding-left:max(5vw,calc((100vw - 1140px)/2))}#fx{-webkit-mask:none;mask:none}.foto{left:44%}.foto::after{background:linear-gradient(90deg,var(--n),#02171300 38%),linear-gradient(#02171340,#02171300 25% 78%,var(--n))}.in{width:440px;max-width:none}
-ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}ol::before,ol::after{left:0;right:0;top:20px;bottom:auto;width:auto;height:2px}@supports(animation-timeline:view()){ol::after{animation-name:gx;transform-origin:left}@keyframes gx{from{transform:scaleX(0)}}}li{padding:44px 0 0}}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}ol::before{left:0;right:0;top:20px;bottom:auto;width:auto;height:2px}ol::after{left:0;top:-1px;height:44px;width:calc(var(--d,0)*1px + 22px);background:radial-gradient(circle,#fffdf5 0 3.5px,#ffe9b8cc 5px,#ecd09a59 10px,#ecd09a00 21px) 100% 50%/44px 44px no-repeat,linear-gradient(90deg,#ecd09a 55%,#fff3d2) 0 50%/calc(100% - 22px) 3px no-repeat}li{padding:44px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header id="top">
@@ -416,7 +416,15 @@ const fita=(()=>{const c=$('fita'),g=c.getContext('2d'),cor=(p,a)=>`rgba(${Math.
    for(const [y,x] of meio){const v=(y+Y)/360+t/4200,a=.55+.45*Math.sin((y+Y)/610-t/6100);l.lineTo(x+corpo*(a*Math.sin(v+p*2.3)+.3*Math.sin(v*.6+p*5)),y)}
    const b=g.createLinearGradient(0,0,0,q);b.addColorStop(0,cor(p,.2));b.addColorStop(Math.max(0,1-H*.4/q),cor(p,.32));b.addColorStop(1,cor(p,0));g.strokeStyle=b;g.lineWidth=i%5?.9:1.7;g.stroke(l);
    const f=((t/5200+i*.618%1)%1*1.5-.25)*H,z=g.createLinearGradient(0,f-150,0,f+40);z.addColorStop(0,cor(p,0));z.addColorStop(.8,cor(p,.75*Math.max(0,Math.min(1,(q-f)/(H*.35)))));z.addColorStop(1,cor(p,0));g.strokeStyle=z;g.lineWidth=1.6;g.stroke(l)}}})();
-let lt=0;const loop=t=>{requestAnimationFrame(loop);if(document.hidden||t-lt<14)return;lt=t;if($('read').open){letra.quadro(t);return}for(const c of ceus)c.quadro(t);for(const f of pos)f(t);fita(t)};if(!calm)requestAnimationFrame(loop);
+/* luz da barrinha da programação: acompanha a rolagem, para baixo e para cima */
+const barra=(()=>{const o=document.querySelector('#programacao ol'),L=[...o.children];let d=0,ult=0,foi='';
+ return t=>{const r=o.getBoundingClientRect(),H=innerHeight;if(r.top>H*1.5||r.bottom<-H)return;
+  const deit=innerWidth>=860,max=deit?r.width:r.height-40,q=deit?(H*.85-r.top)/(H*.45)*max:H*.6-r.top-20,alvo=Math.max(0,Math.min(max,q));
+  d=calm?alvo:d+(alvo-d)*(1-Math.exp(-Math.min(1000,t-ult)/130));if(Math.abs(alvo-d)<.3)d=alvo;ult=t;
+  const op=Math.max(0,Math.min(1,(q+30)/30)),n=d.toFixed(1)+'|'+op.toFixed(2);if(n===foi)return;foi=n;o.style.setProperty('--d',d.toFixed(1));o.style.setProperty('--o',op.toFixed(2));
+  L.forEach(l=>l.classList.toggle('on',op>.5&&d>=(deit?l.offsetLeft:l.offsetTop)-6))}})();
+if(calm){const f=()=>barra(0);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+let lt=0;const loop=t=>{requestAnimationFrame(loop);if(document.hidden||t-lt<14)return;lt=t;if($('read').open){letra.quadro(t);return}for(const c of ceus)c.quadro(t);for(const f of pos)f(t);fita(t);barra(t)};if(!calm)requestAnimationFrame(loop);
 
 /* ---------- reloginho até a meia-noite ---------- */
 $('tk').innerHTML=Array.from({length:12},(_,i)=>`<path d="M0 -${i%3?41:42}V-${i%3?37:34}" stroke-width="${i%3?2:4}" ${i?'':'stroke="#ecd09a"'} transform="rotate(${i*30})"/>`).join('');
