@@ -72,7 +72,7 @@ li time{font:600 40px/1 var(--se);color:var(--gold);font-variant-numeric:lining-
 li h3{font-size:24px;margin:6px 0 8px}
 li p{margin:0 0 4px;max-width:52ch}
 .notes{margin-top:30px;display:grid;gap:16px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.notes p{margin:0}
-footer{position:relative;overflow:hidden;padding:64px max(5vw,20px,calc((100vw - 1140px)/2)) 116px;background:radial-gradient(130% 90% at 85% 0,#8d1420,#4b0913 55%,#22040a)}
+footer{position:relative;overflow:hidden;padding:64px max(5vw,20px,calc((100vw - 1140px)/2)) 96px;background:radial-gradient(130% 90% at 85% 0,#8d1420,#4b0913 55%,#22040a)}
 #fd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 footer>:not(canvas){position:relative}
 footer b{display:block;width:fit-content;padding-bottom:.08em;font:300 clamp(50px,15.2vw,104px)/1.02 var(--se);letter-spacing:-.025em;background:linear-gradient(105deg,#ecd09a 0 36%,#fffaf0 50%,#ecd09a 64%) 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:bri 8s linear infinite}
@@ -104,19 +104,25 @@ h3+.v{margin-top:20px}
 #jump button{flex:none;padding:0 16px;border-radius:99px;background:#ffffff1f;font-size:16px}#jump button[aria-current]{background:var(--gold);color:#201503;font-weight:700}
 .fim{display:block;width:100%;max-width:760px;margin:8px auto 0;padding:16px 20px;border-radius:16px;background:var(--red);color:#fff;font:600 22px/1.25 var(--se)}.fim small{display:block;font:400 16px/1.4 Figtree,system-ui,sans-serif}
 #next{background:var(--gold);color:#201503;font-weight:700}
-/* CA.RO: balãozinho acima do robô, que continua à vista */
-#bot{position:fixed;right:12px;bottom:12px;z-index:7;width:clamp(86px,24.5vw,108px);height:clamp(86px,24.5vw,108px);padding:0;border-radius:50%;background:radial-gradient(#3b3a40,#121114);border:2px solid var(--gold);overflow:hidden;box-shadow:0 8px 22px #000a}
-#bot svg{width:100%;height:100%;display:block}
-#chat{position:fixed;inset:auto 12px calc(clamp(86px,24.5vw,108px) + 22px) auto;margin:0;width:min(310px,calc(100vw - 24px));background:#17161a;border-radius:18px 18px 6px 18px;box-shadow:0 0 0 1px #ecd09a66,0 14px 40px #000b;z-index:6;overflow:hidden}
-#chat[open]{animation:bal .22s cubic-bezier(.2,1.2,.4,1);transform-origin:100% 100%}@keyframes bal{from{opacity:0;transform:scale(.7)}}
-#log{overflow-y:auto;max-height:170px;padding:12px 12px 4px;display:flex;flex-direction:column;gap:6px}
-#log p{margin:0;font-size:16px;line-height:1.4;white-space:pre-line}
-#log p.me{color:var(--gold);font-weight:600}
-#ask{display:flex;gap:6px;padding:6px 12px 0;overflow-x:auto;scrollbar-width:none}
-#ask button{flex:none;background:#ffffff14;border-radius:99px;padding:0 12px;font-size:14px}
-#f{display:flex;gap:6px;padding:8px 12px 12px}
-#q{flex:1;min-height:44px;border:1px solid #ffffff40;border-radius:12px;background:#24232a;padding:0 10px;font-size:16px}
-#f button{background:var(--gold);color:#201503;font-weight:700;padding:0 12px}
+/* Caro Bot: botão pequeno; a conversa sobe de baixo, como em caroimage.com */
+#bot{position:fixed;right:12px;bottom:12px;z-index:7;width:72px;height:72px;padding:0;border-radius:50%;background:radial-gradient(#3b3a40,#121114);border:2px solid var(--gold);overflow:hidden;box-shadow:0 8px 22px #000a}
+#bot svg,#cara svg{width:100%;height:100%;display:block}
+#chat{position:fixed;inset:auto 0 var(--kb,0px);margin:0;width:100%;max-width:none;height:80vh;height:var(--vh,80dvh);max-height:none;background:#062a22;border-radius:26px 26px 0 0;box-shadow:0 0 0 1px #ecd09a59,0 -20px 60px #000a;overflow:hidden}
+#chat[open]{display:flex;flex-direction:column;animation:sobe .45s cubic-bezier(.18,.9,.24,1)}@keyframes sobe{from{transform:translateY(100%)}}
+#chat::backdrop{background:#010b09b3}
+.topo{flex:none;display:flex;align-items:center;gap:14px;padding:14px 14px 12px 18px;background:var(--g2)}
+#cara{flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:radial-gradient(#3b3a40,#121114);border:2px solid var(--gold)}
+.topo b{flex:1;font:600 26px/1.1 var(--se)}
+#xis{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+#log p{flex:none;align-self:flex-start;max-width:88%;margin:0;padding:12px 16px;border-radius:18px 18px 18px 5px;background:#0f4437;font-size:17px;line-height:1.45;white-space:pre-line}
+#log p.me{align-self:flex-end;background:var(--gold);color:#201503;font-weight:600;border-radius:18px 18px 5px 18px}
+#ask{flex:none;display:flex;flex-wrap:wrap;gap:8px}
+#ask button{background:none;border:1px solid #ecd09a80;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:600}
+#f{flex:none;display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff1f}
+#q{flex:1;min-height:52px;border:1px solid #ffffff40;border-radius:14px;background:var(--n);padding:0 16px;font-size:17px}
+#f button{flex:none;width:52px;height:52px;padding:0;border-radius:14px;background:var(--gold);color:#201503;display:grid;place-items:center}
+@media(min-width:760px){#chat{inset:auto 20px 20px auto;width:430px;height:min(720px,calc(100vh - 40px));border-radius:26px}}
 @media(min-width:860px){header{min-height:min(100svh,820px);align-items:center;padding-left:max(5vw,calc((100vw - 1140px)/2))}#fx{-webkit-mask:none;mask:none}.foto{left:44%}.foto::after{background:linear-gradient(90deg,var(--n),#02171300 38%),linear-gradient(#02171340,#02171300 25% 78%,var(--n))}.in{width:440px;max-width:none}
 ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}ol::before,ol::after{left:0;right:0;top:20px;bottom:auto;width:auto;height:2px}@supports(animation-timeline:view()){ol::after{animation-name:gx;transform-origin:left}@keyframes gx{from{transform:scaleX(0)}}}li{padding:44px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -148,7 +154,7 @@ ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}ol::before,ol::afte
 <div class="bar"><button id="prev">Anterior</button><span class="sp"></span><button id="next">Próximo</button></div>
 </dialog>
 <button id="bot" aria-label="Conversar com o Caro Bot"></button>
-<dialog id="chat" aria-label="Caro Bot"><div id="log" aria-live="polite"></div><div id="ask"></div><form id="f"><input id="q" aria-label="Sua dúvida" placeholder="Sua dúvida" autocomplete="off"><button>Enviar</button></form></dialog>
+<dialog id="chat" aria-label="Caro Bot"><div class="topo"><div id="cara"></div><b>Caro Bot</b><button id="xis" aria-label="Fechar a conversa"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div id="log" aria-live="polite"><div id="ask"></div></div><form id="f"><input id="q" aria-label="Sua dúvida" placeholder="Escreva sua dúvida" autocomplete="off" enterkeyhint="send"><button aria-label="Enviar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form></dialog>
 
 <script>
 /* LOUVORES, na ordem em que serão cantados. Com letra vazia, o item abre o link.
@@ -424,11 +430,11 @@ const robo=(()=>{
  img=n=>`<image href="robo-${n}.webp" width="1254" height="1254"/>`,
  faz=(host,vb,corpo,k)=>{host.innerHTML=`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${k}led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffce78"/></linearGradient></defs><g class="tr">${corpo?img('corpo')+`<g class="mao">${img('mao')}</g>`:''}<g class="cab">${img('cabeca')}<g fill="url(#${k}led)"><path class="sb" d="${SE}"/><path class="sb" d="${SD}"/></g><g class="ab">${olho(k+'e',OE,458,381,42,439,359)}${olho(k+'d',OD,690,340,39,673,319)}</g><g class="fe" fill="none" stroke="url(#${k}led)" stroke-width="20" stroke-linecap="round" opacity="0"><path d="M424 388Q464 330 524 372"/><path d="M660 346Q696 290 748 332"/></g><path class="bo" d="${boca(0)}" fill="url(#${k}led)"/></g></g></svg>`;
   const q=s=>host.querySelector(s),a=s=>[...host.querySelectorAll(s)];return{host,tr:q('.tr'),mao:q('.mao'),cab:q('.cab'),ab:q('.ab'),fe:q('.fe'),bo:q('.bo'),ol:a('.olho'),pu:a('.pup'),sb:a('.sb')}},
- bs=[faz($('bot'),'110 -20 860 760',false,'a')];
+ bs=[faz($('bot'),'110 -20 860 760',false,'a'),faz($('cara'),'110 -20 860 760',false,'b')],vivo=()=>bs[$('chat').open?1:0];
  let gx=0,gy=0,x=0,y=0,fala=0,fel=0,pisca=1500,acena=-9e9,olha=0,mexeu=-9e9,l=0;const now=()=>performance.now(),es=(a,b,s)=>`translate(${a} ${b}) scale(1 ${s}) translate(${-a} ${-b})`;
  addEventListener('pointermove',e=>mira(e.clientX,e.clientY),{passive:true});addEventListener('pointerdown',e=>mira(e.clientX,e.clientY),{passive:true});
- const cl=v=>Math.max(-1,Math.min(1,v)),mira=(a,b)=>{const c=bs[0].host.getBoundingClientRect();gx=cl((a-c.left-c.width/2)/(innerWidth*.4));gy=cl((b-c.top-c.height/2)/(innerHeight*.4));mexeu=now()};
- const q=t=>{requestAnimationFrame(q);if(document.hidden||$('read').open||t-l<28)return;l=t;const s=t/1000,r=bs[0];
+ const cl=v=>Math.max(-1,Math.min(1,v)),mira=(a,b)=>{const c=vivo().host.getBoundingClientRect();gx=cl((a-c.left-c.width/2)/(innerWidth*.4));gy=cl((b-c.top-c.height/2)/(innerHeight*.4));mexeu=now()};
+ const q=t=>{requestAnimationFrame(q);if(document.hidden||$('read').open||t-l<28)return;l=t;const s=t/1000,r=vivo();
   if(t-mexeu>2600&&t>olha){gx=(R()-.5)*1.5;gy=R()-.4;olha=t+1400+R()*2200}x+=(gx-x)*.13;y+=(gy-y)*.13;if(t>pisca+170)pisca=t+2000+R()*3200;const dp=t-pisca,pk=dp>0?1-Math.abs(dp-85)/85:0,f=t<fala,fz=t<fel,da=(t-acena)/1000,
   ac=da<1.8?Math.sin(da*11)*13*Math.sin(Math.PI*da/1.8):0;
   r.tr.setAttribute('transform',`translate(0 ${Math.sin(s*1.7)*5})`);r.cab.setAttribute('transform',`translate(${x*9} ${y*8+Math.sin(s*1.7-.7)*4}) rotate(${x*4.5+Math.sin(s*.6)*1.2} 540 590)`);
@@ -492,13 +498,16 @@ const QA=[
 [/quem (e|es) (voce|vc|tu)|\bcaro\b|robo/,'Eu sou o Caro Bot. Estou aqui para tirar dúvidas do Culto de Virada.'],
 [/^(oi|ola|bom|boa|e ai)\b/,'Oi! Pode perguntar sobre os louvores, os horários ou a programação.']];
 const answer=q=>{const n=norm(q),h=all.find(s=>n.includes(norm(s.t)));if(h)return h.ok?`“${h.t}” está ${h.pot?'no pot-pourri':'na lista de louvores'}. Toque em ${h.pot?'Pot-pourri':'“'+h.t+'”'} para abrir a letra.`:`“${h.t}” está na lista. Toque no nome para ver a letra no site Letras.`;const r=QA.find(([x])=>x.test(n));return r?(typeof r[1]==='function'?r[1]():r[1]):'Essa eu não sei. Posso ajudar com os louvores, os horários, a programação e o uso da página.'};
-const say=(t,me)=>{$('log').append(el('p',t,me?'me':''));$('log').scrollTop=1e6;if(!me)robo.fala(Math.min(4500,900+t.length*32))};
+const say=(t,me)=>{$('ask').before(el('p',t,me?'me':''));$('log').scrollTop=1e6;if(!me)robo.fala(Math.min(4500,900+t.length*32))};
 const send=t=>{t=t.trim();if(!t)return;say(t,true);setTimeout(()=>{say(answer(t));if(R()<.4)robo.feliz(1200)},calm?0:450)};
 say('Oi! Eu sou o Caro Bot. Qual é a sua dúvida?');
-for(const t of ['Qual é a programação?','O que vamos cantar?','Que horas começa?','Posso compartilhar algo?']){const b=el('button',t);b.onclick=()=>send(t);$('ask').append(b)}
+for(const t of ['Qual é a programação?','O que vamos cantar?','Que horas começa?','Que horas são os fogos?','Posso compartilhar algo?']){const b=el('button',t);b.onclick=()=>send(t);$('ask').append(b)}
 const fecha=()=>$('chat').close();
-const abre=()=>{$('chat').show();$('bot').focus({preventScroll:true});robo.feliz(1500);robo.fala(1800)};
-$('bot').onclick=()=>$('chat').open?fecha():abre();document.addEventListener('pointerdown',e=>{if($('chat').open&&!e.target.closest('#chat,#bot'))fecha()});addEventListener('keydown',e=>{if(e.key==='Escape'&&$('chat').open)fecha()});
+const abre=()=>{if($('chat').open)return;$('chat').showModal();$('xis').focus({preventScroll:true});document.documentElement.classList.add('lendo');try{history.pushState({chat:1},'')}catch{}robo.feliz(1500);robo.fala(1800)};
+$('chat').onclose=()=>{document.documentElement.classList.remove('lendo');try{if(history.state?.chat)history.back()}catch{}};
+$('bot').onclick=abre;$('xis').onclick=fecha;$('chat').onclick=e=>{if(e.target===$('chat'))fecha()};addEventListener('popstate',()=>{if($('chat').open)fecha()});
+/* com o teclado aberto, a conversa cabe no espaço que sobra */
+const vv=window.visualViewport,cabe=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop),t=innerWidth<760&&vv.height<innerHeight-80,c=$('chat').style;if(t){c.setProperty('--kb',k+'px');c.setProperty('--vh',vv.height-8+'px')}else{c.removeProperty('--kb');c.removeProperty('--vh')}$('log').scrollTop=1e6};vv?.addEventListener('resize',cabe);vv?.addEventListener('scroll',()=>{if($('chat').open&&innerWidth<760&&vv.height<innerHeight-80)cabe()});
 $('f').onsubmit=e=>{e.preventDefault();send($('q').value);$('q').value=''};
 const hot=window.claude?.hot,boot=d=>{if(d?.q)$('q').value=d.q;if(d?.chat)abre();if(SONGS[d?.cur])open(d.cur)};
 hot?.snapshot?.(()=>({q:$('q').value,chat:$('chat').open,cur}));hot?.ready?hot.ready(boot):boot(hot?.data);
