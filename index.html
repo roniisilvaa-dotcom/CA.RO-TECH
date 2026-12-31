@@ -146,6 +146,19 @@ footer small{font-size:14px;margin-left:auto}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.js .rv.in{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.act{display:flex;align-items:center;gap:8px;flex:none}
+.globe{position:relative}
+.globe>button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);transition:background .25s}
+.globe>button:hover,.globe>button[aria-expanded=true]{background:#e9eff6}
+.globe ul{position:absolute;top:62px;inset-inline-end:0;width:300px;padding:10px;border-radius:24px;background:#fff;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:2px;list-style:none}
+.globe ul[hidden]{display:none}
+.globe li button{width:100%;min-height:44px;padding:0 16px;border-radius:16px;text-align:start;font-size:15px;color:var(--text)}
+.globe li button:hover{background:#f0f4f8;color:var(--ink)}
+.globe li [aria-current]{color:var(--ink);font-weight:600;background:#f0f4f8}
+[dir=rtl] .ring,[dir=rtl] .logos,[dir=rtl] .below{direction:ltr}
+[dir=rtl] .cap{direction:rtl}
+[dir=rtl] .btn svg{transform:scaleX(-1)}
+:is([lang=ar],[lang=hi]) :is(h1,h2,h3){letter-spacing:0;line-height:1.3}
 @media (max-width:980px){
 .links{display:none}
 .agents{grid-template-columns:1fr 1fr;gap:44px 0}
@@ -156,7 +169,12 @@ footer small{font-size:14px;margin-left:auto}
 .say{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-.nav{padding-left:20px}
+.nav{position:relative;padding-inline:20px 10px;gap:10px}
+.nav .logo small{display:none}
+.nav .btn{padding:0 18px}
+.act{gap:4px}
+.globe{position:static}
+.globe ul{top:72px;inset-inline:0;width:auto}
 .hero .row{width:100%}
 .hero .btn{width:100%}
 .facts{gap:22px}
@@ -174,6 +192,7 @@ footer small{font-size:14px;margin-left:auto}
 .end .btn{width:100%}
 footer small{margin-left:0}
 }
+@media (max-width:350px){.nav{padding-inline-start:14px;gap:6px}.nav .btn{padding:0 12px;font-size:14px}.nav .mark{width:74px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -182,7 +201,7 @@ footer small{margin-left:0}
 <header class="top"><nav class="nav" aria-label="Main">
 <a class="logo" href="#top" aria-label="CA.RO Tech Group"><svg class="mark" viewBox="-14 0 1442 366" role="img" aria-label="CA.RO"><g fill="none" stroke="currentColor" stroke-width="27"><path d="M293 61A150 167 0 1 0 293 303"/><path stroke-linejoin="round" d="M342 356 480 16 618 356"/><path d="M806 356V88M798 16h130a90 90 0 0 1 0 180l-78 2 164 158M1245 15a168 167 0 1 1-.1 0Z"/></g><circle cx="712" cy="326" r="34" fill="#f0b63a"/></svg><small>Tech Group</small></a>
 <div class="links"><a href="#bot">CA.RO BOT</a><a href="#how">How we work</a><a href="#work">Our work</a><a href="#contact">Contact</a></div>
-<a class="btn dark sm" href="https://wa.me/5511942302344?text=Hi%20CA.RO%21%20I%20came%20from%20your%20website%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to us</a>
+<div class="act"><div class="globe"><button type="button" aria-label="Choose language" aria-expanded="false" aria-controls="langs"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></button><ul id="langs" hidden></ul></div><a class="btn dark sm" href="https://wa.me/5511942302344?text=Hi%20CA.RO%21%20I%20came%20from%20your%20website%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to us</a></div>
 </nav></header>
 <main id="main">
 <section class="hero wrap" id="top">
@@ -326,10 +345,12 @@ footer small{margin-left:0}
   window.caroTrack = track;
   track('view');
 
+  var names = new WeakMap(), name = function (el) { return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); };
+  all('a, button').forEach(function (el) { names.set(el, name(el)); });
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button');
     if (!el) return;
-    track('click', (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60));
+    track('click', names.get(el) || name(el));
     if (el.hasAttribute('data-ask')) {
       if (window.CaroAgente) window.CaroAgente.abrir(el.getAttribute('data-ask') || undefined);
       else location.href = 'https://wa.me/5511942302344';
@@ -337,6 +358,7 @@ footer small{margin-left:0}
   }, true);
 })();
 </script>
+<script src="/assets/idiomas/idiomas.js?v=1"></script>
 <script src="/agente/agente-caro.js?v=9" data-tema="claro" data-origem="Chat Site" data-entra-em="86400000" defer></script>
 </body>
 </html>
